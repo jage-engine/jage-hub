@@ -120,7 +120,8 @@ PinAnswer pin_answer(const ProjectFile& file, std::string_view version, std::str
                                            : pin_commit(commit) && same_commit(commit, file.commit);
     if (named) return PinAnswer::Named;
     if (!known || file.from.empty() || !read_version(file.from, from) || !read_version(file.below, below)) return PinAnswer::Another;
-    const bool older = file.revision > 0 && revision > 0 ? file.revision > revision : core::compare_semver(pinned, running) > 0;
+    const int order = core::compare_semver(pinned, running);
+    const bool older = order != 0 ? order > 0 : file.revision > 0 && revision > 0 && file.revision > revision;
     return !older && core::compare_semver(from, running) <= 0 && core::compare_semver(running, below) < 0 ? PinAnswer::Compatible : PinAnswer::Another;
 }
 
