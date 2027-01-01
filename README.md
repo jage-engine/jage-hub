@@ -15,9 +15,7 @@ The Hub is written in C++23 and draws its window with the engine's UI toolkit, w
 
 ## Install it
 
-**The first release of the Hub is in the making.** Until it is here, get the engine itself from [its own releases](https://github.com/jage-engine/jage-engine/releases/latest).
-
-Download the file for your system from [jage.io](https://jage.io/download) or from the releases of this repository. Then compare its checksum. The right one stands beside the download and in `SHA256SUMS` of the release. Type in a terminal, in the folder of the download:
+Download the file for your system from [the newest release](https://github.com/jage-engine/jage-hub/releases/latest) or from [jage.io](https://jage.io/download). Then compare its checksum. The right one stands beside the download and in `SHA256SUMS` of the release. Type in a terminal, in the folder of the download:
 
 | System | Command |
 |---|---|
