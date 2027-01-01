@@ -103,8 +103,8 @@ jobs:
 
   windows:
     needs: [tag]
-    # Visual Studio 2022, whose library the engine is proven with
-    runs-on: windows-2022
+    # the software graphics device of Windows Server 2022 stops at Shader Model 6.2, and the window needs 6.6
+    runs-on: windows-2025
     timeout-minutes: 180
     env:
       VERSION: ${{ needs.tag.outputs.version }}
@@ -128,9 +128,10 @@ jobs:
       - name: build
         shell: cmd
         run: |
-          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          call "%VCVARS%" -vcvars_ver=14.44 || exit /b 1
+          set "PATH=%LLVM%;%PATH%"
           cmake --preset windows-clangcl -DJAGE_ENGINE_DIR="%CD%\engine" -DJAGE_HUB_VERSION="%VERSION%" -DJAGE_HUB_PUBLIC_KEY="%JAGE_HUB_PUBLIC_KEY%" -DJAGE_EXPORT_PUBLIC_KEY="%JAGE_EXPORT_PUBLIC_KEY%" -DJAGE_EXPORT_LICENSED_KEY="%JAGE_EXPORT_LICENSED_KEY%" || exit /b 1
-          cmake --build --preset windows-clangcl --target jage_hub || exit /b 1
+          cmake --build --preset windows-clangcl --target jage_hub_window || exit /b 1
       - name: the setup program, installed from once
         run: python -I -X utf8 tools/ci/hub_package.py release --build build/windows-clangcl --out build/release --try
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

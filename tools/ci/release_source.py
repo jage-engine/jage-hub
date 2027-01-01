@@ -29,6 +29,7 @@ import hashlib
 import json
 import os
 import pathlib
+import posixpath
 import re
 import shutil
 import stat
@@ -161,7 +162,7 @@ def unpacked(archive, folder):
                 continue
             to.parent.mkdir(parents=True, exist_ok=True)
             if stat.S_ISLNK(mode):
-                inside(os.path.normpath(os.path.join(os.path.dirname(row.filename), z.read(row).decode("utf-8"))))
+                inside(posixpath.normpath(posixpath.join(posixpath.dirname(row.filename), z.read(row).decode("utf-8"))))
                 to.symlink_to(z.read(row).decode("utf-8"))
                 continue
             with z.open(row) as source, open(to, "wb") as file:

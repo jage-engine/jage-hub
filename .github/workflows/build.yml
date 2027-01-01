@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: build-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: true
+  # a push runs to its end, a newer commit of a pull request takes the place of the older one
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # these two draw a window, which needs a graphics card
@@ -59,8 +60,8 @@ jobs:
 
   windows:
     if: github.event.repository.visibility == 'public'
-    # Visual Studio 2022, whose library the engine is proven with
-    runs-on: windows-2022
+    # the software graphics device of Windows Server 2022 stops at Shader Model 6.2, and the window needs 6.6
+    runs-on: windows-2025
     timeout-minutes: 180
     defaults:
       run:
@@ -79,7 +80,8 @@ jobs:
       - name: build and test
         shell: cmd
         run: |
-          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          call "%VCVARS%" -vcvars_ver=14.44 || exit /b 1
+          set "PATH=%LLVM%;%PATH%"
           cmake --preset windows-clangcl -DJAGE_ENGINE_DIR="%CD%\engine" || exit /b 1
           cmake --build --preset windows-clangcl || exit /b 1
           ctest --preset windows-clangcl --no-tests=error --output-on-failure -E "%DRAWING%"
