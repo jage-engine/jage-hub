@@ -551,7 +551,8 @@ def self_test():
                 z.writestr(row, data)
         unpacked(plain, tmp / "a")
         root = engine_folder(tmp / "a", plain)
-        if root.name != "E" or not (root / "bin/jage").stat().st_mode & 0o100 or (root / "share/jage/engine.json").stat().st_mode & 0o100 or os.readlink(root / "bin/link") != "jage":
+        modes = os.name == "nt" or ((root / "bin/jage").stat().st_mode & 0o100 and not (root / "share/jage/engine.json").stat().st_mode & 0o100)  # Windows keeps none
+        if root.name != "E" or not modes or os.readlink(root / "bin/link") != "jage":
             failures.append("an archive keeps its modes and links")
         for name, mode, data in [("../x", 0o100644, ""), ("/x", 0o100644, ""), ("E/out", 0o120777, "../../x")]:
             bad = tmp / "bad.zip"
@@ -615,7 +616,7 @@ def self_test():
             refuses("a list without a signature", verified, public, b"a list", "", "the list", tmp)
             refuses("a key whose public half is another", Key, other, public, "a test", tmp)
             refuses("no key", Key, "", public, "a test", tmp)
-            if key.file.stat().st_mode & 0o077:
+            if os.name != "nt" and key.file.stat().st_mode & 0o077:
                 failures.append("a key file its owner alone reads")
         else:
             print("release_source self-test: this openssl signs no Ed25519, so the signature stays untried here")
