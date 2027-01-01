@@ -1,0 +1,29 @@
+name: Feature request
+description: Something you need and JAGE Hub does not have.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: game
+    attributes:
+      label: What do you want to do?
+      description: Tell us about your work first and about the Hub second.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+      description: A way around it, another tool, or nothing yet.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How it could look in the window or on the command line.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Your help
+      options:
+        - label: I would like to build it myself.

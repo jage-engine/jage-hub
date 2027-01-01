@@ -1,0 +1,26 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "contract",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "fc6894c152b0"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 23
+  },
+  "runs": [
+    {
+      "params": {},
+      "args": [
+        "contract",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"contract\": {\n    \"major\": 1,\n    \"minor\": 23\n  },\n  \"engine\": {\n    \"version\": \"0.1.0-dev\",\n    \"commit\": \"fc6894c152b0\",\n    \"system\": \"macos-arm64\",\n    \"profile\": \"editor\",\n    \"modules\": []\n  },\n  \"features\": [\n    \"contract\",\n    \"devices\",\n    \"doctor\",\n    \"editor\",\n    \"editor.created-from\",\n    \"editor.started-at\",\n    \"export.available\",\n    \"export.available.local\",\n    \"export.install\",\n    \"export.install.progress\",\n    \"export.remove\",\n    \"export.verify\",\n    \"manual\",\n    \"module.fix\",\n    \"module.install\",\n    \"module.licence\",\n    \"module.list\",\n    \"module.needs\",\n    \"module.plan\",\n    \"module.prune\",\n    \"module.remove\",\n    \"module.verify\",\n    \"new\",\n    \"new.check\",\n    \"new.progress\",\n    \"package.add\",\n    \"package.cache\",\n    \"package.info\",\n    \"package.info.name\",\n    \"package.link\",\n    \"package.list\",\n    \"package.migrate\",\n    \"package.outdated\",\n    \"package.pack\",\n    \"package.remove\",\n    \"package.remove.progress\",\n    \"package.resolve\",\n    \"package.restore\",\n    \"package.search\",\n    \"package.update\",\n    \"package.verify\",\n    \"project.info\",\n    \"sequence.info\",\n    \"templates\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ]
+}

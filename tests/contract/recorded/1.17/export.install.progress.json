@@ -1,0 +1,67 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "export.install.progress",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "29c802591d84"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 17
+  },
+  "runs": [
+    {
+      "params": {
+        "platform": "linux",
+        "feeds": [
+          "{work}/feed"
+        ]
+      },
+      "args": [
+        "export",
+        "install",
+        "linux",
+        "--from",
+        "{work}/feed",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"install linux-0.1.0-dev+29c802591d84.jageexport\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"platform\":\"linux\",\"display_name\":\"Linux\",\"family\":\"desktop\",\"graphics\":\"none\",\"engine\":\"0.1.0-dev\",\"commit\":\"29c802591d84\",\"compatible\":\"\",\"class\":\"public\",\"signing\":\"development\",\"hosts\":[\"macos\",\"windows\",\"linux\"],\"tools\":[],\"files\":2,\"bytes\":109,\"exporter_plugin\":\"\",\"folder\":\"{work}/home/29c802591d84/linux\"},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "export",
+        "install",
+        "android",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"install android-0.1.0-dev+29c802591d84.jageexport\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"platform\":\"android\",\"display_name\":\"Android\",\"family\":\"mobile\",\"graphics\":\"none\",\"engine\":\"0.1.0-dev\",\"commit\":\"29c802591d84\",\"compatible\":\"\",\"class\":\"public\",\"signing\":\"development\",\"hosts\":[\"macos\",\"windows\",\"linux\"],\"tools\":[{\"name\":\"Android SDK build-tools\",\"version\":\"36.0.0\",\"purpose\":\"aapt2, d8, zipalign and apksigner pack and sign the APK (--sdk, the android module or ANDROID_HOME)\"},{\"name\":\"Android SDK platform\",\"version\":\"android-36\",\"purpose\":\"android.jar, which the shell compiles and the resources link against\"},{\"name\":\"JDK\",\"version\":\"17 or newer\",\"purpose\":\"runs d8 and apksigner (--jdk, the android module or JAVA_HOME)\"}],\"files\":2,\"bytes\":111,\"exporter_plugin\":\"\",\"folder\":\"{work}/home/29c802591d84/android\"},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "linux",
+        "page": "platforms"
+      },
+      "args": [
+        "export",
+        "install",
+        "linux",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"install linux-0.1.0-dev+29c802591d84.jageexport\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"platform\":\"linux\",\"display_name\":\"Linux\",\"family\":\"desktop\",\"graphics\":\"none\",\"engine\":\"0.1.0-dev\",\"commit\":\"29c802591d84\",\"compatible\":\"\",\"class\":\"public\",\"signing\":\"development\",\"hosts\":[\"macos\",\"windows\",\"linux\"],\"tools\":[],\"files\":2,\"bytes\":109,\"exporter_plugin\":\"\",\"folder\":\"{work}/home/29c802591d84/linux\"},\"seconds\":0}\n",
+      "stderr": ""
+    }
+  ]
+}

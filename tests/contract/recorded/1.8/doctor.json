@@ -1,0 +1,55 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "doctor",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "3f89bdadd682"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 8
+  },
+  "runs": [
+    {
+      "params": {
+        "platforms": [
+          "linux"
+        ],
+        "project": "{work}/Fixture"
+      },
+      "args": [
+        "doctor",
+        "--platform",
+        "linux",
+        "--project",
+        "{work}/Fixture",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"findings\": [\n    {\n      \"id\": \"disk.home\",\n      \"severity\": \"ok\",\n      \"summary\": \"{machine}\",\n      \"detail\": \"{work}/home\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"disk.project\",\n      \"severity\": \"ok\",\n      \"summary\": \"{machine}\",\n      \"detail\": \"{work}/Fixture\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"dotnet.sdk\",\n      \"severity\": \"error\",\n      \"summary\": \"the engine's C# toolchain is incomplete\",\n      \"detail\": \"no C# SDK folder (csharp/bin with Jage.Game.targets) above {engine}/cli: an installed engine and a build tree both hold one\",\n      \"fix\": \"install the engine again with its dotnet component, or set JAGE_DOTNET_ROOT to a .NET SDK of the pinned version\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"exports.feeds\",\n      \"severity\": \"ok\",\n      \"summary\": \"1 feeds configured\",\n      \"detail\": \"fixture\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"exports.linux\",\n      \"severity\": \"warning\",\n      \"summary\": \"not installed: the feed fixture offers it\",\n      \"detail\": \"linux-0.1.0-dev+3f89bdadd682.jageexport\",\n      \"fix\": \"jage export install linux\",\n      \"runnable\": true\n    },\n    {\n      \"id\": \"graphics.device\",\n      \"severity\": \"ok\",\n      \"summary\": \"{machine}\",\n      \"detail\": \"\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"install.engine\",\n      \"severity\": \"ok\",\n      \"summary\": \"runs from a build tree\",\n      \"detail\": \"{engine}\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"install.engines\",\n      \"severity\": \"ok\",\n      \"summary\": \"0 engines installed in the home\",\n      \"detail\": \"{work}/home\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"install.current\",\n      \"severity\": \"ok\",\n      \"summary\": \"no engine is installed in the home, so none is current\",\n      \"detail\": \"{work}/home\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"install.path\",\n      \"severity\": \"ok\",\n      \"summary\": \"{machine}\",\n      \"detail\": \"{machine}\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"paths.length\",\n      \"severity\": \"ok\",\n      \"summary\": \"no path length limit on macos\",\n      \"detail\": \"\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"project.file\",\n      \"severity\": \"ok\",\n      \"summary\": \"project Fixture\",\n      \"detail\": \"{work}/Fixture/project.json\",\n      \"fix\": \"\",\n      \"runnable\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "finding": "exports.linux",
+        "platforms": [
+          "linux"
+        ]
+      },
+      "args": [
+        "doctor",
+        "--fix",
+        "exports.linux",
+        "--platform",
+        "linux",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"done\": \"installed the export package linux 0.1.0-dev+3f89bdadd682 in {work}/home/3f89bdadd682/linux\",\n  \"findings\": [\n    {\n      \"id\": \"disk.home\",\n      \"severity\": \"ok\",\n      \"summary\": \"{machine}\",\n      \"detail\": \"{work}/home\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"dotnet.sdk\",\n      \"severity\": \"error\",\n      \"summary\": \"the engine's C# toolchain is incomplete\",\n      \"detail\": \"no C# SDK folder (csharp/bin with Jage.Game.targets) above {engine}/cli: an installed engine and a build tree both hold one\",\n      \"fix\": \"install the engine again with its dotnet component, or set JAGE_DOTNET_ROOT to a .NET SDK of the pinned version\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"exports.feeds\",\n      \"severity\": \"ok\",\n      \"summary\": \"1 feeds configured\",\n      \"detail\": \"fixture\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"exports.linux\",\n      \"severity\": \"ok\",\n      \"summary\": \"export package 0.1.0-dev+3f89bdadd682, class public\",\n      \"detail\": \"{work}/home/3f89bdadd682/linux\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"graphics.device\",\n      \"severity\": \"ok\",\n      \"summary\": \"{machine}\",\n      \"detail\": \"\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"install.engine\",\n      \"severity\": \"ok\",\n      \"summary\": \"runs from a build tree\",\n      \"detail\": \"{engine}\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"install.engines\",\n      \"severity\": \"ok\",\n      \"summary\": \"0 engines installed in the home\",\n      \"detail\": \"{work}/home\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"install.current\",\n      \"severity\": \"ok\",\n      \"summary\": \"no engine is installed in the home, so none is current\",\n      \"detail\": \"{work}/home\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"install.path\",\n      \"severity\": \"ok\",\n      \"summary\": \"{machine}\",\n      \"detail\": \"{machine}\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"paths.length\",\n      \"severity\": \"ok\",\n      \"summary\": \"no path length limit on macos\",\n      \"detail\": \"\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"platform.linux.csharp\",\n      \"severity\": \"warning\",\n      \"summary\": \"a C# game for Linux does not build on this machine\",\n      \"detail\": \"NativeAOT compiles the game for Linux here, but its link needs a Linux C library (crt objects, libc, libdl, librt) this machine lacks: build it on Linux, or ship the game as a C++ module built there (--module)\",\n      \"fix\": \"build the C# game for Linux on the system the detail names, or ship its game code as a C++ module\",\n      \"runnable\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    }
+  ]
+}

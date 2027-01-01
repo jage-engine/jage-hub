@@ -1,0 +1,92 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "module.install",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "29c802591d84"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 17
+  },
+  "runs": [
+    {
+      "params": {
+        "platform": "android",
+        "accept": [
+          "fixture-licence=f2bf5ee84871"
+        ],
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "install",
+        "android",
+        "--accept-licence",
+        "fixture-licence=f2bf5ee84871",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"download tool\",\"done\":273,\"total\":273}}\n{\"progress\":{\"step\":\"unpack tool\",\"done\":0,\"total\":0}}\n{\"progress\":{\"step\":\"installed tool\",\"done\":1,\"total\":1}}\n{\"progress\":{\"step\":\"download kit\",\"done\":174,\"total\":174}}\n{\"progress\":{\"step\":\"unpack kit\",\"done\":0,\"total\":0}}\n{\"progress\":{\"step\":\"installed kit\",\"done\":1,\"total\":1}}\n{\"ok\":true,\"result\":{\"platform\":\"android\",\"tool_home\":\"{work}/home/tools\",\"parts\":[{\"id\":\"tool\",\"title\":\"Fixture tool\",\"version\":\"1.0\",\"state\":\"installed\",\"folder\":\"{work}/home/tools/fx/tool/1.0\",\"files\":2,\"bytes\":35},{\"id\":\"kit\",\"title\":\"Fixture kit\",\"version\":\"2.1\",\"state\":\"installed\",\"folder\":\"{work}/home/tools/fx/kit-2.1\",\"files\":2,\"bytes\":33}]},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "install",
+        "android",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"download tool\",\"done\":273,\"total\":273}}\n{\"progress\":{\"step\":\"unpack tool\",\"done\":0,\"total\":0}}\n{\"progress\":{\"step\":\"installed tool\",\"done\":1,\"total\":1}}\n{\"progress\":{\"step\":\"download kit\",\"done\":174,\"total\":174}}\n{\"progress\":{\"step\":\"unpack kit\",\"done\":0,\"total\":0}}\n{\"progress\":{\"step\":\"installed kit\",\"done\":1,\"total\":1}}\n{\"ok\":true,\"result\":{\"platform\":\"android\",\"tool_home\":\"{work}/home/tools\",\"parts\":[{\"id\":\"tool\",\"title\":\"Fixture tool\",\"version\":\"1.0\",\"state\":\"installed\",\"folder\":\"{work}/home/tools/fx/tool/1.0\",\"files\":2,\"bytes\":35},{\"id\":\"kit\",\"title\":\"Fixture kit\",\"version\":\"2.1\",\"state\":\"installed\",\"folder\":\"{work}/home/tools/fx/kit-2.1\",\"files\":2,\"bytes\":33}]},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "accept": [
+          "fixture-licence=69ff4fe2b3da"
+        ],
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "install",
+        "android",
+        "--accept-licence",
+        "fixture-licence=69ff4fe2b3da",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"download tool\",\"done\":273,\"total\":273}}\n{\"progress\":{\"step\":\"unpack tool\",\"done\":0,\"total\":0}}\n{\"progress\":{\"step\":\"installed tool\",\"done\":1,\"total\":1}}\n{\"progress\":{\"step\":\"download kit\",\"done\":174,\"total\":174}}\n{\"progress\":{\"step\":\"unpack kit\",\"done\":0,\"total\":0}}\n{\"progress\":{\"step\":\"installed kit\",\"done\":1,\"total\":1}}\n{\"ok\":true,\"result\":{\"platform\":\"android\",\"tool_home\":\"{work}/home/tools\",\"parts\":[{\"id\":\"tool\",\"title\":\"Fixture tool\",\"version\":\"1.0\",\"state\":\"installed\",\"folder\":\"{work}/home/tools/fx/tool/1.0\",\"files\":2,\"bytes\":35},{\"id\":\"kit\",\"title\":\"Fixture kit\",\"version\":\"2.1\",\"state\":\"installed\",\"folder\":\"{work}/home/tools/fx/kit-2.1\",\"files\":2,\"bytes\":33}]},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android"
+      },
+      "args": [
+        "engine",
+        "module",
+        "install",
+        "android",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 1,
+      "stdout": "{\"ok\":false,\"error\":\"module install failed: the android module needs the licence fixture-licence (SHA-256 69ff4fe2b3da9fb1f89bcde3d8c36663426b3067762fae768afed087d8dc901b) accepted: read it with jage engine module licence android, then pass --accept-licence fixture-licence=<the first 12 hex digits of that hash>\",\"seconds\":0}\n",
+      "stderr": ""
+    }
+  ]
+}

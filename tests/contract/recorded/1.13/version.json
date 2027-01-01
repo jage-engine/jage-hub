@@ -1,0 +1,25 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "version",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "bc942942a52c"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 13
+  },
+  "runs": [
+    {
+      "params": {},
+      "args": [
+        "version"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "jage 0.1.0-dev+bc942942a52c (editor profile)\nbuild {build}\n",
+      "stderr": ""
+    }
+  ]
+}

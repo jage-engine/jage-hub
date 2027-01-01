@@ -1,0 +1,185 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "module.plan",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "bc942942a52c"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 13
+  },
+  "runs": [
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "plan",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"host\": \"macos-arm64\",\n  \"parts\": [\n    {\n      \"id\": \"tool\",\n      \"title\": \"Fixture tool\",\n      \"version\": \"1.0\",\n      \"url\": \"http://127.0.0.1:{port}/tool-1.0.zip\",\n      \"file\": \"tool-1.0.zip\",\n      \"size\": 265,\n      \"sha256\": \"fa55a7850607e4c719806109257593e197d6fb00fc2002d99b52dea932f79765\",\n      \"format\": \"zip\",\n      \"folder\": \"fx/tool/1.0\",\n      \"licence\": \"fixture-licence\",\n      \"csharp_only\": false\n    },\n    {\n      \"id\": \"kit\",\n      \"title\": \"Fixture kit\",\n      \"version\": \"2.1\",\n      \"url\": \"http://127.0.0.1:{port}/kit-2.1.tar.gz\",\n      \"file\": \"kit-2.1.tar.gz\",\n      \"size\": 174,\n      \"sha256\": \"1505e651fae894432100e98982b5a85399324d5a72b09e0e5908e30518bfb04e\",\n      \"format\": \"tar.gz\",\n      \"folder\": \"fx/kit-2.1\",\n      \"licence\": \"fixture-free\",\n      \"csharp_only\": false\n    }\n  ],\n  \"licence_source\": \"http://127.0.0.1:{port}/repository.xml\",\n  \"licence_file\": \"repository.xml\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accept\": true\n    },\n    {\n      \"id\": \"fixture-free\",\n      \"title\": \"Fixture free licence\",\n      \"terms_url\": \"https://example.invalid/free\",\n      \"accept\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "plan",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"host\": \"macos-arm64\",\n  \"parts\": [\n    {\n      \"id\": \"tool\",\n      \"title\": \"Fixture tool\",\n      \"version\": \"1.0\",\n      \"url\": \"http://127.0.0.1:{port}/tool-1.0.zip\",\n      \"file\": \"tool-1.0.zip\",\n      \"size\": 265,\n      \"sha256\": \"fa55a7850607e4c719806109257593e197d6fb00fc2002d99b52dea932f79765\",\n      \"format\": \"zip\",\n      \"folder\": \"fx/tool/1.0\",\n      \"licence\": \"fixture-licence\",\n      \"csharp_only\": false\n    },\n    {\n      \"id\": \"kit\",\n      \"title\": \"Fixture kit\",\n      \"version\": \"2.1\",\n      \"url\": \"http://127.0.0.1:{port}/kit-2.1.tar.gz\",\n      \"file\": \"kit-2.1.tar.gz\",\n      \"size\": 174,\n      \"sha256\": \"1505e651fae894432100e98982b5a85399324d5a72b09e0e5908e30518bfb04e\",\n      \"format\": \"tar.gz\",\n      \"folder\": \"fx/kit-2.1\",\n      \"licence\": \"fixture-free\",\n      \"csharp_only\": false\n    }\n  ],\n  \"licence_source\": \"http://127.0.0.1:{port}/repository.xml\",\n  \"licence_file\": \"repository.xml\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accept\": true\n    },\n    {\n      \"id\": \"fixture-free\",\n      \"title\": \"Fixture free licence\",\n      \"terms_url\": \"https://example.invalid/free\",\n      \"accept\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "plan",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"host\": \"macos-arm64\",\n  \"parts\": [\n    {\n      \"id\": \"tool\",\n      \"title\": \"Fixture tool\",\n      \"version\": \"1.0\",\n      \"url\": \"http://127.0.0.1:{port}/tool-1.0.zip\",\n      \"file\": \"tool-1.0.zip\",\n      \"size\": 265,\n      \"sha256\": \"fa55a7850607e4c719806109257593e197d6fb00fc2002d99b52dea932f79765\",\n      \"format\": \"zip\",\n      \"folder\": \"fx/tool/1.0\",\n      \"licence\": \"fixture-licence\",\n      \"csharp_only\": false\n    },\n    {\n      \"id\": \"kit\",\n      \"title\": \"Fixture kit\",\n      \"version\": \"2.1\",\n      \"url\": \"http://127.0.0.1:{port}/kit-2.1.tar.gz\",\n      \"file\": \"kit-2.1.tar.gz\",\n      \"size\": 174,\n      \"sha256\": \"1505e651fae894432100e98982b5a85399324d5a72b09e0e5908e30518bfb04e\",\n      \"format\": \"tar.gz\",\n      \"folder\": \"fx/kit-2.1\",\n      \"licence\": \"fixture-free\",\n      \"csharp_only\": false\n    }\n  ],\n  \"licence_source\": \"http://127.0.0.1:{port}/repository.xml\",\n  \"licence_file\": \"repository.xml\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accept\": true\n    },\n    {\n      \"id\": \"fixture-free\",\n      \"title\": \"Fixture free licence\",\n      \"terms_url\": \"https://example.invalid/free\",\n      \"accept\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "plan",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"host\": \"macos-arm64\",\n  \"parts\": [\n    {\n      \"id\": \"tool\",\n      \"title\": \"Fixture tool\",\n      \"version\": \"1.0\",\n      \"url\": \"http://127.0.0.1:{port}/tool-1.0.zip\",\n      \"file\": \"tool-1.0.zip\",\n      \"size\": 265,\n      \"sha256\": \"fa55a7850607e4c719806109257593e197d6fb00fc2002d99b52dea932f79765\",\n      \"format\": \"zip\",\n      \"folder\": \"fx/tool/1.0\",\n      \"licence\": \"fixture-licence\",\n      \"csharp_only\": false\n    },\n    {\n      \"id\": \"kit\",\n      \"title\": \"Fixture kit\",\n      \"version\": \"2.1\",\n      \"url\": \"http://127.0.0.1:{port}/kit-2.1.tar.gz\",\n      \"file\": \"kit-2.1.tar.gz\",\n      \"size\": 174,\n      \"sha256\": \"1505e651fae894432100e98982b5a85399324d5a72b09e0e5908e30518bfb04e\",\n      \"format\": \"tar.gz\",\n      \"folder\": \"fx/kit-2.1\",\n      \"licence\": \"fixture-free\",\n      \"csharp_only\": false\n    }\n  ],\n  \"licence_source\": \"http://127.0.0.1:{port}/repository.xml\",\n  \"licence_file\": \"repository.xml\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accept\": true\n    },\n    {\n      \"id\": \"fixture-free\",\n      \"title\": \"Fixture free licence\",\n      \"terms_url\": \"https://example.invalid/free\",\n      \"accept\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "plan",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"host\": \"macos-arm64\",\n  \"parts\": [\n    {\n      \"id\": \"tool\",\n      \"title\": \"Fixture tool\",\n      \"version\": \"1.0\",\n      \"url\": \"http://127.0.0.1:{port}/tool-1.0.zip\",\n      \"file\": \"tool-1.0.zip\",\n      \"size\": 265,\n      \"sha256\": \"fa55a7850607e4c719806109257593e197d6fb00fc2002d99b52dea932f79765\",\n      \"format\": \"zip\",\n      \"folder\": \"fx/tool/1.0\",\n      \"licence\": \"fixture-licence\",\n      \"csharp_only\": false\n    },\n    {\n      \"id\": \"kit\",\n      \"title\": \"Fixture kit\",\n      \"version\": \"2.1\",\n      \"url\": \"http://127.0.0.1:{port}/kit-2.1.tar.gz\",\n      \"file\": \"kit-2.1.tar.gz\",\n      \"size\": 174,\n      \"sha256\": \"1505e651fae894432100e98982b5a85399324d5a72b09e0e5908e30518bfb04e\",\n      \"format\": \"tar.gz\",\n      \"folder\": \"fx/kit-2.1\",\n      \"licence\": \"fixture-free\",\n      \"csharp_only\": false\n    }\n  ],\n  \"licence_source\": \"http://127.0.0.1:{port}/repository.xml\",\n  \"licence_file\": \"repository.xml\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accept\": true\n    },\n    {\n      \"id\": \"fixture-free\",\n      \"title\": \"Fixture free licence\",\n      \"terms_url\": \"https://example.invalid/free\",\n      \"accept\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "plan",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"host\": \"macos-arm64\",\n  \"parts\": [\n    {\n      \"id\": \"tool\",\n      \"title\": \"Fixture tool\",\n      \"version\": \"1.0\",\n      \"url\": \"http://127.0.0.1:{port}/tool-1.0.zip\",\n      \"file\": \"tool-1.0.zip\",\n      \"size\": 265,\n      \"sha256\": \"fa55a7850607e4c719806109257593e197d6fb00fc2002d99b52dea932f79765\",\n      \"format\": \"zip\",\n      \"folder\": \"fx/tool/1.0\",\n      \"licence\": \"fixture-licence\",\n      \"csharp_only\": false\n    },\n    {\n      \"id\": \"kit\",\n      \"title\": \"Fixture kit\",\n      \"version\": \"2.1\",\n      \"url\": \"http://127.0.0.1:{port}/kit-2.1.tar.gz\",\n      \"file\": \"kit-2.1.tar.gz\",\n      \"size\": 174,\n      \"sha256\": \"1505e651fae894432100e98982b5a85399324d5a72b09e0e5908e30518bfb04e\",\n      \"format\": \"tar.gz\",\n      \"folder\": \"fx/kit-2.1\",\n      \"licence\": \"fixture-free\",\n      \"csharp_only\": false\n    }\n  ],\n  \"licence_source\": \"http://127.0.0.1:{port}/repository.xml\",\n  \"licence_file\": \"repository.xml\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accept\": true\n    },\n    {\n      \"id\": \"fixture-free\",\n      \"title\": \"Fixture free licence\",\n      \"terms_url\": \"https://example.invalid/free\",\n      \"accept\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "plan",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"host\": \"macos-arm64\",\n  \"parts\": [\n    {\n      \"id\": \"tool\",\n      \"title\": \"Fixture tool\",\n      \"version\": \"1.0\",\n      \"url\": \"http://127.0.0.1:{port}/tool-1.0.zip\",\n      \"file\": \"tool-1.0.zip\",\n      \"size\": 265,\n      \"sha256\": \"fa55a7850607e4c719806109257593e197d6fb00fc2002d99b52dea932f79765\",\n      \"format\": \"zip\",\n      \"folder\": \"fx/tool/1.0\",\n      \"licence\": \"fixture-licence\",\n      \"csharp_only\": false\n    },\n    {\n      \"id\": \"kit\",\n      \"title\": \"Fixture kit\",\n      \"version\": \"2.1\",\n      \"url\": \"http://127.0.0.1:{port}/kit-2.1.tar.gz\",\n      \"file\": \"kit-2.1.tar.gz\",\n      \"size\": 174,\n      \"sha256\": \"1505e651fae894432100e98982b5a85399324d5a72b09e0e5908e30518bfb04e\",\n      \"format\": \"tar.gz\",\n      \"folder\": \"fx/kit-2.1\",\n      \"licence\": \"fixture-free\",\n      \"csharp_only\": false\n    }\n  ],\n  \"licence_source\": \"http://127.0.0.1:{port}/repository.xml\",\n  \"licence_file\": \"repository.xml\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accept\": true\n    },\n    {\n      \"id\": \"fixture-free\",\n      \"title\": \"Fixture free licence\",\n      \"terms_url\": \"https://example.invalid/free\",\n      \"accept\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "plan",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"host\": \"macos-arm64\",\n  \"parts\": [\n    {\n      \"id\": \"tool\",\n      \"title\": \"Fixture tool\",\n      \"version\": \"1.0\",\n      \"url\": \"http://127.0.0.1:{port}/tool-1.0.zip\",\n      \"file\": \"tool-1.0.zip\",\n      \"size\": 265,\n      \"sha256\": \"fa55a7850607e4c719806109257593e197d6fb00fc2002d99b52dea932f79765\",\n      \"format\": \"zip\",\n      \"folder\": \"fx/tool/1.0\",\n      \"licence\": \"fixture-licence\",\n      \"csharp_only\": false\n    },\n    {\n      \"id\": \"kit\",\n      \"title\": \"Fixture kit\",\n      \"version\": \"2.1\",\n      \"url\": \"http://127.0.0.1:{port}/kit-2.1.tar.gz\",\n      \"file\": \"kit-2.1.tar.gz\",\n      \"size\": 174,\n      \"sha256\": \"1505e651fae894432100e98982b5a85399324d5a72b09e0e5908e30518bfb04e\",\n      \"format\": \"tar.gz\",\n      \"folder\": \"fx/kit-2.1\",\n      \"licence\": \"fixture-free\",\n      \"csharp_only\": false\n    }\n  ],\n  \"licence_source\": \"http://127.0.0.1:{port}/repository.xml\",\n  \"licence_file\": \"repository.xml\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accept\": true\n    },\n    {\n      \"id\": \"fixture-free\",\n      \"title\": \"Fixture free licence\",\n      \"terms_url\": \"https://example.invalid/free\",\n      \"accept\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "plan",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"host\": \"macos-arm64\",\n  \"parts\": [\n    {\n      \"id\": \"tool\",\n      \"title\": \"Fixture tool\",\n      \"version\": \"1.0\",\n      \"url\": \"http://127.0.0.1:{port}/tool-1.0.zip\",\n      \"file\": \"tool-1.0.zip\",\n      \"size\": 265,\n      \"sha256\": \"fa55a7850607e4c719806109257593e197d6fb00fc2002d99b52dea932f79765\",\n      \"format\": \"zip\",\n      \"folder\": \"fx/tool/1.0\",\n      \"licence\": \"fixture-licence\",\n      \"csharp_only\": false\n    },\n    {\n      \"id\": \"kit\",\n      \"title\": \"Fixture kit\",\n      \"version\": \"2.1\",\n      \"url\": \"http://127.0.0.1:{port}/kit-2.1.tar.gz\",\n      \"file\": \"kit-2.1.tar.gz\",\n      \"size\": 174,\n      \"sha256\": \"1505e651fae894432100e98982b5a85399324d5a72b09e0e5908e30518bfb04e\",\n      \"format\": \"tar.gz\",\n      \"folder\": \"fx/kit-2.1\",\n      \"licence\": \"fixture-free\",\n      \"csharp_only\": false\n    }\n  ],\n  \"licence_source\": \"http://127.0.0.1:{port}/repository.xml\",\n  \"licence_file\": \"repository.xml\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accept\": true\n    },\n    {\n      \"id\": \"fixture-free\",\n      \"title\": \"Fixture free licence\",\n      \"terms_url\": \"https://example.invalid/free\",\n      \"accept\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "plan",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"host\": \"macos-arm64\",\n  \"parts\": [\n    {\n      \"id\": \"tool\",\n      \"title\": \"Fixture tool\",\n      \"version\": \"1.0\",\n      \"url\": \"http://127.0.0.1:{port}/tool-1.0.zip\",\n      \"file\": \"tool-1.0.zip\",\n      \"size\": 265,\n      \"sha256\": \"fa55a7850607e4c719806109257593e197d6fb00fc2002d99b52dea932f79765\",\n      \"format\": \"zip\",\n      \"folder\": \"fx/tool/1.0\",\n      \"licence\": \"fixture-licence\",\n      \"csharp_only\": false\n    },\n    {\n      \"id\": \"kit\",\n      \"title\": \"Fixture kit\",\n      \"version\": \"2.1\",\n      \"url\": \"http://127.0.0.1:{port}/kit-2.1.tar.gz\",\n      \"file\": \"kit-2.1.tar.gz\",\n      \"size\": 174,\n      \"sha256\": \"1505e651fae894432100e98982b5a85399324d5a72b09e0e5908e30518bfb04e\",\n      \"format\": \"tar.gz\",\n      \"folder\": \"fx/kit-2.1\",\n      \"licence\": \"fixture-free\",\n      \"csharp_only\": false\n    }\n  ],\n  \"licence_source\": \"http://127.0.0.1:{port}/repository.xml\",\n  \"licence_file\": \"repository.xml\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accept\": true\n    },\n    {\n      \"id\": \"fixture-free\",\n      \"title\": \"Fixture free licence\",\n      \"terms_url\": \"https://example.invalid/free\",\n      \"accept\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    }
+  ]
+}

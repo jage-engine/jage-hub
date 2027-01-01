@@ -1,0 +1,13 @@
+#include "identity.hpp"
+
+namespace jage::hub {
+
+std::string_view hub_version_name() noexcept { return "@JAGE_HUB_VERSION_NAME@"; }
+std::string_view hub_version() noexcept { return "@JAGE_HUB_VERSION_NAME@+@JAGE_HUB_COMMIT@"; }
+std::string_view hub_build_commit() noexcept { return "@JAGE_HUB_COMMIT@"; }
+std::string_view hub_engine_pin() noexcept { return "@JAGE_HUB_ENGINE_COMMIT@"; }
+std::string_view hub_public_source() noexcept { return "@JAGE_HUB_PUBLIC_SOURCE@"; }
+std::string_view hub_public_source_name() noexcept { return "@JAGE_HUB_PUBLIC_SOURCE_NAME@"; }
+std::string_view hub_download_page() noexcept { return "@JAGE_HUB_DOWNLOAD_PAGE@"; }
+
+}  // namespace jage::hub

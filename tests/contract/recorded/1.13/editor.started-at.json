@@ -1,0 +1,35 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "editor.started-at",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "bc942942a52c"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 13
+  },
+  "runs": [
+    {
+      "params": {
+        "folder": "{work}/Fixture",
+        "started_at_ms": 1
+      },
+      "args": [
+        "editor",
+        "{work}/Fixture",
+        "--started-at",
+        "1"
+      ],
+      "ran": [
+        "--headless",
+        "--frames",
+        "1"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+<UI>
+  <VisualElement name="hub" class="hub">
+    <VisualElement name="menubar" class="hub-menubar">
+      <Button name="menu-file" class="hub-menu" text="File"/>
+      <Button name="menu-window" class="hub-menu" text="Window"/>
+      <Button name="menu-help" class="hub-menu" text="Help"/>
+    </VisualElement>
+    <VisualElement name="body" class="hub-body">
+      <VisualElement name="rail" class="hub-rail">
+        <VisualElement class="hub-brand">
+          <Image name="brand-mark" class="hub-brand-mark" src="jage-mark"/>
+          <VisualElement class="hub-title-block">
+            <Label class="hub-brand-name" text="JAGE Hub"/>
+            <Label class="hub-brand-sub" text="by SilentFuture"/>
+          </VisualElement>
+        </VisualElement>
+        <Button name="rail-projects" class="hub-rail-entry"><VisualElement class="hub-icon hub-rail-icon" icon="projects"/><Label class="hub-rail-label" text="Projects"/></Button>
+        <Button name="rail-new-project" class="hub-rail-entry"><VisualElement class="hub-icon hub-rail-icon" icon="new-project"/><Label class="hub-rail-label" text="New project"/></Button>
+        <Button name="rail-engines" class="hub-rail-entry"><VisualElement class="hub-icon hub-rail-icon" icon="engines"/><Label class="hub-rail-label" text="Engines"/></Button>
+        <Button name="rail-platforms" class="hub-rail-entry"><VisualElement class="hub-icon hub-rail-icon" icon="platforms"/><Label class="hub-rail-label" text="Platforms"/></Button>
+        <Button name="rail-packages" class="hub-rail-entry"><VisualElement class="hub-icon hub-rail-icon" icon="packages"/><Label class="hub-rail-label" text="Packages"/></Button>
+        <Button name="rail-learn" class="hub-rail-entry"><VisualElement class="hub-icon hub-rail-icon" icon="learn"/><Label class="hub-rail-label" text="Learn"/></Button>
+        <VisualElement class="hub-rail-gap"/>
+        <VisualElement class="hub-rail-foot">
+          <Button name="rail-logs" class="hub-rail-entry hub-rail-small"><VisualElement class="hub-icon hub-rail-icon" icon="logs"/><Label class="hub-rail-label" text="Open Logs Folder"/></Button>
+          <Button name="rail-about" class="hub-rail-entry hub-rail-small"><VisualElement class="hub-icon hub-rail-icon" icon="about"/><Label class="hub-rail-label" text="About JAGE Hub"/></Button>
+        </VisualElement>
+      </VisualElement>
+      <VisualElement name="pages" class="hub-pages">
+        <VisualElement name="page-projects" class="hub-page">
+          <VisualElement class="hub-page-head">
+            <VisualElement class="hub-title-block">
+              <Label class="hub-page-title" text="Projects"/>
+              <Label class="hub-page-sub" text="Open an existing game project or create a new one."/>
+            </VisualElement>
+            <VisualElement class="hub-grow"/>
+            <VisualElement class="hub-field-wrap hub-search">
+              <TextField name="projects-search" class="hub-grow hub-search-field"/>
+              <VisualElement class="hub-icon hub-field-icon" icon="search"/>
+              <Label name="projects-search-placeholder" class="hub-placeholder hub-search-placeholder" text="Filter projects…"/>
+            </VisualElement>
+            <Button name="projects-open" class="hub-button" text="Open existing…"/>
+            <Button name="projects-new" class="hub-button hub-button-primary hub-icon-button"><VisualElement class="hub-icon hub-button-icon" icon="plus"/><Label class="hub-button-label" text="New project"/></Button>
+          </VisualElement>
+          <VisualElement class="hub-page-body">
+            <Label name="projects-line" class="hub-line hidden"/>
+            <VisualElement name="projects-head" class="hub-section-head">
+              <Label name="projects-count" class="hub-section-title" text="Recent projects"/>
+              <VisualElement class="hub-grow"/>
+              <Label class="hub-section-hint" text="Click any project to open it in JAGE Editor"/>
+            </VisualElement>
+            <ScrollView name="projects-list" class="hub-list"/>
+          </VisualElement>
+        </VisualElement>
+        <VisualElement name="page-new-project" class="hub-page">
+          <VisualElement class="hub-page-head">
+            <VisualElement class="hub-title-block">
+              <Label class="hub-page-title hub-new-title" text="New project"/>
+              <Label class="hub-page-sub" text="Pick a starter template and folder to launch straight into the JAGE Editor."/>
+            </VisualElement>
+            <VisualElement class="hub-grow"/>
+            <Label class="hub-field-label" text="Engine"/>
+            <Dropdown name="new-engine" class="hub-engine-choice hub-new-engine"/>
+          </VisualElement>
+          <VisualElement class="hub-page-body">
+            <Label name="new-line" class="hub-line hidden"/>
+            <Button name="new-show" class="hub-link hub-new-show hidden" text="Show in Finder"/>
+            <VisualElement name="new-left-out" class="hub-rows"/>
+            <VisualElement class="hub-filter">
+              <VisualElement name="new-pills" class="hub-pills"/>
+              <VisualElement class="hub-field-wrap hub-filter-search">
+                <TextField name="new-search" class="hub-grow hub-search-field"/>
+              <VisualElement class="hub-icon hub-field-icon" icon="search"/>
+                <Label name="new-search-placeholder" class="hub-placeholder hub-search-placeholder" text="Search templates…"/>
+              </VisualElement>
+            </VisualElement>
+            <ScrollView name="new-gallery" class="hub-list hub-gallery">
+              <VisualElement name="new-templates" class="hub-template-gallery"/>
+            </ScrollView>
+          </VisualElement>
+          <VisualElement class="hub-project-bar">
+            <VisualElement class="hub-project-bar-row">
+              <VisualElement class="hub-project-bar-name">
+                <Label class="hub-field-caption" text="Project name"/>
+                <VisualElement class="hub-row">
+                  <VisualElement class="hub-field-wrap">
+                    <TextField name="new-name" class="hub-grow"/>
+                    <Label name="new-name-placeholder" class="hub-placeholder" text="MyGame"/>
+                  </VisualElement>
+                  <Label name="new-checking" class="hub-new-checking hidden" text="checking"/>
+                </VisualElement>
+              </VisualElement>
+              <VisualElement class="hub-project-bar-location">
+                <Label class="hub-field-caption" text="Location"/>
+                <VisualElement class="hub-row">
+                  <VisualElement class="hub-field-wrap">
+                    <TextField name="new-location" class="hub-grow"/>
+                    <Label name="new-location-placeholder" class="hub-placeholder" text="Choose a folder"/>
+                  </VisualElement>
+                  <Button name="new-browse" class="hub-button" text="Browse…"/>
+                </VisualElement>
+              </VisualElement>
+              <Button name="new-create" class="hub-button hub-button-primary hub-project-bar-create" text="Create project"/>
+            </VisualElement>
+            <VisualElement class="hub-project-bar-meta">
+              <Label name="new-target" class="hub-form-value"/>
+              <Label name="new-count" class="hub-note"/>
+            </VisualElement>
+            <Label name="new-check" class="hub-new-check hidden"/>
+          </VisualElement>
+        </VisualElement>
+        <VisualElement name="page-engines" class="hub-page">
+          <VisualElement name="engines-start" class="hub-start hidden">
+            <VisualElement class="hub-card hub-start-card">
+              <Image class="hub-start-mark" src="jage-mark-large"/>
+              <Label name="start-title" class="hub-start-title"/>
+              <Label name="start-text" class="hub-start-text"/>
+              <Label name="start-trouble" class="hub-start-trouble hidden"/>
+              <Button name="start-go" class="hub-button hub-button-primary hub-start-go"/>
+              <Label name="start-step" class="hub-start-step hidden"/>
+              <ProgressBar name="start-progress" class="hub-start-progress hidden"/>
+              <Button name="start-cancel" class="hub-button hub-start-cancel hidden" text="Cancel"/>
+              <Label name="start-facts" class="hub-start-facts hidden"/>
+              <VisualElement name="start-links" class="hub-start-links">
+                <Button name="start-file" class="hub-link hub-start-link" text="Install from a file…"/>
+                <Button name="start-feed" class="hub-link hub-start-link" text="Add a team's feed…"/>
+              </VisualElement>
+            </VisualElement>
+          </VisualElement>
+          <VisualElement name="engines-head" class="hub-page-head">
+            <VisualElement class="hub-title-block">
+              <Label class="hub-page-title" text="Engines"/>
+              <Label class="hub-page-sub" text="Change engine versions, verify installs, and configure update feeds."/>
+            </VisualElement>
+            <VisualElement class="hub-grow"/>
+            <Button name="engines-update" class="hub-button hub-button-primary hidden"/>
+            <Button name="engines-install-file" class="hub-button" text="Install from file…"/>
+            <Button name="engines-check" class="hub-button hub-button-primary" text="Check for updates"/>
+          </VisualElement>
+          <VisualElement name="engines-body" class="hub-page-body">
+            <Label name="engines-line" class="hub-line hidden"/>
+            <Label name="engines-status" class="hub-line hidden"/>
+            <ScrollView name="engines-scroll" class="hub-list">
+              <Label name="engines-installed-title" class="hub-section-title" text="Installed versions"/>
+              <VisualElement name="engines-installed" class="hub-rows"/>
+              <Label class="hub-section-title" text="Available from your feeds"/>
+              <Label name="engines-available-line" class="hub-detail"/>
+              <VisualElement name="engines-available" class="hub-rows hub-card hub-rows-card"/>
+              <Label class="hub-section-title" text="Release feeds"/>
+              <VisualElement class="hub-card hub-feed-card">
+                <VisualElement class="hub-row">
+                  <VisualElement class="hub-topic-copy">
+                    <Label class="hub-card-title" text="Engine update feeds"/>
+                    <Label class="hub-card-meta" text="Connect a feed or a local package folder to download new engine releases and platform modules."/>
+                  </VisualElement>
+                  <Button name="feeds-public" class="hub-button hidden" text="Add the public source"/>
+                  <Button name="feeds-add" class="hub-button hub-button-primary" text="Add Feed…"/>
+                </VisualElement>
+                <Label name="engines-feeds-line" class="hub-detail"/>
+                <VisualElement name="engines-feeds" class="hub-rows"/>
+                <Toggle name="engines-check-feeds" class="hub-toggle" text="Check feeds when the window opens"/>
+              </VisualElement>
+            </ScrollView>
+          </VisualElement>
+        </VisualElement>
+        <VisualElement name="page-platforms" class="hub-page">
+          <VisualElement class="hub-page-head">
+            <VisualElement class="hub-title-block">
+              <Label class="hub-page-title" text="Platforms"/>
+              <Label class="hub-page-sub" text="Manage target runtimes, SDK toolchains, and connected test devices."/>
+            </VisualElement>
+            <VisualElement class="hub-grow"/>
+            <Label class="hub-field-label" text="Engine"/>
+            <Dropdown name="platforms-engine" class="hub-engine-choice"/>
+            <Button name="platforms-refresh" class="hub-button hub-icon-button"><VisualElement class="hub-icon hub-button-icon" icon="refresh"/><Label class="hub-button-label" text="Refresh"/></Button>
+          </VisualElement>
+          <VisualElement class="hub-page-body">
+            <Label name="platforms-line" class="hub-line hidden"/>
+            <VisualElement name="platforms-reading" class="hub-package-head hidden">
+              <Label name="platforms-reading-text" class="hub-detail hub-grow"/>
+              <Button name="platforms-read-cancel" class="hub-button" text="Cancel"/>
+            </VisualElement>
+            <ScrollView name="platforms-list" class="hub-list"/>
+          </VisualElement>
+        </VisualElement>
+        <VisualElement name="page-packages" class="hub-page">
+          <VisualElement class="hub-page-head">
+            <VisualElement class="hub-title-block">
+              <Label class="hub-page-title" text="Packages"/>
+              <Label name="packages-engine" class="hub-page-sub"/>
+            </VisualElement>
+            <VisualElement class="hub-grow"/>
+            <Label class="hub-field-label" text="Project"/>
+            <Dropdown name="packages-project" class="hub-engine-choice"/>
+            <Button name="packages-refresh" class="hub-button" text="Refresh"/>
+          </VisualElement>
+          <VisualElement class="hub-page-body">
+            <Label name="packages-line" class="hub-line hidden"/>
+            <VisualElement name="packages-reading" class="hub-package-head hidden">
+              <Label name="packages-reading-text" class="hub-detail hub-grow"/>
+              <Button name="packages-read-cancel" class="hub-button" text="Cancel"/>
+            </VisualElement>
+            <VisualElement name="packages-notes" class="hub-package-list"/>
+            <ScrollView name="packages-body" class="hub-list hidden">
+              <VisualElement name="packages-banner" class="hub-banner hidden">
+                <Label name="packages-banner-text" class="hub-banner-text"/>
+                <Button name="packages-banner-action" class="hub-button hub-button-primary" text="Resolve"/>
+              </VisualElement>
+              <VisualElement class="hub-package-head">
+                <Label class="hub-section-title" text="In project"/>
+                <VisualElement class="hub-grow"/>
+                <Button name="packages-update-all" class="hub-button" text="Update all"/>
+              </VisualElement>
+              <VisualElement name="packages-rows" class="hub-package-list hub-card hub-rows-card"/>
+              <VisualElement name="packages-detail" class="hub-package-detail hidden">
+                <Label name="package-detail-title" class="hub-about-name"/>
+                <Label name="package-detail-text" class="hub-dialog-text"/>
+                <VisualElement class="hub-package-head">
+                  <Dropdown name="package-detail-versions" class="hub-engine-choice hidden"/>
+                  <Button name="package-detail-update" class="hub-button hidden" text="Update to"/>
+                </VisualElement>
+              </VisualElement>
+              <VisualElement class="hub-package-head">
+                <Label class="hub-section-title" text="Available"/>
+                <VisualElement class="hub-grow"/>
+                <VisualElement class="hub-field-wrap hub-search">
+                  <TextField name="packages-search" class="hub-grow hub-search-field"/>
+              <VisualElement class="hub-icon hub-field-icon" icon="search"/>
+                  <Label name="packages-search-placeholder" class="hub-placeholder hub-search-placeholder" text="Search packages…"/>
+                </VisualElement>
+                <Button name="packages-check" class="hub-button" text="Check feeds"/>
+              </VisualElement>
+              <VisualElement name="packages-feeds" class="hub-package-list"/>
+              <VisualElement name="packages-available" class="hub-package-list hub-card hub-rows-card"/>
+              <VisualElement class="hub-package-head">
+                <Label class="hub-section-title" text="Storage"/>
+                <VisualElement class="hub-grow"/>
+                <Button name="packages-store-remove" class="hub-button hidden" text="Remove unused"/>
+              </VisualElement>
+              <Label name="packages-storage" class="hub-detail"/>
+              <Label name="packages-closed" class="hub-line hidden"/>
+            </ScrollView>
+          </VisualElement>
+        </VisualElement>
+        <VisualElement name="page-learn" class="hub-page">
+          <VisualElement class="hub-page-head">
+            <VisualElement class="hub-title-block">
+              <Label class="hub-page-title" text="Learn"/>
+              <Label class="hub-page-sub" text="Guided tutorials and topic documentation for building games with JAGE."/>
+            </VisualElement>
+            <VisualElement class="hub-grow"/>
+            <VisualElement class="hub-field-wrap hub-learn-search">
+              <TextField name="learn-search" class="hub-grow hub-search-field"/>
+              <VisualElement class="hub-icon hub-field-icon" icon="search"/>
+              <Label name="learn-search-placeholder" class="hub-placeholder hub-search-placeholder" text="Search tutorials and guides…"/>
+            </VisualElement>
+            <Label class="hub-field-label" text="Engine"/>
+            <Dropdown name="learn-engine" class="hub-engine-choice"/>
+          </VisualElement>
+          <VisualElement class="hub-page-body">
+            <Label name="learn-line" class="hub-line hidden"/>
+            <ScrollView name="learn-chapters" class="hub-list"/>
+          </VisualElement>
+        </VisualElement>
+        <VisualElement name="page-install" class="hub-page">
+          <VisualElement class="hub-page-head">
+            <VisualElement class="hub-title-block">
+              <Label class="hub-page-title" text="Install JAGE Hub on this machine"/>
+              <Label name="install-sub" class="hub-page-sub" text="JAGE Hub keeps its versions in your JAGE home and updates itself."/>
+            </VisualElement>
+          </VisualElement>
+          <VisualElement class="hub-page-body">
+            <VisualElement class="hub-card hub-panel">
+              <Label name="install-home" class="hub-detail"/>
+              <Label name="install-bytes" class="hub-detail"/>
+              <Label name="install-updates" class="hub-detail hidden"/>
+              <VisualElement name="install-updates-row" class="hub-row hidden">
+                <Button name="install-download" class="hub-link" text="Open the download page"/>
+              </VisualElement>
+              <Label name="install-line" class="hub-line hidden"/>
+              <VisualElement class="hub-dialog-buttons">
+                <Button name="install-quit" class="hub-button" text="Quit"/>
+                <Button name="install-start" class="hub-button hub-button-primary" text="Install"/>
+              </VisualElement>
+            </VisualElement>
+          </VisualElement>
+        </VisualElement>
+        <VisualElement name="page-about" class="hub-page">
+          <VisualElement class="hub-page-head">
+            <VisualElement class="hub-title-block">
+              <Label class="hub-page-title" text="About"/>
+              <Label class="hub-page-sub" text="This JAGE Hub, the engine contract it speaks, its keys, updates and logs."/>
+            </VisualElement>
+            <VisualElement class="hub-grow"/>
+            <Button name="about-uninstall" class="hub-button" text="Uninstall JAGE Hub"/>
+          </VisualElement>
+          <ScrollView name="about-scroll" class="hub-page-body hub-list">
+            <Label name="about-uninstall-line" class="hub-line hidden"/>
+            <VisualElement class="hub-card hub-panel">
+              <Label name="about-version" class="hub-about-name"/>
+              <Label name="about-commit" class="hub-detail"/>
+              <Label name="about-engine" class="hub-detail"/>
+              <Label name="about-contract" class="hub-detail"/>
+            </VisualElement>
+            <Label class="hub-section-title" text="Trusted JAGE Hub keys"/>
+            <VisualElement class="hub-card hub-panel">
+              <VisualElement name="about-keys" class="hub-key-list"/>
+              <Label name="about-development" class="hub-line hidden"/>
+              <Label name="about-build-folder" class="hub-line hidden"/>
+            </VisualElement>
+            <VisualElement name="about-updates" class="hub-rows hidden">
+              <Label class="hub-section-title" text="Updates"/>
+              <VisualElement class="hub-card hub-panel">
+                <Label name="about-channel" class="hub-detail"/>
+                <VisualElement class="hub-row">
+                  <Button name="about-channel-change" class="hub-button" text="Take nightly builds"/>
+                  <Button name="about-download" class="hub-button hidden" text="Open the download page"/>
+                </VisualElement>
+                <Label name="about-update" class="hub-line hidden"/>
+                <VisualElement name="about-versions" class="hub-rows hidden"/>
+              </VisualElement>
+            </VisualElement>
+            <VisualElement name="about-menu" class="hub-rows hidden">
+              <Label class="hub-section-title" text="Applications menu"/>
+              <VisualElement class="hub-card hub-panel">
+                <Label name="about-menu-line" class="hub-line hidden"/>
+                <VisualElement class="hub-row">
+                  <Button name="about-menu-change" class="hub-button"/>
+                </VisualElement>
+              </VisualElement>
+            </VisualElement>
+            <Label class="hub-section-title" text="Logs"/>
+            <VisualElement class="hub-card hub-panel">
+              <Label name="about-editor-log" class="hub-detail"/>
+              <Label name="about-hub-log" class="hub-detail"/>
+              <VisualElement class="hub-row">
+                <Button name="about-open-logs" class="hub-button" text="Open Logs Folder"/>
+              </VisualElement>
+              <Label name="about-logs-line" class="hub-line hidden"/>
+            </VisualElement>
+          </ScrollView>
+        </VisualElement>
+      </VisualElement>
+    </VisualElement>
+    <VisualElement name="status" class="hub-status">
+      <VisualElement name="status-operation" class="hub-status-operations hidden"/>
+      <VisualElement name="status-update" class="hub-status-update hidden">
+        <Label name="status-update-text" class="hub-status-text"/>
+        <Button name="status-update-restart" class="hub-button hidden" text="Restart to update"/>
+        <Button name="status-update-download" class="hub-button hidden" text="Open the download page"/>
+      </VisualElement>
+    </VisualElement>
+    <VisualElement name="menu-scrim" class="hub-menu-scrim hidden"/>
+    <VisualElement name="menu-popup-file" class="hub-menu-popup hidden">
+      <Button name="menu-item-open-project" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="Open Project"/>
+        <Label name="menu-keys-open-project" class="hub-menu-item-keys"/>
+      </Button>
+      <Button name="menu-item-new-project" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="New Project"/>
+        <Label name="menu-keys-new-project" class="hub-menu-item-keys"/>
+      </Button>
+      <Button name="menu-item-quit" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="Quit"/>
+        <Label name="menu-keys-quit" class="hub-menu-item-keys"/>
+      </Button>
+    </VisualElement>
+    <VisualElement name="menu-popup-window" class="hub-menu-popup hidden">
+      <Button name="menu-item-page-projects" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="Projects"/>
+      </Button>
+      <Button name="menu-item-page-new-project" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="New project"/>
+      </Button>
+      <Button name="menu-item-page-engines" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="Engines"/>
+      </Button>
+      <Button name="menu-item-page-platforms" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="Platforms"/>
+      </Button>
+      <Button name="menu-item-page-packages" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="Packages"/>
+      </Button>
+      <Button name="menu-item-page-learn" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="Learn"/>
+      </Button>
+      <Button name="menu-item-page-about" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="About"/>
+      </Button>
+    </VisualElement>
+    <VisualElement name="menu-popup-open-with" class="hub-menu-popup hidden"/>
+    <VisualElement name="menu-popup-row" class="hub-menu-popup hidden">
+      <Button name="menu-item-row-packages" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="Packages"/>
+      </Button>
+      <Button name="menu-item-row-show" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="Show in file manager"/>
+      </Button>
+      <Button name="menu-item-row-remove" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="Remove from list"/>
+      </Button>
+    </VisualElement>
+    <VisualElement name="menu-popup-help" class="hub-menu-popup hidden">
+      <Button name="menu-item-manual" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="Manual"/>
+      </Button>
+      <Button name="menu-item-about" class="hub-menu-item">
+        <Label class="hub-menu-item-title" text="About"/>
+      </Button>
+    </VisualElement>
+    <VisualElement name="dialog-scrim" class="hub-dialog-scrim hidden">
+      <VisualElement name="dialog" class="hub-dialog">
+        <Label name="dialog-text" class="hub-dialog-text"/>
+        <VisualElement class="hub-dialog-buttons">
+          <Button name="dialog-open-current" class="hub-button"/>
+          <Button name="dialog-install" class="hub-button hub-button-primary hidden"/>
+          <Button name="dialog-cancel" class="hub-button" text="Cancel"/>
+        </VisualElement>
+      </VisualElement>
+    </VisualElement>
+    <VisualElement name="box-scrim" class="hub-dialog-scrim hidden">
+      <VisualElement name="box" class="hub-dialog">
+        <Label name="box-text" class="hub-dialog-text"/>
+        <ScrollView name="box-list" class="hub-box-list"/>
+        <VisualElement class="hub-dialog-buttons">
+          <Button name="box-cancel" class="hub-button" text="Cancel"/>
+          <Button name="box-other" class="hub-button hidden"/>
+          <Button name="box-ok" class="hub-button hub-button-primary"/>
+        </VisualElement>
+      </VisualElement>
+    </VisualElement>
+    <VisualElement name="feed-scrim" class="hub-dialog-scrim hidden">
+      <VisualElement name="feed-dialog" class="hub-dialog">
+        <Label class="hub-section-title" text="Add a feed"/>
+        <Label class="hub-dialog-text" text="An access file names the feed, its token and its pin in one file."/>
+        <VisualElement class="hub-dialog-buttons">
+          <Button name="feed-access" class="hub-button hub-button-primary" text="Choose an access file"/>
+        </VisualElement>
+        <Label class="hub-section-title" text="By hand"/>
+        <VisualElement class="hub-form-row">
+          <Label class="hub-form-label" text="Name"/>
+          <TextField name="feed-name" class="hub-form-field"/>
+        </VisualElement>
+        <VisualElement class="hub-form-row">
+          <Label class="hub-form-label" text="Folder or URL"/>
+          <TextField name="feed-location" class="hub-form-field"/>
+          <Button name="feed-folder" class="hub-button" text="Folder"/>
+        </VisualElement>
+        <VisualElement class="hub-form-row">
+          <Label class="hub-form-label" text="Token file"/>
+          <Label name="feed-token-text" class="hub-form-value" text="none"/>
+          <Button name="feed-token" class="hub-button" text="Choose"/>
+        </VisualElement>
+        <VisualElement class="hub-form-row">
+          <Label class="hub-form-label" text="Certificate pin"/>
+          <TextField name="feed-pin" class="hub-form-field"/>
+        </VisualElement>
+        <Label name="feed-line" class="hub-line hidden"/>
+        <VisualElement class="hub-dialog-buttons">
+          <Button name="feed-cancel" class="hub-button" text="Cancel"/>
+          <Button name="feed-add" class="hub-button hub-button-primary" text="Add"/>
+        </VisualElement>
+      </VisualElement>
+    </VisualElement>
+    <VisualElement name="path-scrim" class="hub-dialog-scrim hidden">
+      <VisualElement name="path-dialog" class="hub-dialog">
+        <Label name="path-title" class="hub-section-title"/>
+        <Label name="path-text" class="hub-dialog-text"/>
+        <VisualElement class="hub-form-row">
+          <TextField name="path-field" class="hub-form-field"/>
+        </VisualElement>
+        <Label name="path-line" class="hub-line hidden"/>
+        <VisualElement class="hub-dialog-buttons">
+          <Button name="path-cancel" class="hub-button" text="Cancel"/>
+          <Button name="path-ok" class="hub-button hub-button-primary" text="Choose"/>
+        </VisualElement>
+      </VisualElement>
+    </VisualElement>
+    <VisualElement name="licence-scrim" class="hub-dialog-scrim hidden">
+      <VisualElement name="licence-dialog" class="hub-dialog hub-licence-dialog">
+        <Label name="licence-title" class="hub-section-title"/>
+        <VisualElement name="licence-parts" class="hub-package-list"/>
+        <ScrollView name="licence-texts" class="hub-licence-texts"/>
+        <VisualElement name="licence-links" class="hub-package-list"/>
+        <Label name="licence-line" class="hub-line hidden"/>
+        <VisualElement class="hub-dialog-buttons">
+          <Button name="licence-decline" class="hub-button" text="Decline"/>
+          <Button name="licence-accept" class="hub-button hub-button-primary" text="Accept and install"/>
+        </VisualElement>
+      </VisualElement>
+    </VisualElement>
+    <VisualElement name="quit-scrim" class="hub-dialog-scrim hidden">
+      <VisualElement name="quit-dialog" class="hub-dialog">
+        <Label name="quit-text" class="hub-dialog-text" text="An install is running: cancel it and quit, or keep it running in the window."/>
+        <VisualElement class="hub-dialog-buttons">
+          <Button name="quit-cancel" class="hub-button" text="Cancel it and quit"/>
+          <Button name="quit-keep" class="hub-button hub-button-primary" text="Keep it running"/>
+        </VisualElement>
+      </VisualElement>
+    </VisualElement>
+  </VisualElement>
+</UI>

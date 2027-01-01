@@ -1,0 +1,31 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "package.resolve",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "3f89bdadd682"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 8
+  },
+  "runs": [
+    {
+      "params": {
+        "project": "{work}/Resolved"
+      },
+      "args": [
+        "package",
+        "resolve",
+        "--project",
+        "{work}/Resolved",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"install kit 1.4.0\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"install sf-audio 1.2.0\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"install\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"scan assets\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"project\":\"{work}/Resolved\",\"engine\":\"0.1.0-dev\",\"lock\":\"written\",\"stale_reason\":\"\",\"packages\":[{\"name\":\"kit\",\"version\":\"1.4.0\",\"display_name\":\"kit\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../kit\",\"prefix\":\"kit\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[],\"dependents\":[\"sf-audio\"],\"parts\":[\"assets\"],\"bytes\":119},{\"name\":\"sf-audio\",\"version\":\"1.2.0\",\"display_name\":\"sf-audio\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../sf-audio\",\"prefix\":\"sf-audio\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[{\"name\":\"kit\",\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"}}],\"dependents\":[],\"parts\":[\"assets\"],\"bytes\":195}],\"changed\":[{\"name\":\"kit\",\"from\":\"\",\"to\":\"1.4.0\"},{\"name\":\"sf-audio\",\"from\":\"\",\"to\":\"1.2.0\"}],\"notes\":[\"kit is unsigned: its code builds and runs as your own\",\"sf-audio is unsigned: its code builds and runs as your own\"]},\"seconds\":0}\n",
+      "stderr": ""
+    }
+  ]
+}

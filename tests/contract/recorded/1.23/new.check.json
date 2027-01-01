@@ -1,0 +1,144 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "new.check",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "fc6894c152b0"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 23
+  },
+  "runs": [
+    {
+      "params": {
+        "name": "Checked",
+        "folder": "{work}/Checked",
+        "template_id": "game"
+      },
+      "args": [
+        "new",
+        "--folder",
+        "{work}/Checked",
+        "--template",
+        "game",
+        "--check",
+        "--",
+        "Checked"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"ok\": true,\n  \"error\": \"\",\n  \"conflicts\": []\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "Fixture",
+        "folder": "{work}/Fixture",
+        "template_id": "empty"
+      },
+      "args": [
+        "new",
+        "--folder",
+        "{work}/Fixture",
+        "--template",
+        "empty",
+        "--check",
+        "--",
+        "Fixture"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"ok\": false,\n  \"error\": \"a project exists in {work}/Fixture\",\n  \"conflicts\": [\n    \".gitignore\",\n    \"project.json\",\n    \"scenes/main/objects/aaaaab.json\",\n    \"scenes/main/objects/aaaaac.json\",\n    \"scenes/main/scene.json\"\n  ]\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "--odd",
+        "folder": "{work}/Odd",
+        "template_id": "game"
+      },
+      "args": [
+        "new",
+        "--folder",
+        "{work}/Odd",
+        "--template",
+        "game",
+        "--check",
+        "--",
+        "--odd"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"ok\": false,\n  \"error\": \"a project name is letters, digits and underscores and starts with a letter (it names the assembly and the namespace; the title players see is player.product_name in project.json): --odd\",\n  \"conflicts\": []\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "9Lives",
+        "folder": "{work}/Meine Spiele \u00dc/9Lives",
+        "template_id": "2d",
+        "new_project": true
+      },
+      "args": [
+        "new",
+        "--folder",
+        "{work}/Meine Spiele \u00dc/9Lives",
+        "--template",
+        "2d",
+        "--check",
+        "--",
+        "9Lives"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"ok\": false,\n  \"error\": \"a project name is letters, digits and underscores and starts with a letter (it names the assembly and the namespace; the title players see is player.product_name in project.json): 9Lives\",\n  \"conflicts\": []\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "Pocket",
+        "folder": "{work}/Meine Spiele \u00dc/Pocket",
+        "template_id": "2d",
+        "new_project": true
+      },
+      "args": [
+        "new",
+        "--folder",
+        "{work}/Meine Spiele \u00dc/Pocket",
+        "--template",
+        "2d",
+        "--check",
+        "--",
+        "Pocket"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"ok\": true,\n  \"error\": \"\",\n  \"conflicts\": []\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "Pocket",
+        "folder": "{work}/Meine Spiele \u00dc/Pocket",
+        "template_id": "2d",
+        "new_project": true
+      },
+      "args": [
+        "new",
+        "--folder",
+        "{work}/Meine Spiele \u00dc/Pocket",
+        "--template",
+        "2d",
+        "--check",
+        "--",
+        "Pocket"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"ok\": false,\n  \"error\": \"a project exists in {work}/Meine Spiele \u00dc/Pocket\",\n  \"conflicts\": [\n    \".forgejo/workflows/jage.yml\",\n    \".gitignore\",\n    \"AGENTS.md\",\n    \"assets.manifest.json\",\n    \"assets/input/controls.actions.json\",\n    \"assets/materials/sprite.material.json\",\n    \"assets/sprites/hero.png\",\n    \"assets/sprites/pickup.png\",\n    \"assets/sprites/platform.png\",\n    \"assets/ui/credits.json\",\n    \"assets/ui/credits.uss\",\n    \"assets/ui/credits.xml\",\n    \"assets/ui/hud.uss\",\n    \"assets/ui/hud.xml\",\n    \"project.json\",\n    \"scenes/main/objects/aaaaab.json\",\n    \"scenes/main/objects/aaaaac.json\",\n    \"scenes/main/objects/aaaaad.json\",\n    \"scenes/main/objects/aaaaae.json\",\n    \"scenes/main/objects/aaaaaf.json\",\n    \"scenes/main/objects/aaaaag.json\",\n    \"scenes/main/objects/aaaaah.json\",\n    \"scenes/main/objects/aaaaai.json\",\n    \"scenes/main/objects/aaaaaj.json\",\n    \"scenes/main/objects/aaaaak.json\",\n    \"scenes/main/objects/aaaaal.json\",\n    \"scenes/main/objects/aaaaam.json\",\n    \"scenes/main/objects/aaaaan.json\",\n    \"scenes/main/objects/aaaaao.json\",\n    \"scenes/main/scene.json\",\n    \"source/Credits.cs\",\n    \"source/Game.cs\",\n    \"tests/PlatformerTests.cs\",\n    \"tests/credits.input.json\",\n    \"tests/play.expect.txt\",\n    \"tests/play.input.json\",\n    \"tools/ci/feed-engine-install.sh\"\n  ]\n}\n\n",
+      "stderr": ""
+    }
+  ]
+}

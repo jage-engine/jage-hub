@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/jage-engine/jage-hub/security/advisories/new
+    about: Please report it here. Only you and we can read it.
+  - name: A bug in the engine or its editor
+    url: https://github.com/jage-engine/jage-engine/issues
+    about: The engine has a repository of its own.

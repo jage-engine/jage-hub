@@ -1,0 +1,78 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "new.check",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "29c802591d84"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 17
+  },
+  "runs": [
+    {
+      "params": {
+        "name": "Checked",
+        "folder": "{work}/Checked",
+        "template_id": "game"
+      },
+      "args": [
+        "new",
+        "--folder",
+        "{work}/Checked",
+        "--template",
+        "game",
+        "--check",
+        "--",
+        "Checked"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"ok\": true,\n  \"error\": \"\",\n  \"conflicts\": []\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "Fixture",
+        "folder": "{work}/Fixture",
+        "template_id": "empty"
+      },
+      "args": [
+        "new",
+        "--folder",
+        "{work}/Fixture",
+        "--template",
+        "empty",
+        "--check",
+        "--",
+        "Fixture"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"ok\": false,\n  \"error\": \"a project exists in {work}/Fixture\",\n  \"conflicts\": [\n    \".gitignore\",\n    \"project.json\",\n    \"scenes/main/scene.json\"\n  ]\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "--odd",
+        "folder": "{work}/Odd",
+        "template_id": "game"
+      },
+      "args": [
+        "new",
+        "--folder",
+        "{work}/Odd",
+        "--template",
+        "game",
+        "--check",
+        "--",
+        "--odd"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"ok\": false,\n  \"error\": \"a project name is letters, digits and underscores and starts with a letter (it names the assembly and the namespace; the title players see is player.product_name in project.json): --odd\",\n  \"conflicts\": []\n}\n\n",
+      "stderr": ""
+    }
+  ]
+}

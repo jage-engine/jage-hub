@@ -1,0 +1,22 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "contract",
+  "engine": {
+    "version_text": "jage 0.1.0-dev+46e2fa01fd60 (editor profile)\nbuild macos-arm64 apple-clang 21.0.0"
+  },
+  "contract": null,
+  "runs": [
+    {
+      "params": {},
+      "args": [
+        "contract",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 2,
+      "stdout": "usage: jage <command> [args]\n",
+      "stderr": "cli: unknown command\n"
+    }
+  ]
+}

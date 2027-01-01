@@ -1,0 +1,130 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "package.update",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "0ff3a47041d9"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 11
+  },
+  "runs": [
+    {
+      "params": {
+        "project": "{work}/Fed",
+        "feeds": [
+          "{work}/package-feed"
+        ]
+      },
+      "args": [
+        "package",
+        "update",
+        "--project",
+        "{work}/Fed",
+        "--from",
+        "{work}/package-feed",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"read feed {work}/feed\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"read feed {work}/package-feed\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"read feeds\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"install kit 1.4.0\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"install tone 1.0.0\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"install\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"scan assets\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"project\":\"{work}/Fed\",\"engine\":\"0.1.0-dev\",\"lock\":\"written\",\"stale_reason\":\"\",\"packages\":[{\"name\":\"kit\",\"version\":\"1.4.0\",\"display_name\":\"kit\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../kit\",\"prefix\":\"kit\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[],\"dependents\":[\"tone\"],\"parts\":[\"assets\"],\"bytes\":119},{\"name\":\"tone\",\"version\":\"1.0.0\",\"display_name\":\"\",\"source\":\"feed\",\"class\":\"public\",\"signing\":\"development\",\"location\":\"\",\"prefix\":\"tone\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"},\"dependencies\":[{\"name\":\"kit\",\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"}}],\"dependents\":[],\"parts\":[\"assets\"],\"bytes\":1311}],\"changed\":[{\"name\":\"kit\",\"from\":\"\",\"to\":\"1.4.0\"},{\"name\":\"tone\",\"from\":\"\",\"to\":\"1.0.0\"}],\"notes\":[\"kit is unsigned: its code builds and runs as your own\"]},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "names": [
+          "tone"
+        ],
+        "project": "{work}/Fed",
+        "feeds": [
+          "{work}/published"
+        ]
+      },
+      "args": [
+        "package",
+        "update",
+        "tone",
+        "--project",
+        "{work}/Fed",
+        "--from",
+        "{work}/published",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"read feed {work}/feed\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"read feed {work}/published\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"read feeds\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"install kit 1.4.0\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"install tone 1.0.0\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"install\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"scan assets\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"project\":\"{work}/Fed\",\"engine\":\"0.1.0-dev\",\"lock\":\"written\",\"stale_reason\":\"\",\"packages\":[{\"name\":\"kit\",\"version\":\"1.4.0\",\"display_name\":\"kit\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../kit\",\"prefix\":\"kit\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[],\"dependents\":[\"tone\"],\"parts\":[\"assets\"],\"bytes\":119},{\"name\":\"tone\",\"version\":\"1.0.0\",\"display_name\":\"\",\"source\":\"feed\",\"class\":\"public\",\"signing\":\"development\",\"location\":\"\",\"prefix\":\"tone\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"},\"dependencies\":[{\"name\":\"kit\",\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"}}],\"dependents\":[],\"parts\":[\"assets\"],\"bytes\":1311}],\"changed\":[],\"notes\":[]},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "names": [
+          "tone"
+        ],
+        "to": "1.0.0",
+        "project": "{work}/Named",
+        "feeds": [
+          "{work}/package-feed"
+        ]
+      },
+      "args": [
+        "package",
+        "update",
+        "tone",
+        "--to",
+        "1.0.0",
+        "--project",
+        "{work}/Named",
+        "--from",
+        "{work}/package-feed",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"read feed {work}/feed\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"read feed {work}/package-feed\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"read feeds\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"install kit 1.4.0\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"install tone 1.0.0\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"install\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"scan assets\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"project\":\"{work}/Named\",\"engine\":\"0.1.0-dev\",\"lock\":\"written\",\"stale_reason\":\"\",\"packages\":[{\"name\":\"kit\",\"version\":\"1.4.0\",\"display_name\":\"kit\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../kit\",\"prefix\":\"kit\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[],\"dependents\":[\"tone\"],\"parts\":[\"assets\"],\"bytes\":119},{\"name\":\"tone\",\"version\":\"1.0.0\",\"display_name\":\"\",\"source\":\"feed\",\"class\":\"public\",\"signing\":\"development\",\"location\":\"\",\"prefix\":\"tone\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"},\"dependencies\":[{\"name\":\"kit\",\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"}}],\"dependents\":[],\"parts\":[\"assets\"],\"bytes\":1311}],\"changed\":[],\"notes\":[]},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "names": [
+          "tone"
+        ],
+        "to": "1.1.0",
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "update",
+        "tone",
+        "--to",
+        "1.1.0",
+        "--project",
+        "{work}/Walk",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"read feed {work}/feed\",\"done\":0,\"total\":3}}\n{\"progress\":{\"step\":\"read feed {work}/walk-feed\",\"done\":1,\"total\":3}}\n{\"progress\":{\"step\":\"read feed http://127.0.0.1:9/jage\",\"done\":2,\"total\":3}}\n{\"progress\":{\"step\":\"read feeds\",\"done\":3,\"total\":3}}\n{\"progress\":{\"step\":\"install kit 1.4.0\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"install tone 1.1.0\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"install\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"scan assets\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"project\":\"{work}/Walk\",\"engine\":\"0.1.0-dev\",\"lock\":\"written\",\"stale_reason\":\"\",\"packages\":[{\"name\":\"kit\",\"version\":\"1.4.0\",\"display_name\":\"kit\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../kit\",\"prefix\":\"kit\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[],\"dependents\":[\"tone\"],\"parts\":[\"assets\"],\"bytes\":119},{\"name\":\"tone\",\"version\":\"1.1.0\",\"display_name\":\"\",\"source\":\"feed\",\"class\":\"public\",\"signing\":\"development\",\"location\":\"\",\"prefix\":\"tone\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"1.1.0\",\"below\":\"2.0.0\"},\"dependencies\":[{\"name\":\"kit\",\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"}}],\"dependents\":[],\"parts\":[\"assets\"],\"bytes\":1355}],\"changed\":[{\"name\":\"tone\",\"from\":\"1.0.0\",\"to\":\"1.1.0\"}],\"notes\":[\"the feed http://127.0.0.1:9/jage is not reachable: the feed service http://127.0.0.1:9/jage does not answer\"]},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "update",
+        "--project",
+        "{work}/Walk",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"read feed {work}/feed\",\"done\":0,\"total\":3}}\n{\"progress\":{\"step\":\"read feed {work}/walk-feed\",\"done\":1,\"total\":3}}\n{\"progress\":{\"step\":\"read feed http://127.0.0.1:9/jage\",\"done\":2,\"total\":3}}\n{\"progress\":{\"step\":\"read feeds\",\"done\":3,\"total\":3}}\n{\"progress\":{\"step\":\"install kit 1.4.0\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"install tone 1.1.0\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"install\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"scan assets\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"project\":\"{work}/Walk\",\"engine\":\"0.1.0-dev\",\"lock\":\"written\",\"stale_reason\":\"\",\"packages\":[{\"name\":\"kit\",\"version\":\"1.4.0\",\"display_name\":\"kit\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../kit\",\"prefix\":\"kit\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[],\"dependents\":[\"tone\"],\"parts\":[\"assets\"],\"bytes\":119},{\"name\":\"tone\",\"version\":\"1.1.0\",\"display_name\":\"\",\"source\":\"feed\",\"class\":\"public\",\"signing\":\"development\",\"location\":\"\",\"prefix\":\"tone\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"1.1.0\",\"below\":\"2.0.0\"},\"dependencies\":[{\"name\":\"kit\",\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"}}],\"dependents\":[],\"parts\":[\"assets\"],\"bytes\":1355}],\"changed\":[{\"name\":\"tone\",\"from\":\"1.0.0\",\"to\":\"1.1.0\"}],\"notes\":[\"the feed http://127.0.0.1:9/jage is not reachable: the feed service http://127.0.0.1:9/jage does not answer\"]},\"seconds\":0}\n",
+      "stderr": ""
+    }
+  ]
+}

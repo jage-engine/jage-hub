@@ -1,0 +1,27 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "templates",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "29c802591d84"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 17
+  },
+  "runs": [
+    {
+      "params": {},
+      "args": [
+        "project",
+        "templates",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"templates\": [\n    {\n      \"id\": \"game\",\n      \"title\": \"3D game\",\n      \"description\": \"A lit 3D scene with a turning cube, an input action, a HUD and three tests; Space speeds the cube up.\",\n      \"order\": 10,\n      \"tags\": [\n        \"3D\",\n        \"C#\"\n      ],\n      \"platforms\": [],\n      \"thumbnail\": \"{engine}/share/jage/templates/game/template.png\",\n      \"builtin\": false,\n      \"folder\": \"{engine}/share/jage/templates/game\"\n    },\n    {\n      \"id\": \"empty\",\n      \"title\": \"Empty project\",\n      \"description\": \"A project with an empty main scene, no code and no assets.\",\n      \"order\": 90,\n      \"tags\": [],\n      \"platforms\": [],\n      \"thumbnail\": \"\",\n      \"builtin\": true,\n      \"folder\": \"\"\n    }\n  ]\n}\n\n",
+      "stderr": ""
+    }
+  ]
+}

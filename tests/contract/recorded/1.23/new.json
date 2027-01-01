@@ -1,0 +1,144 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "new",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "fc6894c152b0"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 23
+  },
+  "runs": [
+    {
+      "params": {
+        "name": "Fixture",
+        "folder": "{work}/Fixture",
+        "template_id": "empty"
+      },
+      "args": [
+        "new",
+        "Fixture",
+        "--folder",
+        "{work}/Fixture",
+        "--template",
+        "empty"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Fixture\",\n  \"name\": \"Fixture\",\n  \"template\": \"empty\"\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "Created",
+        "folder": "{work}/Created",
+        "template_id": "game"
+      },
+      "args": [
+        "new",
+        "Created",
+        "--folder",
+        "{work}/Created",
+        "--template",
+        "game"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Created\",\n  \"name\": \"Created\",\n  \"template\": \"game\"\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "2 fast",
+        "folder": "{work}/Refused",
+        "template_id": "game"
+      },
+      "args": [
+        "new",
+        "2 fast",
+        "--folder",
+        "{work}/Refused",
+        "--template",
+        "game"
+      ],
+      "ran": [],
+      "exit": 1,
+      "stdout": "a project name is letters, digits and underscores and starts with a letter (it names the assembly and the namespace; the title players see is player.product_name in project.json): 2 fast\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "Pocket",
+        "folder": "{work}/Meine Spiele \u00dc/Pocket",
+        "template_id": "2d",
+        "new_project": true
+      },
+      "args": [
+        "new",
+        "Pocket",
+        "--folder",
+        "{work}/Meine Spiele \u00dc/Pocket",
+        "--template",
+        "2d"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Meine Spiele \u00dc/Pocket\",\n  \"name\": \"Pocket\",\n  \"template\": \"2d\"\n}\n\n",
+      "stderr": "",
+      "files": [
+        "{work}/Meine Spiele \u00dc/Pocket/.forgejo/workflows/jage.yml",
+        "{work}/Meine Spiele \u00dc/Pocket/.gitignore",
+        "{work}/Meine Spiele \u00dc/Pocket/AGENTS.md",
+        "{work}/Meine Spiele \u00dc/Pocket/Directory.Build.props",
+        "{work}/Meine Spiele \u00dc/Pocket/assets.manifest.json",
+        "{work}/Meine Spiele \u00dc/Pocket/assets/input/controls.actions.json",
+        "{work}/Meine Spiele \u00dc/Pocket/assets/materials/sprite.material.json",
+        "{work}/Meine Spiele \u00dc/Pocket/assets/sprites/hero.png",
+        "{work}/Meine Spiele \u00dc/Pocket/assets/sprites/pickup.png",
+        "{work}/Meine Spiele \u00dc/Pocket/assets/sprites/platform.png",
+        "{work}/Meine Spiele \u00dc/Pocket/assets/ui/credits.json",
+        "{work}/Meine Spiele \u00dc/Pocket/assets/ui/credits.uss",
+        "{work}/Meine Spiele \u00dc/Pocket/assets/ui/credits.xml",
+        "{work}/Meine Spiele \u00dc/Pocket/assets/ui/hud.uss",
+        "{work}/Meine Spiele \u00dc/Pocket/assets/ui/hud.xml",
+        "{work}/Meine Spiele \u00dc/Pocket/cache/code/Jage.Engine.props",
+        "{work}/Meine Spiele \u00dc/Pocket/cache/index.json",
+        "{work}/Meine Spiele \u00dc/Pocket/cache/index.lock",
+        "{work}/Meine Spiele \u00dc/Pocket/cache/intermediate/25/2555ad201325fa9f6d8548194b26a302db1d5a2b197a23e381ede057db2253bc/image.bin",
+        "{work}/Meine Spiele \u00dc/Pocket/cache/intermediate/34/34a96f841ea1b8f700ee26adb681721431701f4a0fd62a7fe3bf6999786bfff4/document.json",
+        "{work}/Meine Spiele \u00dc/Pocket/cache/intermediate/35/35958eb7f40a12a3a34bbc45974eb08fe356b52b23612dbf65fb9547aaf3a476/document.json",
+        "{work}/Meine Spiele \u00dc/Pocket/cache/intermediate/85/85ba726eb47d2014e4d01e8f4917fa91e2f0eea50f6c3f9737cc95ad2fcabbc3/document.json",
+        "{work}/Meine Spiele \u00dc/Pocket/cache/intermediate/9a/9a21998b1720da4c855531ec60ca0729113adce80cd6f6e2fd844a1aa8fa3209/image.bin",
+        "{work}/Meine Spiele \u00dc/Pocket/cache/intermediate/e9/e9f3a7d574833610b8379037c7e0064de37ef3b425825f071c42deb2a0c225b9/image.bin",
+        "{work}/Meine Spiele \u00dc/Pocket/cache/packages/write.lock",
+        "{work}/Meine Spiele \u00dc/Pocket/project.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaab.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaac.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaad.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaae.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaaf.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaag.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaah.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaai.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaaj.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaak.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaal.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaam.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaan.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/objects/aaaaao.json",
+        "{work}/Meine Spiele \u00dc/Pocket/scenes/main/scene.json",
+        "{work}/Meine Spiele \u00dc/Pocket/source/Credits.cs",
+        "{work}/Meine Spiele \u00dc/Pocket/source/Game.cs",
+        "{work}/Meine Spiele \u00dc/Pocket/source/Pocket.csproj",
+        "{work}/Meine Spiele \u00dc/Pocket/tests/PlatformerTests.cs",
+        "{work}/Meine Spiele \u00dc/Pocket/tests/Pocket.Tests.csproj",
+        "{work}/Meine Spiele \u00dc/Pocket/tests/credits.input.json",
+        "{work}/Meine Spiele \u00dc/Pocket/tests/play.expect.txt",
+        "{work}/Meine Spiele \u00dc/Pocket/tests/play.input.json",
+        "{work}/Meine Spiele \u00dc/Pocket/tools/ci/feed-engine-install.sh"
+      ]
+    }
+  ]
+}

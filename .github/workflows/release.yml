@@ -1,0 +1,391 @@
+name: release
+
+# A tag v<major>.<minor>.<patch> on main is a release of JAGE Hub: this run builds it for Linux, Mac and Windows, signs the Mac's app and disk image, has Apple
+# check them, packs every published engine no list names yet, signs the packages and the lists installed Hubs read, and publishes. Nobody has to do anything
+# after the tag (docs/development.md, "The release run").
+# Two jobs see secrets, sign and lists: they work on finished files with the system's own programs and start nothing this run has built.
+# Started by hand on main, it is a rehearsal: everything is built and signed and stays with the run as artifacts, and no release is touched.
+# Started again on a tag, it finishes what broke off. A published release keeps its files.
+run-name: ${{ github.ref == 'refs/heads/main' && 'Rehearsal on main, nothing is published' || format('Release {0}', github.ref_name) }}
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    if: github.event.repository.visibility == 'public' && (github.ref == 'refs/heads/main' || github.ref_type == 'tag')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.tag.outputs.version }}
+      commit: ${{ steps.tag.outputs.commit }}
+    steps:
+      # main with every tag: a checkout of the tag itself would lose whether it is annotated
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: the tag, its version and its commit
+        id: tag
+        run: python3 -I -X utf8 tools/ci/hub_release.py tag >> "$GITHUB_OUTPUT"
+      - name: the public keys and the release's text are there
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
+          COMMIT: ${{ steps.tag.outputs.commit }}
+        run: |
+          git -c advice.detachedHead=false checkout -q "$COMMIT"
+          python3 -I -X utf8 tools/ci/hub_release.py identity
+          python3 -I -X utf8 tools/ci/hub_release.py notes --version "$VERSION"
+
+  linux:
+    needs: [tag]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      VERSION: ${{ needs.tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.tag.outputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: the engine of the release
+        run: |
+          python3 -I -X utf8 tools/ci/hub_release.py identity >> "$GITHUB_ENV"
+          python3 -I -X utf8 tools/ci/hub_release.py engine --out engine
+      - name: tools
+        run: bash tools/ci/public_tools.sh linux
+      # the engine's image for its own Linux files: what is built in it starts on older systems too
+      - name: the image for older systems
+        run: docker build --quiet --tag hub-linux-runtime engine/tools/ci/steam-runtime
+      - name: build
+        run: |
+          docker run --rm --init --user "$(id -u):$(id -g)" --env HOME=/tmp --env VERSION --env JAGE_HUB_PUBLIC_KEY --env JAGE_EXPORT_PUBLIC_KEY --env JAGE_EXPORT_LICENSED_KEY \
+            --volume "$PWD:$PWD" --workdir "$PWD" hub-linux-runtime bash -euc '
+              cmake --preset linux-clang -DJAGE_LINUX_PORTABLE=ON -DJAGE_ENGINE_DIR="$PWD/engine" -DJAGE_HUB_VERSION="$VERSION" -DJAGE_HUB_PUBLIC_KEY="$JAGE_HUB_PUBLIC_KEY" -DJAGE_EXPORT_PUBLIC_KEY="$JAGE_EXPORT_PUBLIC_KEY" -DJAGE_EXPORT_LICENSED_KEY="$JAGE_EXPORT_LICENSED_KEY"
+              cmake --build --preset linux-clang --target jage_hub'
+      - name: the one file, installed from once
+        run: python3 -I -X utf8 tools/ci/hub_package.py release --build build/linux-clang --out build/release --try
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hub-linux
+          path: build/release
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
+          overwrite: true
+      # a Hub of a release packs no engine without the real key, so the same source with the development keys packs them, and the job lists signs
+      - name: the program that packs the engines
+        run: |
+          docker run --rm --init --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:$PWD" --workdir "$PWD" hub-linux-runtime bash -euc '
+            cmake --preset linux-clang -DJAGE_HUB_PUBLIC_KEY= -DJAGE_EXPORT_PUBLIC_KEY= -DJAGE_EXPORT_LICENSED_KEY=
+            cmake --build --preset linux-clang --target jage_hub
+            cmake --install build/linux-clang --component hub --prefix packer'
+          tar -cf packer.tar packer
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packer
+          path: packer.tar
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
+          overwrite: true
+
+  windows:
+    needs: [tag]
+    # Visual Studio 2022, whose library the engine is proven with
+    runs-on: windows-2022
+    timeout-minutes: 180
+    env:
+      VERSION: ${{ needs.tag.outputs.version }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: long paths
+        run: git config --system core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.tag.outputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: the engine of the release
+        run: |
+          python -I -X utf8 tools/ci/hub_release.py identity >> "$GITHUB_ENV"
+          python -I -X utf8 tools/ci/hub_release.py engine --out engine
+      - name: tools
+        run: bash tools/ci/public_tools.sh windows
+      - name: build
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cmake --preset windows-clangcl -DJAGE_ENGINE_DIR="%CD%\engine" -DJAGE_HUB_VERSION="%VERSION%" -DJAGE_HUB_PUBLIC_KEY="%JAGE_HUB_PUBLIC_KEY%" -DJAGE_EXPORT_PUBLIC_KEY="%JAGE_EXPORT_PUBLIC_KEY%" -DJAGE_EXPORT_LICENSED_KEY="%JAGE_EXPORT_LICENSED_KEY%" || exit /b 1
+          cmake --build --preset windows-clangcl --target jage_hub || exit /b 1
+      - name: the setup program, installed from once
+        run: python -I -X utf8 tools/ci/hub_package.py release --build build/windows-clangcl --out build/release --try
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hub-windows
+          path: build/release
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
+          overwrite: true
+
+  macos:
+    needs: [tag]
+    runs-on: macos-26
+    timeout-minutes: 180
+    env:
+      VERSION: ${{ needs.tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.tag.outputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: the engine of the release
+        run: |
+          python3 -I -X utf8 tools/ci/hub_release.py identity >> "$GITHUB_ENV"
+          python3 -I -X utf8 tools/ci/hub_release.py engine --out engine
+      - name: build
+        run: |
+          cmake --preset macos-clang -DJAGE_ENGINE_DIR="$PWD/engine" -DJAGE_HUB_VERSION="$VERSION" -DJAGE_HUB_PUBLIC_KEY="$JAGE_HUB_PUBLIC_KEY" -DJAGE_EXPORT_PUBLIC_KEY="$JAGE_EXPORT_PUBLIC_KEY" -DJAGE_EXPORT_LICENSED_KEY="$JAGE_EXPORT_LICENSED_KEY" -DJAGE_HUB_APPLE_TEAM_ID="$JAGE_HUB_APPLE_TEAM_ID"
+          cmake --build --preset macos-clang --target jage_hub
+      - name: the app for the job that signs it
+        run: python3 -I -X utf8 tools/ci/hub_package.py release --build build/macos-clang --out build/release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-macos
+          path: build/release
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
+          overwrite: true
+
+  sign:
+    needs: [tag, macos]
+    runs-on: macos-26
+    timeout-minutes: 120
+    # its secrets are for runs on main and on the tags v* alone
+    environment: release-signing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.tag.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned-macos
+          path: unsigned
+      - name: signature and Apple's check
+        env:
+          APPLE_TEAM: ${{ vars.APPLE_TEAM }}
+          MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          AC_API_KEY_P8: ${{ secrets.AC_API_KEY_P8 }}
+          AC_API_KEY_ID: ${{ secrets.AC_API_KEY_ID }}
+          AC_API_ISSUER_ID: ${{ secrets.AC_API_ISSUER_ID }}
+        run: bash .github/sign-mac.sh unsigned/download/*-macos-unsigned.zip signed
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signed-macos
+          path: signed
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
+          overwrite: true
+
+  pack-macos:
+    needs: [tag, sign]
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.tag.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: signed-macos
+          path: signed
+      - name: the signed app and disk image judged, started and packed
+        run: python3 -I -X utf8 tools/ci/hub_package.py signed --app signed/*-macos.zip --image signed/*.dmg --out build/release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hub-macos
+          path: build/release
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
+          overwrite: true
+
+  packages:
+    needs: [tag, linux]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.tag.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packer
+          path: packed
+      - name: the published engines no list names yet, each judged by its release, its tag and its origin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I -X utf8 tools/ci/release_source.py known --out known
+          python3 -I -X utf8 tools/ci/release_source.py released --known known --out engines
+      - name: their packages
+        run: |
+          tar -xf packed/packer.tar
+          python3 -I -X utf8 tools/ci/release_source.py pack --archives engines --hub packer/bin/jage-hub --out packages --work "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: packages
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
+          overwrite: true
+
+  lists:
+    needs: [tag, linux, windows, pack-macos, packages]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: release-signing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.tag.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: hub-*
+          path: packed
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: packages
+      - name: the lists people read now, and the engines from their releases once more
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I -X utf8 tools/ci/release_source.py known --out known
+          python3 -I -X utf8 tools/ci/release_source.py released --known known --out engines
+      - name: signatures of the packages and the lists
+        env:
+          JAGE_EXPORT_SIGNING_KEY: ${{ secrets.JAGE_EXPORT_SIGNING_KEY }}
+          JAGE_HUB_SIGNING_KEY: ${{ secrets.JAGE_HUB_SIGNING_KEY }}
+          VERSION: ${{ needs.tag.outputs.version }}
+          COMMIT: ${{ needs.tag.outputs.commit }}
+        run: python3 -I -X utf8 tools/ci/release_source.py sign --known known --archives engines --packages packages --hubs packed/hub-macos packed/hub-windows packed/hub-linux --version "$VERSION" --commit "$COMMIT" --identity tools/release-identity.txt --out signed --work "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lists
+          path: signed
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
+          overwrite: true
+
+  check:
+    needs: [tag, linux, lists]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.tag.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: hub-linux
+          path: packed
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lists
+          path: signed
+      - name: this Hub reads the lists, checks every file of the run and installs the newest engine from them
+        run: |
+          mkdir tool && tar -xf packed/download/*-linux.tar.xz -C tool
+          python3 -I -X utf8 tools/ci/release_source.py check --signed signed --hub tool/JAGE-Hub/bin/jage-hub --work "$RUNNER_TEMP/check"
+
+  publish:
+    needs: [tag, linux, windows, pack-macos, lists, check]
+    # a tag alone makes a release, and a rehearsal ends before this job
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    # the one job that writes. It starts nothing of what the others built
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.tag.outputs.version }}
+      COMMIT: ${{ needs.tag.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.tag.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: hub-*
+          path: packed
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lists
+          path: packed/lists
+      - name: the files, their checksums and the text
+        run: |
+          python3 -I -X utf8 tools/ci/hub_release.py files --version "$VERSION" --commit "$COMMIT" --out release --source packed/lists/lists packed/hub-macos packed/hub-windows packed/hub-linux
+          python3 -I -X utf8 tools/ci/hub_release.py notes --version "$VERSION" --out notes.md
+          python3 -I -X utf8 tools/ci/hub_release.py engines --folder packed/lists/engines --out engines.sums >> "$GITHUB_ENV"
+      - name: statement about the engine packages
+        id: engines
+        if: env.ENGINES != ''
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: engines.sums
+      # first: a list that is public names nothing that is not
+      - name: the engine packages are public
+        if: env.ENGINES != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATEMENT: ${{ steps.engines.outputs.bundle-path }}
+        run: |
+          for version in $ENGINES; do
+            printf 'The packages JAGE Hub installs JAGE %s from, made of the files of its release. To get JAGE, take JAGE Hub from the newest release.\n' "$version" > engines.md
+            python3 -I -X utf8 tools/ci/hub_release.py draft --tag "engine-$version" --files "packed/lists/engines/$version" --title "Packages of JAGE $version" --notes engines.md --statement "$STATEMENT" --target "$COMMIT"
+            python3 -I -X utf8 tools/ci/hub_release.py publish --tag "engine-$version" --files "packed/lists/engines/$version" --beside
+          done
+      - name: statement about the files
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: release/SHA256SUMS
+      - name: draft of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATEMENT: ${{ steps.attest.outputs.bundle-path }}
+        run: python3 -I -X utf8 tools/ci/hub_release.py draft --tag "v$VERSION" --files release --title "JAGE Hub $VERSION" --notes notes.md --statement "$STATEMENT"
+      # the last step: until here nobody sees the new version, and after it no file of the release changes any more
+      - name: the release is public
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -X utf8 tools/ci/hub_release.py publish --tag "v$VERSION" --files release

@@ -1,0 +1,100 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "package.info.name",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "bc942942a52c"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 13
+  },
+  "runs": [
+    {
+      "params": {
+        "name": "tone",
+        "version": "1.0.0",
+        "project": "{work}/Fed",
+        "feeds": [
+          "{work}/package-feed"
+        ]
+      },
+      "args": [
+        "package",
+        "info",
+        "tone@1.0.0",
+        "--from",
+        "{work}/package-feed",
+        "--project",
+        "{work}/Fed",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"package\": {\n    \"name\": \"tone\",\n    \"version\": \"1.0.0\",\n    \"licence\": \"MIT\",\n    \"assets\": \"assets\",\n    \"engine\": {\n      \"compatible\": {\n        \"from\": \"0.0.0-0\",\n        \"below\": \"999.0.0\"\n      }\n    },\n    \"dependencies\": [\n      {\n        \"name\": \"kit\",\n        \"range\": {\n          \"from\": \"1.0.0\",\n          \"below\": \"2.0.0\"\n        }\n      }\n    ]\n  },\n  \"parts\": {\n    \"content\": [\n      \"assets\"\n    ],\n    \"assets\": 1,\n    \"asset_bytes\": 4,\n    \"native\": []\n  },\n  \"bytes\": 1709,\n  \"admits_engine\": true,\n  \"reason\": \"\",\n  \"versions\": [\n    {\n      \"version\": \"1.0.0\",\n      \"engine\": {\n        \"compatible\": {\n          \"from\": \"0.0.0-0\",\n          \"below\": \"999.0.0\"\n        },\n        \"abi_layouts\": []\n      },\n      \"yanked\": false,\n      \"candidate\": true,\n      \"reason\": \"\",\n      \"class\": \"public\",\n      \"feed\": \"{work}/package-feed\"\n    }\n  ],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "tone",
+        "project": "{work}/Fed",
+        "feeds": [
+          "{work}/package-feed"
+        ]
+      },
+      "args": [
+        "package",
+        "info",
+        "tone",
+        "--from",
+        "{work}/package-feed",
+        "--project",
+        "{work}/Fed",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"package\": {\n    \"name\": \"tone\",\n    \"version\": \"1.0.0\",\n    \"licence\": \"MIT\",\n    \"assets\": \"assets\",\n    \"engine\": {\n      \"compatible\": {\n        \"from\": \"0.0.0-0\",\n        \"below\": \"999.0.0\"\n      }\n    },\n    \"dependencies\": [\n      {\n        \"name\": \"kit\",\n        \"range\": {\n          \"from\": \"1.0.0\",\n          \"below\": \"2.0.0\"\n        }\n      }\n    ]\n  },\n  \"parts\": {\n    \"content\": [\n      \"assets\"\n    ],\n    \"assets\": 1,\n    \"asset_bytes\": 4,\n    \"native\": []\n  },\n  \"bytes\": 1709,\n  \"admits_engine\": true,\n  \"reason\": \"\",\n  \"versions\": [\n    {\n      \"version\": \"1.0.0\",\n      \"engine\": {\n        \"compatible\": {\n          \"from\": \"0.0.0-0\",\n          \"below\": \"999.0.0\"\n        },\n        \"abi_layouts\": []\n      },\n      \"yanked\": false,\n      \"candidate\": true,\n      \"reason\": \"\",\n      \"class\": \"public\",\n      \"feed\": \"{work}/package-feed\"\n    }\n  ],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "tone",
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "info",
+        "tone",
+        "--project",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"package\": {\n    \"name\": \"tone\",\n    \"version\": \"1.0.0\",\n    \"licence\": \"MIT\",\n    \"assets\": \"assets\",\n    \"description\": \"Notes and chords.\",\n    \"engine\": {\n      \"compatible\": {\n        \"from\": \"0.0.0-0\",\n        \"below\": \"999.0.0\"\n      }\n    },\n    \"dependencies\": [\n      {\n        \"name\": \"kit\",\n        \"range\": {\n          \"from\": \"1.0.0\",\n          \"below\": \"2.0.0\"\n        }\n      }\n    ]\n  },\n  \"parts\": {\n    \"content\": [\n      \"assets\"\n    ],\n    \"assets\": 1,\n    \"asset_bytes\": 10,\n    \"native\": []\n  },\n  \"bytes\": 1745,\n  \"admits_engine\": true,\n  \"reason\": \"\",\n  \"versions\": [\n    {\n      \"version\": \"1.0.0\",\n      \"engine\": {\n        \"compatible\": {\n          \"from\": \"0.0.0-0\",\n          \"below\": \"999.0.0\"\n        },\n        \"abi_layouts\": []\n      },\n      \"yanked\": false,\n      \"candidate\": true,\n      \"reason\": \"\",\n      \"class\": \"public\",\n      \"feed\": \"{work}/walk-feed\"\n    }\n  ],\n  \"notes\": [\n    \"the feed http://127.0.0.1:9/jage is not reachable: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "tone",
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "info",
+        "tone",
+        "--project",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"package\": {\n    \"name\": \"tone\",\n    \"version\": \"1.1.0\",\n    \"display_name\": \"\",\n    \"description\": \"Notes and chords.\",\n    \"licence\": \"MIT\",\n    \"prefix\": \"tone\",\n    \"engine\": {\n      \"compatible\": {\n        \"from\": \"0.0.0-0\",\n        \"below\": \"999.0.0\"\n      }\n    },\n    \"platforms\": [],\n    \"dependencies\": [\n      {\n        \"name\": \"kit\",\n        \"range\": {\n          \"from\": \"1.0.0\",\n          \"below\": \"2.0.0\"\n        }\n      }\n    ]\n  },\n  \"parts\": {\n    \"content\": [\n      \"assets\"\n    ],\n    \"assets\": 1,\n    \"asset_bytes\": 10,\n    \"native\": []\n  },\n  \"bytes\": 1747,\n  \"admits_engine\": true,\n  \"reason\": \"\",\n  \"versions\": [\n    {\n      \"version\": \"1.0.0\",\n      \"engine\": {\n        \"compatible\": {\n          \"from\": \"0.0.0-0\",\n          \"below\": \"999.0.0\"\n        },\n        \"abi_layouts\": []\n      },\n      \"yanked\": false,\n      \"candidate\": true,\n      \"reason\": \"\",\n      \"class\": \"public\",\n      \"feed\": \"{work}/walk-feed\"\n    },\n    {\n      \"version\": \"1.1.0\",\n      \"engine\": {\n        \"compatible\": {\n          \"from\": \"0.0.0-0\",\n          \"below\": \"999.0.0\"\n        },\n        \"abi_layouts\": []\n      },\n      \"yanked\": false,\n      \"candidate\": true,\n      \"reason\": \"\",\n      \"class\": \"public\",\n      \"feed\": \"{work}/walk-feed\"\n    }\n  ],\n  \"notes\": [\n    \"the feed http://127.0.0.1:9/jage is not reachable: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ]
+}

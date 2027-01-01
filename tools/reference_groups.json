@@ -1,0 +1,18 @@
+[
+  {
+    "dir": "tests/ref",
+    "ext": ".rgba",
+    "tests": [
+      "hub.window"
+    ],
+    "shared": {
+      "projects": "hub.window draws this page on Metal into this file; Direct3D 12 compares with it inside two levels, Vulkan inside six",
+      "new-project": "hub.window draws this page on Metal into this file; Direct3D 12 compares with it inside two levels, Vulkan inside six",
+      "engines": "hub.window draws this page on Metal into this file; Direct3D 12 compares with it inside two levels, Vulkan inside six",
+      "platforms": "hub.window draws this page on Metal into this file; Direct3D 12 compares with it inside two levels, Vulkan inside six",
+      "packages": "hub.window draws this page on Metal into this file; Direct3D 12 compares with it inside two levels, Vulkan inside six",
+      "learn": "hub.window draws this page on Metal into this file; Direct3D 12 compares with it inside two levels, Vulkan inside six",
+      "about": "hub.window draws this page on Metal into this file; Direct3D 12 compares with it inside two levels, Vulkan inside six"
+    }
+  }
+]

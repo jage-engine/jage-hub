@@ -1,0 +1,45 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "project.info",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "3f89bdadd682"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 8
+  },
+  "runs": [
+    {
+      "params": {
+        "folder": "{work}/Fixture"
+      },
+      "args": [
+        "project",
+        "info",
+        "{work}/Fixture",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Fixture\",\n  \"name\": \"Fixture\",\n  \"engine\": null\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "folder": "{work}/Created"
+      },
+      "args": [
+        "project",
+        "info",
+        "{work}/Created",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Created\",\n  \"name\": \"Created\",\n  \"engine\": null\n}\n\n",
+      "stderr": ""
+    }
+  ]
+}

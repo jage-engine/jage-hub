@@ -1,0 +1,36 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "package.restore",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "37f0c0b25ab9"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 20
+  },
+  "runs": [
+    {
+      "params": {
+        "project": "{work}/Fed",
+        "feeds": [
+          "{work}/package-feed"
+        ]
+      },
+      "args": [
+        "package",
+        "restore",
+        "--project",
+        "{work}/Fed",
+        "--from",
+        "{work}/package-feed",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"install kit 1.4.0\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"install tone 1.0.0\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"read feed {work}/feed\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"read feed {work}/package-feed\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"read feeds\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"install\",\"done\":2,\"total\":2}}\n{\"ok\":true,\"result\":{\"project\":\"{work}/Fed\",\"engine\":\"0.1.0-dev\",\"lock\":\"current\",\"stale_reason\":\"\",\"packages\":[{\"name\":\"kit\",\"version\":\"1.4.0\",\"display_name\":\"kit\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../kit\",\"prefix\":\"kit\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[],\"dependents\":[\"tone\"],\"parts\":[\"assets\"],\"bytes\":119},{\"name\":\"tone\",\"version\":\"1.0.0\",\"display_name\":\"\",\"source\":\"feed\",\"class\":\"public\",\"signing\":\"development\",\"location\":\"\",\"prefix\":\"tone\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"},\"dependencies\":[{\"name\":\"kit\",\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"}}],\"dependents\":[],\"parts\":[\"assets\"],\"bytes\":1311}],\"changed\":[],\"notes\":[]},\"seconds\":0}\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "module.licence",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "fc6894c152b0"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 23
+  },
+  "runs": [
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "licence",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"sha256\": \"f2bf5ee8487180b4aab4aafed65e583cd238f878d00c57f8315d6e107756b56f\",\n      \"text\": \"Fixture terms \u00a9 2026 & conditions.\\nAccept them for yourself, nobody else does.\\n\\nThe fixture's own paragraph.\\n\",\n      \"source\": \"http://127.0.0.1:{port}/repository.xml\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accepted\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "licence",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"sha256\": \"f2bf5ee8487180b4aab4aafed65e583cd238f878d00c57f8315d6e107756b56f\",\n      \"text\": \"Fixture terms \u00a9 2026 & conditions.\\nAccept them for yourself, nobody else does.\\n\\nThe fixture's own paragraph.\\n\",\n      \"source\": \"http://127.0.0.1:{port}/repository.xml\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accepted\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "licence",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"sha256\": \"f2bf5ee8487180b4aab4aafed65e583cd238f878d00c57f8315d6e107756b56f\",\n      \"text\": \"Fixture terms \u00a9 2026 & conditions.\\nAccept them for yourself, nobody else does.\\n\\nThe fixture's own paragraph.\\n\",\n      \"source\": \"http://127.0.0.1:{port}/repository.xml\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accepted\": true\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "licence",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"sha256\": \"69ff4fe2b3da9fb1f89bcde3d8c36663426b3067762fae768afed087d8dc901b\",\n      \"text\": \"Fixture terms \u00a9 2026 & conditions, second edition.\\nAccept them for yourself, nobody else does.\\n\\nThe fixture's own paragraph.\\n\",\n      \"source\": \"http://127.0.0.1:{port}/repository.xml\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accepted\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "licence",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"sha256\": \"69ff4fe2b3da9fb1f89bcde3d8c36663426b3067762fae768afed087d8dc901b\",\n      \"text\": \"Fixture terms \u00a9 2026 & conditions, second edition.\\nAccept them for yourself, nobody else does.\\n\\nThe fixture's own paragraph.\\n\",\n      \"source\": \"http://127.0.0.1:{port}/repository.xml\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accepted\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "archives": "{work}/archives"
+      },
+      "args": [
+        "engine",
+        "module",
+        "licence",
+        "android",
+        "--archives",
+        "{work}/archives",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"licences\": [\n    {\n      \"id\": \"fixture-licence\",\n      \"title\": \"Fixture licence\",\n      \"sha256\": \"69ff4fe2b3da9fb1f89bcde3d8c36663426b3067762fae768afed087d8dc901b\",\n      \"text\": \"Fixture terms \u00a9 2026 & conditions, second edition.\\nAccept them for yourself, nobody else does.\\n\\nThe fixture's own paragraph.\\n\",\n      \"source\": \"{work}/archives/repository.xml\",\n      \"terms_url\": \"https://example.invalid/terms\",\n      \"accepted\": true\n    }\n  ]\n}\n",
+      "stderr": ""
+    }
+  ]
+}

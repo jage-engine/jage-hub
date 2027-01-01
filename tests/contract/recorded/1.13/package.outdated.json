@@ -1,0 +1,70 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "package.outdated",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "bc942942a52c"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 13
+  },
+  "runs": [
+    {
+      "params": {
+        "project": "{work}/Fed",
+        "feeds": [
+          "{work}/package-feed"
+        ]
+      },
+      "args": [
+        "package",
+        "outdated",
+        "--from",
+        "{work}/package-feed",
+        "--project",
+        "{work}/Fed",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"packages\": [\n    {\n      \"name\": \"kit\",\n      \"direct\": true,\n      \"locked\": \"1.4.0\",\n      \"candidate\": \"\",\n      \"newest\": \"\",\n      \"reason\": \"a path package: update takes newer versions of feed packages\",\n      \"yanked\": \"\"\n    },\n    {\n      \"name\": \"tone\",\n      \"direct\": true,\n      \"locked\": \"1.0.0\",\n      \"candidate\": \"1.0.0\",\n      \"newest\": \"1.0.0\",\n      \"reason\": \"\",\n      \"yanked\": \"\"\n    }\n  ],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "outdated",
+        "--project",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"packages\": [\n    {\n      \"name\": \"kit\",\n      \"direct\": true,\n      \"locked\": \"1.4.0\",\n      \"candidate\": \"\",\n      \"newest\": \"\",\n      \"reason\": \"a path package: update takes newer versions of feed packages\",\n      \"yanked\": \"\"\n    },\n    {\n      \"name\": \"tone\",\n      \"direct\": true,\n      \"locked\": \"1.0.0\",\n      \"candidate\": \"1.1.0\",\n      \"newest\": \"1.1.0\",\n      \"reason\": \"\",\n      \"yanked\": \"\"\n    }\n  ],\n  \"notes\": [\n    \"the feed http://127.0.0.1:9/jage is not reachable: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "outdated",
+        "--project",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"packages\": [\n    {\n      \"name\": \"kit\",\n      \"direct\": true,\n      \"locked\": \"1.4.0\",\n      \"candidate\": \"\",\n      \"newest\": \"\",\n      \"reason\": \"a path package: update takes newer versions of feed packages\",\n      \"yanked\": \"\"\n    },\n    {\n      \"name\": \"tone\",\n      \"direct\": true,\n      \"locked\": \"1.0.0\",\n      \"candidate\": \"1.1.0\",\n      \"newest\": \"1.1.0\",\n      \"reason\": \"\",\n      \"yanked\": \"\"\n    }\n  ],\n  \"notes\": [\n    \"the feed http://127.0.0.1:9/jage is not reachable: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ]
+}

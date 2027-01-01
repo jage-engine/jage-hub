@@ -1,0 +1,8 @@
+{
+  "format": "jage-hub-side",
+  "version": 1,
+  "command": ["project", "add"],
+  "positionals": 1,
+  "options": ["--engine"],
+  "flags": ["--opened"]
+}

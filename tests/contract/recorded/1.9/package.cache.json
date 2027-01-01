@@ -1,0 +1,75 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "package.cache",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "72af14acca15"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 9
+  },
+  "runs": [
+    {
+      "params": {},
+      "args": [
+        "package",
+        "cache",
+        "list",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{user}/Library/Caches/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"tree\": \"fcbc53a24193078990e2815180e8476954e203b55db2fa6d390157334d017702\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1311\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "tone",
+        "version": "1.0.0"
+      },
+      "args": [
+        "package",
+        "cache",
+        "remove",
+        "tone@1.0.0",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{user}/Library/Caches/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"tree\": \"fcbc53a24193078990e2815180e8476954e203b55db2fa6d390157334d017702\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1311\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "tone",
+        "version": "1.0.0"
+      },
+      "args": [
+        "package",
+        "cache",
+        "remove",
+        "tone@1.0.0",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 1,
+      "stdout": "the package store {work}/store holds no entry of tone 1.0.0 that it installed\n",
+      "stderr": ""
+    },
+    {
+      "params": {},
+      "args": [
+        "package",
+        "cache",
+        "list",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{user}/Library/Caches/JAGE/packages/git\",\n  \"packages\": []\n}\n",
+      "stderr": ""
+    }
+  ]
+}

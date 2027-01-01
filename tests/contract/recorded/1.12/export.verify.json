@@ -1,0 +1,45 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "export.verify",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "742aef73413d"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 12
+  },
+  "runs": [
+    {
+      "params": {
+        "platform": "linux"
+      },
+      "args": [
+        "export",
+        "verify",
+        "linux",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"linux\",\n  \"display_name\": \"Linux\",\n  \"family\": \"desktop\",\n  \"graphics\": \"none\",\n  \"engine\": \"0.1.0-dev\",\n  \"commit\": \"742aef73413d\",\n  \"compatible\": \"\",\n  \"class\": \"public\",\n  \"signing\": \"development\",\n  \"hosts\": [\n    \"macos\",\n    \"windows\",\n    \"linux\"\n  ],\n  \"tools\": [],\n  \"files\": 2,\n  \"bytes\": 109,\n  \"exporter_plugin\": \"\",\n  \"mismatches\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "linux"
+      },
+      "args": [
+        "export",
+        "verify",
+        "linux",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"linux\",\n  \"display_name\": \"Linux\",\n  \"family\": \"desktop\",\n  \"graphics\": \"none\",\n  \"engine\": \"0.1.0-dev\",\n  \"commit\": \"742aef73413d\",\n  \"compatible\": \"\",\n  \"class\": \"public\",\n  \"signing\": \"development\",\n  \"hosts\": [\n    \"macos\",\n    \"windows\",\n    \"linux\"\n  ],\n  \"tools\": [],\n  \"files\": 2,\n  \"bytes\": 109,\n  \"exporter_plugin\": \"\",\n  \"mismatches\": [\n    \"runtime/jage-player does not match the manifest\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ]
+}

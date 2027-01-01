@@ -1,0 +1,9 @@
+{
+  "format": "jage-contract-recordings",
+  "version": 1,
+  "contract": null,
+  "engine": {
+    "version_text": "jage 0.1.0-dev+46e2fa01fd60 (editor profile)\nbuild {build}"
+  },
+  "features": []
+}

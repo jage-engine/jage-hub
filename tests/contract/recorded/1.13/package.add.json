@@ -1,0 +1,176 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "package.add",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "bc942942a52c"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 13
+  },
+  "runs": [
+    {
+      "params": {
+        "folder": "{work}/kit",
+        "project": "{work}/Fixture"
+      },
+      "args": [
+        "package",
+        "add",
+        "../kit",
+        "--project",
+        "{work}/Fixture",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"install kit 1.4.0\",\"done\":0,\"total\":1}}\n{\"progress\":{\"step\":\"install\",\"done\":1,\"total\":1}}\n{\"progress\":{\"step\":\"scan assets\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"project\":\"{work}/Fixture\",\"engine\":\"0.1.0-dev\",\"lock\":\"written\",\"stale_reason\":\"\",\"packages\":[{\"name\":\"kit\",\"version\":\"1.4.0\",\"display_name\":\"kit\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../kit\",\"prefix\":\"kit\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[],\"dependents\":[],\"parts\":[\"assets\"],\"bytes\":119}],\"changed\":[{\"name\":\"kit\",\"from\":\"\",\"to\":\"1.4.0\"}],\"notes\":[\"kit is unsigned: its code builds and runs as your own\"]},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "folder": "{work}/sf-audio",
+        "project": "{work}/Fixture"
+      },
+      "args": [
+        "package",
+        "add",
+        "../sf-audio",
+        "--project",
+        "{work}/Fixture",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"install kit 1.4.0\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"install sf-audio 1.2.0\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"install\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"scan assets\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"project\":\"{work}/Fixture\",\"engine\":\"0.1.0-dev\",\"lock\":\"written\",\"stale_reason\":\"\",\"packages\":[{\"name\":\"kit\",\"version\":\"1.4.0\",\"display_name\":\"kit\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../kit\",\"prefix\":\"kit\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[],\"dependents\":[\"sf-audio\"],\"parts\":[\"assets\"],\"bytes\":119},{\"name\":\"sf-audio\",\"version\":\"1.2.0\",\"display_name\":\"sf-audio\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../sf-audio\",\"prefix\":\"sf-audio\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[{\"name\":\"kit\",\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"}}],\"dependents\":[],\"parts\":[\"assets\"],\"bytes\":195}],\"changed\":[{\"name\":\"sf-audio\",\"from\":\"\",\"to\":\"1.2.0\"}],\"notes\":[\"sf-audio is unsigned: its code builds and runs as your own\"]},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "folder": "{work}/no-such-package",
+        "project": "{work}/Fixture"
+      },
+      "args": [
+        "package",
+        "add",
+        "../no-such-package",
+        "--project",
+        "{work}/Fixture",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 1,
+      "stdout": "{\"ok\":false,\"error\":\"path \\\"package.json\\\": its root \\\"{work}/no-such-package\\\" does not exist\",\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "folder": "{work}/Fixture/glow",
+        "project": "{work}/Fixture"
+      },
+      "args": [
+        "package",
+        "add",
+        "./glow",
+        "--project",
+        "{work}/Fixture",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"install glow 1.0.0\",\"done\":0,\"total\":3}}\n{\"progress\":{\"step\":\"install kit 1.4.0\",\"done\":1,\"total\":3}}\n{\"progress\":{\"step\":\"install sf-audio 1.2.0\",\"done\":2,\"total\":3}}\n{\"progress\":{\"step\":\"install\",\"done\":3,\"total\":3}}\n{\"progress\":{\"step\":\"scan assets\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"project\":\"{work}/Fixture\",\"engine\":\"0.1.0-dev\",\"lock\":\"written\",\"stale_reason\":\"\",\"packages\":[{\"name\":\"glow\",\"version\":\"1.0.0\",\"display_name\":\"glow\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"./glow\",\"prefix\":\"glow\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[],\"dependents\":[],\"parts\":[\"assets\"],\"bytes\":122},{\"name\":\"kit\",\"version\":\"1.4.0\",\"display_name\":\"kit\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../kit\",\"prefix\":\"kit\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[],\"dependents\":[\"sf-audio\"],\"parts\":[\"assets\"],\"bytes\":119},{\"name\":\"sf-audio\",\"version\":\"1.2.0\",\"display_name\":\"sf-audio\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../sf-audio\",\"prefix\":\"sf-audio\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[{\"name\":\"kit\",\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"}}],\"dependents\":[],\"parts\":[\"assets\"],\"bytes\":195}],\"changed\":[{\"name\":\"glow\",\"from\":\"\",\"to\":\"1.0.0\"}],\"notes\":[\"glow is unsigned: its code builds and runs as your own\"]},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "tone",
+        "project": "{work}/Named",
+        "feeds": [
+          "{work}/package-feed"
+        ]
+      },
+      "args": [
+        "package",
+        "add",
+        "tone",
+        "--from",
+        "{work}/package-feed",
+        "--project",
+        "{work}/Named",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"read feed {work}/feed\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"read feed {work}/package-feed\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"read feeds\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"install kit 1.4.0\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"install tone 1.0.0\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"install\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"scan assets\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"project\":\"{work}/Named\",\"engine\":\"0.1.0-dev\",\"lock\":\"written\",\"stale_reason\":\"\",\"packages\":[{\"name\":\"kit\",\"version\":\"1.4.0\",\"display_name\":\"kit\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../kit\",\"prefix\":\"kit\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[],\"dependents\":[\"tone\"],\"parts\":[\"assets\"],\"bytes\":119},{\"name\":\"tone\",\"version\":\"1.0.0\",\"display_name\":\"\",\"source\":\"feed\",\"class\":\"public\",\"signing\":\"development\",\"location\":\"\",\"prefix\":\"tone\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"},\"dependencies\":[{\"name\":\"kit\",\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"}}],\"dependents\":[],\"parts\":[\"assets\"],\"bytes\":1311}],\"changed\":[{\"name\":\"kit\",\"from\":\"\",\"to\":\"1.4.0\"},{\"name\":\"tone\",\"from\":\"\",\"to\":\"1.0.0\"}],\"notes\":[\"kit is unsigned: its code builds and runs as your own\"]},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "tone",
+        "version": "1.0.0",
+        "project": "{work}/Named",
+        "feeds": [
+          "{work}/package-feed"
+        ]
+      },
+      "args": [
+        "package",
+        "add",
+        "tone@1.0.0",
+        "--from",
+        "{work}/package-feed",
+        "--project",
+        "{work}/Named",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 1,
+      "stdout": "{\"progress\":{\"step\":\"read feed {work}/feed\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"read feed {work}/package-feed\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"read feeds\",\"done\":2,\"total\":2}}\n{\"ok\":false,\"error\":\"tone is a dependency of the project already\",\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "no-such-name",
+        "project": "{work}/Named",
+        "feeds": [
+          "{work}/package-feed"
+        ]
+      },
+      "args": [
+        "package",
+        "add",
+        "no-such-name",
+        "--from",
+        "{work}/package-feed",
+        "--project",
+        "{work}/Named",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 1,
+      "stdout": "{\"progress\":{\"step\":\"read feed {work}/feed\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"read feed {work}/package-feed\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"read feeds\",\"done\":2,\"total\":2}}\n{\"ok\":false,\"error\":\"there is no package no-such-name in none of the feeds {work}/feed, {work}/package-feed\",\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "tone",
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "add",
+        "tone",
+        "--project",
+        "{work}/Walk",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"read feed {work}/feed\",\"done\":0,\"total\":3}}\n{\"progress\":{\"step\":\"read feed {work}/walk-feed\",\"done\":1,\"total\":3}}\n{\"progress\":{\"step\":\"read feed http://127.0.0.1:9/jage\",\"done\":2,\"total\":3}}\n{\"progress\":{\"step\":\"read feeds\",\"done\":3,\"total\":3}}\n{\"progress\":{\"step\":\"install kit 1.4.0\",\"done\":0,\"total\":2}}\n{\"progress\":{\"step\":\"install tone 1.0.0\",\"done\":1,\"total\":2}}\n{\"progress\":{\"step\":\"install\",\"done\":2,\"total\":2}}\n{\"progress\":{\"step\":\"scan assets\",\"done\":0,\"total\":0}}\n{\"ok\":true,\"result\":{\"project\":\"{work}/Walk\",\"engine\":\"0.1.0-dev\",\"lock\":\"written\",\"stale_reason\":\"\",\"packages\":[{\"name\":\"kit\",\"version\":\"1.4.0\",\"display_name\":\"kit\",\"source\":\"path\",\"class\":\"\",\"signing\":\"unsigned\",\"location\":\"../kit\",\"prefix\":\"kit\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"\",\"below\":\"\"},\"dependencies\":[],\"dependents\":[\"tone\"],\"parts\":[\"assets\"],\"bytes\":119},{\"name\":\"tone\",\"version\":\"1.0.0\",\"display_name\":\"\",\"source\":\"feed\",\"class\":\"public\",\"signing\":\"development\",\"location\":\"\",\"prefix\":\"tone\",\"direct\":true,\"state\":\"ok\",\"linked_version\":\"\",\"yanked\":false,\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"},\"dependencies\":[{\"name\":\"kit\",\"range\":{\"from\":\"1.0.0\",\"below\":\"2.0.0\"}}],\"dependents\":[],\"parts\":[\"assets\"],\"bytes\":1355}],\"changed\":[{\"name\":\"tone\",\"from\":\"\",\"to\":\"1.0.0\"}],\"notes\":[\"the feed http://127.0.0.1:9/jage is not reachable: the feed service http://127.0.0.1:9/jage does not answer\"]},\"seconds\":0}\n",
+      "stderr": ""
+    }
+  ]
+}

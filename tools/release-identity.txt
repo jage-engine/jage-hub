@@ -1,0 +1,7 @@
+# The public values a released JAGE Hub is compiled with: the public keys of the Hub's own packages, of the packages everybody may take and of the licensed
+# ones, and the team that signs the macOS app. tools/ci/hub_release.py identity reads them, and tools/ci/hub_package.py release compares the built program
+# with them. A line whose value is `-` ends a release with a sentence.
+hub 530e821027c4b09a5f2d81c2f72c82648a81c21110445ddcc6a9479a32733e0a
+public 6289fd6dce582a26bca69922890e335a3cc82433963904ea07df073bfe9dd986
+licensed 98b056e3320f68f162cfc906aa11760419f595313d66c682d5c95133945f6b13
+team N557ZQA77N

@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in JAGE Hub does not do what it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for telling us. Please report security problems as SECURITY.md says and not here.
+  - type: input
+    id: version
+    attributes:
+      label: Version of the Hub
+      description: What the page About or `jage-hub hub status` shows, or the commit you built.
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options: [macOS, Windows, Linux]
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Computer
+      description: Processor and graphics card, and the engine version if the bug needs an installed engine.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps that show it
+      placeholder: |
+        1. Open the page Engines
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: What the window or the terminal said, and the lines of hub.log around it. The page About shows its folder. Please take out names and folders you do not want to share.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: seen
+    attributes:
+      label: Before you send it
+      options:
+        - label: I saw this bug myself, with the version above.
+          required: true
+        - label: If I attach a patch, I can explain every line of it, whatever tool wrote it.
+          required: true

@@ -1,0 +1,32 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "module.verify",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "742aef73413d"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 12
+  },
+  "runs": [
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "verify",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"findings\": [\n    {\n      \"id\": \"platform.android.part.tool\",\n      \"severity\": \"ok\",\n      \"summary\": \"tool 1.0 verifies\",\n      \"detail\": \"{work}/home/tools/fx/tool/1.0, 2 files, 27 bytes\",\n      \"fix\": \"\",\n      \"runnable\": false\n    },\n    {\n      \"id\": \"platform.android.part.kit\",\n      \"severity\": \"ok\",\n      \"summary\": \"kit 2.1 verifies\",\n      \"detail\": \"{work}/home/tools/fx/kit-2.1, 2 files, 33 bytes\",\n      \"fix\": \"\",\n      \"runnable\": false\n    }\n  ]\n}\n",
+      "stderr": ""
+    }
+  ]
+}

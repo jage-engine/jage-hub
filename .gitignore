@@ -1,0 +1,16 @@
+# build output, the fetched engine and its dependencies; engine/ is the CI's engine checkout
+/build/
+/engine/
+CMakeUserPresets.json
+compile_commands.json
+
+# IDE and OS noise
+.vs/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# local agent settings
+.claude/settings.local.json
+__pycache__/

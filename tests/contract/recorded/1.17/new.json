@@ -1,0 +1,72 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "new",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "29c802591d84"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 17
+  },
+  "runs": [
+    {
+      "params": {
+        "name": "Fixture",
+        "folder": "{work}/Fixture",
+        "template_id": "empty"
+      },
+      "args": [
+        "new",
+        "Fixture",
+        "--folder",
+        "{work}/Fixture",
+        "--template",
+        "empty"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Fixture\",\n  \"name\": \"Fixture\",\n  \"template\": \"empty\"\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "Created",
+        "folder": "{work}/Created",
+        "template_id": "game"
+      },
+      "args": [
+        "new",
+        "Created",
+        "--folder",
+        "{work}/Created",
+        "--template",
+        "game"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Created\",\n  \"name\": \"Created\",\n  \"template\": \"game\"\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "2 fast",
+        "folder": "{work}/Refused",
+        "template_id": "game"
+      },
+      "args": [
+        "new",
+        "2 fast",
+        "--folder",
+        "{work}/Refused",
+        "--template",
+        "game"
+      ],
+      "ran": [],
+      "exit": 1,
+      "stdout": "a project name is letters, digits and underscores and starts with a letter (it names the assembly and the namespace; the title players see is player.product_name in project.json): 2 fast\n",
+      "stderr": ""
+    }
+  ]
+}

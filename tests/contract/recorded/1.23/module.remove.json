@@ -1,0 +1,87 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "module.remove",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "fc6894c152b0"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 23
+  },
+  "runs": [
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "remove",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"removed\": [\n    \"tool\",\n    \"kit\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "remove",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"removed\": [\n    \"tool\",\n    \"kit\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "remove",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"removed\": [\n    \"tool\",\n    \"kit\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "parts": [
+          "kit"
+        ]
+      },
+      "args": [
+        "engine",
+        "module",
+        "remove",
+        "android",
+        "--part",
+        "kit",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"removed\": [\n    \"kit\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ]
+}

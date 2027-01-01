@@ -1,0 +1,171 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "export.available",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "37f0c0b25ab9"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 20
+  },
+  "runs": [
+    {
+      "params": {
+        "feeds": [
+          "{work}/feed"
+        ]
+      },
+      "args": [
+        "export",
+        "available",
+        "--from",
+        "{work}/feed",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"engine\": \"0.1.0-dev+37f0c0b25ab9\",\n  \"platforms\": [\n    {\n      \"platform\": \"android\",\n      \"display_name\": \"Android\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"ios\",\n      \"display_name\": \"iOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"linux\",\n      \"display_name\": \"Linux\",\n      \"state\": \"available\",\n      \"class\": \"public\",\n      \"feed\": \"{work}/feed\",\n      \"file\": \"linux-0.1.0-dev+37f0c0b25ab9.jageexport\",\n      \"size\": 1359,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"macos\",\n      \"display_name\": \"macOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"windows\",\n      \"display_name\": \"Windows\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    }\n  ],\n  \"problems\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {},
+      "args": [
+        "export",
+        "available",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"engine\": \"0.1.0-dev+37f0c0b25ab9\",\n  \"platforms\": [\n    {\n      \"platform\": \"android\",\n      \"display_name\": \"Android\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"ios\",\n      \"display_name\": \"iOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"linux\",\n      \"display_name\": \"Linux\",\n      \"state\": \"installed\",\n      \"class\": \"public\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"{work}/home/37f0c0b25ab9/linux\"\n    },\n    {\n      \"platform\": \"macos\",\n      \"display_name\": \"macOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"windows\",\n      \"display_name\": \"Windows\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    }\n  ],\n  \"problems\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "page": "platforms"
+      },
+      "args": [
+        "export",
+        "available",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"engine\": \"0.1.0-dev+37f0c0b25ab9\",\n  \"platforms\": [\n    {\n      \"platform\": \"android\",\n      \"display_name\": \"Android\",\n      \"state\": \"available\",\n      \"class\": \"public\",\n      \"feed\": \"fixture\",\n      \"file\": \"android-0.1.0-dev+37f0c0b25ab9.jageexport\",\n      \"size\": 1883,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"ios\",\n      \"display_name\": \"iOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"linux\",\n      \"display_name\": \"Linux\",\n      \"state\": \"available\",\n      \"class\": \"public\",\n      \"feed\": \"fixture\",\n      \"file\": \"linux-0.1.0-dev+37f0c0b25ab9.jageexport\",\n      \"size\": 1359,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"macos\",\n      \"display_name\": \"macOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"windows\",\n      \"display_name\": \"Windows\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    }\n  ],\n  \"problems\": [\n    \"feed walk: {work}/walk-feed is no folder feed: cannot read {work}/walk-feed/index.json\",\n    \"feed gone: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "page": "platforms"
+      },
+      "args": [
+        "export",
+        "available",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"engine\": \"0.1.0-dev+37f0c0b25ab9\",\n  \"platforms\": [\n    {\n      \"platform\": \"android\",\n      \"display_name\": \"Android\",\n      \"state\": \"installed\",\n      \"class\": \"public\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"{work}/home/37f0c0b25ab9/android\"\n    },\n    {\n      \"platform\": \"ios\",\n      \"display_name\": \"iOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"linux\",\n      \"display_name\": \"Linux\",\n      \"state\": \"available\",\n      \"class\": \"public\",\n      \"feed\": \"fixture\",\n      \"file\": \"linux-0.1.0-dev+37f0c0b25ab9.jageexport\",\n      \"size\": 1359,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"macos\",\n      \"display_name\": \"macOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"windows\",\n      \"display_name\": \"Windows\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    }\n  ],\n  \"problems\": [\n    \"feed walk: {work}/walk-feed is no folder feed: cannot read {work}/walk-feed/index.json\",\n    \"feed gone: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "page": "platforms"
+      },
+      "args": [
+        "export",
+        "available",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"engine\": \"0.1.0-dev+37f0c0b25ab9\",\n  \"platforms\": [\n    {\n      \"platform\": \"android\",\n      \"display_name\": \"Android\",\n      \"state\": \"installed\",\n      \"class\": \"public\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"{work}/home/37f0c0b25ab9/android\"\n    },\n    {\n      \"platform\": \"ios\",\n      \"display_name\": \"iOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"linux\",\n      \"display_name\": \"Linux\",\n      \"state\": \"available\",\n      \"class\": \"public\",\n      \"feed\": \"fixture\",\n      \"file\": \"linux-0.1.0-dev+37f0c0b25ab9.jageexport\",\n      \"size\": 1359,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"macos\",\n      \"display_name\": \"macOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"windows\",\n      \"display_name\": \"Windows\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    }\n  ],\n  \"problems\": [\n    \"feed walk: {work}/walk-feed is no folder feed: cannot read {work}/walk-feed/index.json\",\n    \"feed gone: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "page": "platforms"
+      },
+      "args": [
+        "export",
+        "available",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"engine\": \"0.1.0-dev+37f0c0b25ab9\",\n  \"platforms\": [\n    {\n      \"platform\": \"android\",\n      \"display_name\": \"Android\",\n      \"state\": \"installed\",\n      \"class\": \"public\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"{work}/home/37f0c0b25ab9/android\"\n    },\n    {\n      \"platform\": \"ios\",\n      \"display_name\": \"iOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"linux\",\n      \"display_name\": \"Linux\",\n      \"state\": \"available\",\n      \"class\": \"public\",\n      \"feed\": \"fixture\",\n      \"file\": \"linux-0.1.0-dev+37f0c0b25ab9.jageexport\",\n      \"size\": 1359,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"macos\",\n      \"display_name\": \"macOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"windows\",\n      \"display_name\": \"Windows\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    }\n  ],\n  \"problems\": [\n    \"feed walk: {work}/walk-feed is no folder feed: cannot read {work}/walk-feed/index.json\",\n    \"feed gone: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "page": "platforms"
+      },
+      "args": [
+        "export",
+        "available",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"engine\": \"0.1.0-dev+37f0c0b25ab9\",\n  \"platforms\": [\n    {\n      \"platform\": \"android\",\n      \"display_name\": \"Android\",\n      \"state\": \"installed\",\n      \"class\": \"public\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"{work}/home/37f0c0b25ab9/android\"\n    },\n    {\n      \"platform\": \"ios\",\n      \"display_name\": \"iOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"linux\",\n      \"display_name\": \"Linux\",\n      \"state\": \"available\",\n      \"class\": \"public\",\n      \"feed\": \"fixture\",\n      \"file\": \"linux-0.1.0-dev+37f0c0b25ab9.jageexport\",\n      \"size\": 1359,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"macos\",\n      \"display_name\": \"macOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"windows\",\n      \"display_name\": \"Windows\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    }\n  ],\n  \"problems\": [\n    \"feed walk: {work}/walk-feed is no folder feed: cannot read {work}/walk-feed/index.json\",\n    \"feed gone: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "page": "platforms"
+      },
+      "args": [
+        "export",
+        "available",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"engine\": \"0.1.0-dev+37f0c0b25ab9\",\n  \"platforms\": [\n    {\n      \"platform\": \"android\",\n      \"display_name\": \"Android\",\n      \"state\": \"installed\",\n      \"class\": \"public\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"{work}/home/37f0c0b25ab9/android\"\n    },\n    {\n      \"platform\": \"ios\",\n      \"display_name\": \"iOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"linux\",\n      \"display_name\": \"Linux\",\n      \"state\": \"available\",\n      \"class\": \"public\",\n      \"feed\": \"fixture\",\n      \"file\": \"linux-0.1.0-dev+37f0c0b25ab9.jageexport\",\n      \"size\": 1359,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"macos\",\n      \"display_name\": \"macOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"windows\",\n      \"display_name\": \"Windows\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    }\n  ],\n  \"problems\": [\n    \"feed walk: {work}/walk-feed is no folder feed: cannot read {work}/walk-feed/index.json\",\n    \"feed gone: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "page": "platforms"
+      },
+      "args": [
+        "export",
+        "available",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"engine\": \"0.1.0-dev+37f0c0b25ab9\",\n  \"platforms\": [\n    {\n      \"platform\": \"android\",\n      \"display_name\": \"Android\",\n      \"state\": \"installed\",\n      \"class\": \"public\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"{work}/home/37f0c0b25ab9/android\"\n    },\n    {\n      \"platform\": \"ios\",\n      \"display_name\": \"iOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"linux\",\n      \"display_name\": \"Linux\",\n      \"state\": \"available\",\n      \"class\": \"public\",\n      \"feed\": \"fixture\",\n      \"file\": \"linux-0.1.0-dev+37f0c0b25ab9.jageexport\",\n      \"size\": 1359,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"macos\",\n      \"display_name\": \"macOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"windows\",\n      \"display_name\": \"Windows\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    }\n  ],\n  \"problems\": [\n    \"feed walk: {work}/walk-feed is no folder feed: cannot read {work}/walk-feed/index.json\",\n    \"feed gone: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "page": "platforms"
+      },
+      "args": [
+        "export",
+        "available",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"engine\": \"0.1.0-dev+37f0c0b25ab9\",\n  \"platforms\": [\n    {\n      \"platform\": \"android\",\n      \"display_name\": \"Android\",\n      \"state\": \"installed\",\n      \"class\": \"public\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"{work}/home/37f0c0b25ab9/android\"\n    },\n    {\n      \"platform\": \"ios\",\n      \"display_name\": \"iOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"linux\",\n      \"display_name\": \"Linux\",\n      \"state\": \"installed\",\n      \"class\": \"public\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"{work}/home/37f0c0b25ab9/linux\"\n    },\n    {\n      \"platform\": \"macos\",\n      \"display_name\": \"macOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"windows\",\n      \"display_name\": \"Windows\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    }\n  ],\n  \"problems\": [\n    \"feed walk: {work}/walk-feed is no folder feed: cannot read {work}/walk-feed/index.json\",\n    \"feed gone: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "page": "platforms"
+      },
+      "args": [
+        "export",
+        "available",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"engine\": \"0.1.0-dev+37f0c0b25ab9\",\n  \"platforms\": [\n    {\n      \"platform\": \"android\",\n      \"display_name\": \"Android\",\n      \"state\": \"installed\",\n      \"class\": \"public\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"{work}/home/37f0c0b25ab9/android\"\n    },\n    {\n      \"platform\": \"ios\",\n      \"display_name\": \"iOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"linux\",\n      \"display_name\": \"Linux\",\n      \"state\": \"installed\",\n      \"class\": \"public\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"{work}/home/37f0c0b25ab9/linux\"\n    },\n    {\n      \"platform\": \"macos\",\n      \"display_name\": \"macOS\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    },\n    {\n      \"platform\": \"windows\",\n      \"display_name\": \"Windows\",\n      \"state\": \"not-offered\",\n      \"class\": \"\",\n      \"feed\": \"\",\n      \"file\": \"\",\n      \"size\": 0,\n      \"detail\": \"\"\n    }\n  ],\n  \"problems\": [\n    \"feed walk: {work}/walk-feed is no folder feed: cannot read {work}/walk-feed/index.json\",\n    \"feed gone: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ]
+}

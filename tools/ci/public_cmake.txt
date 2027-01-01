@@ -1,0 +1,4 @@
+# The CMake of the public workflows (tools/ci/public_tools.sh): one version, with the hashes PyPI names for its Linux and its Windows wheel.
+cmake==4.5.1 \
+    --hash=sha256:05f9049726eea26e73392069898c454035e0e27b81a0b17bbaab92250e38fe08 \
+    --hash=sha256:0ed06e4d5cee956328663a33ad6b76f0ec36a8df611dba8b212c282776263fdb

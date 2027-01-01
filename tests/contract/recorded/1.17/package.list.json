@@ -1,0 +1,217 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "package.list",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "29c802591d84"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 17
+  },
+  "runs": [
+    {
+      "params": {
+        "project": "{work}/Fixture"
+      },
+      "args": [
+        "package",
+        "list",
+        "--project",
+        "{work}/Fixture",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Fixture\",\n  \"engine\": \"0.1.0-dev\",\n  \"lock\": \"current\",\n  \"stale_reason\": \"\",\n  \"packages\": [],\n  \"changed\": [],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Fixture"
+      },
+      "args": [
+        "package",
+        "list",
+        "--project",
+        "{work}/Fixture",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Fixture\",\n  \"engine\": \"0.1.0-dev\",\n  \"lock\": \"current\",\n  \"stale_reason\": \"\",\n  \"packages\": [\n    {\n      \"name\": \"glow\",\n      \"version\": \"1.0.0\",\n      \"display_name\": \"glow\",\n      \"source\": \"path\",\n      \"class\": \"\",\n      \"signing\": \"unsigned\",\n      \"location\": \"./glow\",\n      \"prefix\": \"glow\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"\",\n        \"below\": \"\"\n      },\n      \"dependencies\": [],\n      \"dependents\": [],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 122\n    },\n    {\n      \"name\": \"kit\",\n      \"version\": \"1.4.0\",\n      \"display_name\": \"kit\",\n      \"source\": \"path\",\n      \"class\": \"\",\n      \"signing\": \"unsigned\",\n      \"location\": \"../kit\",\n      \"prefix\": \"kit\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"\",\n        \"below\": \"\"\n      },\n      \"dependencies\": [],\n      \"dependents\": [\n        \"sf-audio\"\n      ],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 119\n    },\n    {\n      \"name\": \"sf-audio\",\n      \"version\": \"1.2.0\",\n      \"display_name\": \"sf-audio\",\n      \"source\": \"path\",\n      \"class\": \"\",\n      \"signing\": \"unsigned\",\n      \"location\": \"../sf-audio\",\n      \"prefix\": \"sf-audio\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"\",\n        \"below\": \"\"\n      },\n      \"dependencies\": [\n        {\n          \"name\": \"kit\",\n          \"range\": {\n            \"from\": \"1.0.0\",\n            \"below\": \"2.0.0\"\n          }\n        }\n      ],\n      \"dependents\": [],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 195\n    }\n  ],\n  \"changed\": [],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "list",
+        "--project",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Walk\",\n  \"engine\": \"0.1.0-dev\",\n  \"lock\": \"missing\",\n  \"stale_reason\": \"the project has no packages.lock.json: run jage package resolve\",\n  \"packages\": [\n    {\n      \"name\": \"kit\",\n      \"version\": \"\",\n      \"display_name\": \"kit\",\n      \"source\": \"path\",\n      \"class\": \"\",\n      \"signing\": \"unsigned\",\n      \"location\": \"../kit\",\n      \"prefix\": \"kit\",\n      \"direct\": true,\n      \"state\": \"missing\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"\",\n        \"below\": \"\"\n      },\n      \"dependencies\": [],\n      \"dependents\": [],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 119\n    }\n  ],\n  \"changed\": [],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "list",
+        "--project",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Walk\",\n  \"engine\": \"0.1.0-dev\",\n  \"lock\": \"current\",\n  \"stale_reason\": \"\",\n  \"packages\": [\n    {\n      \"name\": \"kit\",\n      \"version\": \"1.4.0\",\n      \"display_name\": \"kit\",\n      \"source\": \"path\",\n      \"class\": \"\",\n      \"signing\": \"unsigned\",\n      \"location\": \"../kit\",\n      \"prefix\": \"kit\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"\",\n        \"below\": \"\"\n      },\n      \"dependencies\": [],\n      \"dependents\": [],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 119\n    }\n  ],\n  \"changed\": [],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "list",
+        "--project",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Walk\",\n  \"engine\": \"0.1.0-dev\",\n  \"lock\": \"current\",\n  \"stale_reason\": \"\",\n  \"packages\": [\n    {\n      \"name\": \"kit\",\n      \"version\": \"1.4.0\",\n      \"display_name\": \"kit\",\n      \"source\": \"path\",\n      \"class\": \"\",\n      \"signing\": \"unsigned\",\n      \"location\": \"../kit\",\n      \"prefix\": \"kit\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"\",\n        \"below\": \"\"\n      },\n      \"dependencies\": [],\n      \"dependents\": [\n        \"tone\"\n      ],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 119\n    },\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"display_name\": \"\",\n      \"source\": \"feed\",\n      \"class\": \"public\",\n      \"signing\": \"development\",\n      \"location\": \"\",\n      \"prefix\": \"tone\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"1.0.0\",\n        \"below\": \"2.0.0\"\n      },\n      \"dependencies\": [\n        {\n          \"name\": \"kit\",\n          \"range\": {\n            \"from\": \"1.0.0\",\n            \"below\": \"2.0.0\"\n          }\n        }\n      ],\n      \"dependents\": [],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 1355\n    }\n  ],\n  \"changed\": [],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "list",
+        "--project",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Walk\",\n  \"engine\": \"0.1.0-dev\",\n  \"lock\": \"current\",\n  \"stale_reason\": \"\",\n  \"packages\": [\n    {\n      \"name\": \"kit\",\n      \"version\": \"1.4.0\",\n      \"display_name\": \"kit\",\n      \"source\": \"path\",\n      \"class\": \"\",\n      \"signing\": \"unsigned\",\n      \"location\": \"../kit\",\n      \"prefix\": \"kit\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"\",\n        \"below\": \"\"\n      },\n      \"dependencies\": [],\n      \"dependents\": [\n        \"tone\"\n      ],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 119\n    },\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"display_name\": \"\",\n      \"source\": \"feed\",\n      \"class\": \"public\",\n      \"signing\": \"development\",\n      \"location\": \"\",\n      \"prefix\": \"tone\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"1.0.0\",\n        \"below\": \"2.0.0\"\n      },\n      \"dependencies\": [\n        {\n          \"name\": \"kit\",\n          \"range\": {\n            \"from\": \"1.0.0\",\n            \"below\": \"2.0.0\"\n          }\n        }\n      ],\n      \"dependents\": [],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 1355\n    }\n  ],\n  \"changed\": [],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "list",
+        "--project",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Walk\",\n  \"engine\": \"0.1.0-dev\",\n  \"lock\": \"current\",\n  \"stale_reason\": \"\",\n  \"packages\": [\n    {\n      \"name\": \"kit\",\n      \"version\": \"1.4.0\",\n      \"display_name\": \"kit\",\n      \"source\": \"path\",\n      \"class\": \"\",\n      \"signing\": \"unsigned\",\n      \"location\": \"../kit\",\n      \"prefix\": \"kit\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"\",\n        \"below\": \"\"\n      },\n      \"dependencies\": [],\n      \"dependents\": [\n        \"tone\"\n      ],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 119\n    },\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.1.0\",\n      \"display_name\": \"\",\n      \"source\": \"feed\",\n      \"class\": \"public\",\n      \"signing\": \"development\",\n      \"location\": \"\",\n      \"prefix\": \"tone\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"1.1.0\",\n        \"below\": \"2.0.0\"\n      },\n      \"dependencies\": [\n        {\n          \"name\": \"kit\",\n          \"range\": {\n            \"from\": \"1.0.0\",\n            \"below\": \"2.0.0\"\n          }\n        }\n      ],\n      \"dependents\": [],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 1355\n    }\n  ],\n  \"changed\": [],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "list",
+        "--project",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Walk\",\n  \"engine\": \"0.1.0-dev\",\n  \"lock\": \"current\",\n  \"stale_reason\": \"\",\n  \"packages\": [\n    {\n      \"name\": \"kit\",\n      \"version\": \"1.4.0\",\n      \"display_name\": \"kit\",\n      \"source\": \"path\",\n      \"class\": \"\",\n      \"signing\": \"unsigned\",\n      \"location\": \"../kit\",\n      \"prefix\": \"kit\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"\",\n        \"below\": \"\"\n      },\n      \"dependencies\": [],\n      \"dependents\": [],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 119\n    }\n  ],\n  \"changed\": [],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "list",
+        "--project",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Walk\",\n  \"engine\": \"0.1.0-dev\",\n  \"lock\": \"current\",\n  \"stale_reason\": \"\",\n  \"packages\": [\n    {\n      \"name\": \"kit\",\n      \"version\": \"1.4.0\",\n      \"display_name\": \"kit\",\n      \"source\": \"path\",\n      \"class\": \"\",\n      \"signing\": \"unsigned\",\n      \"location\": \"../kit\",\n      \"prefix\": \"kit\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"\",\n        \"below\": \"\"\n      },\n      \"dependencies\": [],\n      \"dependents\": [],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 119\n    }\n  ],\n  \"changed\": [],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Shared",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "list",
+        "--project",
+        "{work}/Shared",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Shared\",\n  \"engine\": \"0.1.0-dev\",\n  \"lock\": \"current\",\n  \"stale_reason\": \"\",\n  \"packages\": [\n    {\n      \"name\": \"kit\",\n      \"version\": \"1.4.0\",\n      \"display_name\": \"kit\",\n      \"source\": \"path\",\n      \"class\": \"\",\n      \"signing\": \"unsigned\",\n      \"location\": \"../kit\",\n      \"prefix\": \"kit\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"\",\n        \"below\": \"\"\n      },\n      \"dependencies\": [],\n      \"dependents\": [\n        \"tone\"\n      ],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 119\n    },\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"display_name\": \"\",\n      \"source\": \"feed\",\n      \"class\": \"public\",\n      \"signing\": \"development\",\n      \"location\": \"\",\n      \"prefix\": \"tone\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"1.0.0\",\n        \"below\": \"2.0.0\"\n      },\n      \"dependencies\": [\n        {\n          \"name\": \"kit\",\n          \"range\": {\n            \"from\": \"1.0.0\",\n            \"below\": \"2.0.0\"\n          }\n        }\n      ],\n      \"dependents\": [],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 1355\n    }\n  ],\n  \"changed\": [],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "list",
+        "--project",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Walk\",\n  \"engine\": \"0.1.0-dev\",\n  \"lock\": \"current\",\n  \"stale_reason\": \"\",\n  \"packages\": [\n    {\n      \"name\": \"kit\",\n      \"version\": \"1.4.0\",\n      \"display_name\": \"kit\",\n      \"source\": \"path\",\n      \"class\": \"\",\n      \"signing\": \"unsigned\",\n      \"location\": \"../kit\",\n      \"prefix\": \"kit\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"\",\n        \"below\": \"\"\n      },\n      \"dependencies\": [],\n      \"dependents\": [],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 119\n    }\n  ],\n  \"changed\": [],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "project": "{work}/Shared",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "list",
+        "--project",
+        "{work}/Shared",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Shared\",\n  \"engine\": \"0.1.0-dev\",\n  \"lock\": \"current\",\n  \"stale_reason\": \"\",\n  \"packages\": [\n    {\n      \"name\": \"kit\",\n      \"version\": \"1.4.0\",\n      \"display_name\": \"kit\",\n      \"source\": \"path\",\n      \"class\": \"\",\n      \"signing\": \"unsigned\",\n      \"location\": \"../kit\",\n      \"prefix\": \"kit\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"\",\n        \"below\": \"\"\n      },\n      \"dependencies\": [],\n      \"dependents\": [\n        \"tone\"\n      ],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 119\n    },\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"display_name\": \"\",\n      \"source\": \"feed\",\n      \"class\": \"public\",\n      \"signing\": \"development\",\n      \"location\": \"\",\n      \"prefix\": \"tone\",\n      \"direct\": true,\n      \"state\": \"ok\",\n      \"linked_version\": \"\",\n      \"yanked\": false,\n      \"range\": {\n        \"from\": \"1.0.0\",\n        \"below\": \"2.0.0\"\n      },\n      \"dependencies\": [\n        {\n          \"name\": \"kit\",\n          \"range\": {\n            \"from\": \"1.0.0\",\n            \"below\": \"2.0.0\"\n          }\n        }\n      ],\n      \"dependents\": [],\n      \"parts\": [\n        \"assets\"\n      ],\n      \"bytes\": 1355\n    }\n  ],\n  \"changed\": [],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    }
+  ]
+}

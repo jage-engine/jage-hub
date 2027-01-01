@@ -1,0 +1,45 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "export.remove",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "0ff3a47041d9"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 11
+  },
+  "runs": [
+    {
+      "params": {
+        "platform": "linux"
+      },
+      "args": [
+        "export",
+        "remove",
+        "linux",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"linux\",\n  \"removed\": \"{work}/home/0ff3a47041d9/linux\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "linux"
+      },
+      "args": [
+        "export",
+        "remove",
+        "linux",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 1,
+      "stdout": "no export package of linux is installed for engine 0.1.0-dev+0ff3a47041d9 in {work}/home\n",
+      "stderr": ""
+    }
+  ]
+}

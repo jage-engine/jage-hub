@@ -1,0 +1,44 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "module.prune",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "fc6894c152b0"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 23
+  },
+  "runs": [
+    {
+      "params": {
+        "dry_run": true
+      },
+      "args": [
+        "engine",
+        "module",
+        "prune",
+        "--dry-run",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"removed\": [],\n  \"bytes\": 0,\n  \"dry_run\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {},
+      "args": [
+        "engine",
+        "module",
+        "prune",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"removed\": [],\n  \"bytes\": 0,\n  \"dry_run\": false\n}\n",
+      "stderr": ""
+    }
+  ]
+}

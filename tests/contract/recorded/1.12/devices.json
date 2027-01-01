@@ -1,0 +1,81 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "devices",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "742aef73413d"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 12
+  },
+  "runs": [
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "devices",
+        "--platform",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"devices\": [\n    {\n      \"id\": \"R5CX\",\n      \"name\": \"Pixel 8a\",\n      \"model\": \"Pixel_8a\",\n      \"state\": \"device\",\n      \"os\": \"Android API 35\",\n      \"detail\": \"ABIs arm64-v8a, armeabi-v7a, armeabi; device akita; transport 1\",\n      \"usable\": true,\n      \"why\": \"\"\n    },\n    {\n      \"id\": \"TB311\",\n      \"name\": \"Lenovo TB311FU\",\n      \"model\": \"Lenovo_TB311FU\",\n      \"state\": \"device\",\n      \"os\": \"Android API 25\",\n      \"detail\": \"ABIs armeabi-v7a, armeabi; device TB311FU; transport 2\",\n      \"usable\": true,\n      \"why\": \"\"\n    },\n    {\n      \"id\": \"OLD24\",\n      \"name\": \"Old Phone\",\n      \"model\": \"Old_Phone\",\n      \"state\": \"device\",\n      \"os\": \"Android API 24\",\n      \"detail\": \"ABIs arm64-v8a, armeabi-v7a; device old; transport 3\",\n      \"usable\": false,\n      \"why\": \"it runs Android API 24, below this engine's minimum, API 25\"\n    },\n    {\n      \"id\": \"LOCKED\",\n      \"name\": \"LOCKED\",\n      \"model\": \"\",\n      \"state\": \"unauthorized\",\n      \"os\": \"\",\n      \"detail\": \"\",\n      \"usable\": false,\n      \"why\": \"unlock the device and allow USB debugging for this computer\"\n    },\n    {\n      \"id\": \"GONE\",\n      \"name\": \"GONE\",\n      \"model\": \"\",\n      \"state\": \"offline\",\n      \"os\": \"\",\n      \"detail\": \"\",\n      \"usable\": false,\n      \"why\": \"reconnect the cable\"\n    },\n    {\n      \"id\": \"PERM\",\n      \"name\": \"PERM\",\n      \"model\": \"\",\n      \"state\": \"no permissions\",\n      \"os\": \"\",\n      \"detail\": \"(user in plugdev group; are your udev rules wrong?); see [http://developer.android.com/tools/device.html]\",\n      \"usable\": false,\n      \"why\": \"adb may not open the device: (user in plugdev group; are your udev rules wrong?); see [http://developer.android.com/tools/device.html]\"\n    },\n    {\n      \"id\": \"(no serial number)\",\n      \"name\": \"(no serial number)\",\n      \"model\": \"\",\n      \"state\": \"unauthorized\",\n      \"os\": \"\",\n      \"detail\": \"\",\n      \"usable\": false,\n      \"why\": \"unlock the device and allow USB debugging for this computer\"\n    }\n  ],\n  \"tool\": \"{work}/sdk/platform-tools/adb\"\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "ios",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "devices",
+        "--platform",
+        "ios",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 1,
+      "stdout": "this program lists no ios devices; it lists the devices of: android\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android"
+      },
+      "args": [
+        "engine",
+        "devices",
+        "--platform",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"devices\": [],\n  \"tool\": \"{work}/sdk/platform-tools/adb\",\n  \"connect\": \"no device is connected: on the device open Settings, About phone, and tap Build number seven times; then Settings, Developer options, turn USB debugging on; connect the cable and allow USB debugging for this computer\"\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android"
+      },
+      "args": [
+        "engine",
+        "devices",
+        "--platform",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 1,
+      "stdout": "no adb to list Android devices: install JAGE's own with jage engine module install android --part platform-tools, or set ANDROID_HOME to an Android SDK with its platform-tools\n",
+      "stderr": ""
+    }
+  ]
+}

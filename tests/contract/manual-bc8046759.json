@@ -1,0 +1,281 @@
+{
+ "index": "{engine}/share/jage/docs/manual/html/index.html",
+ "guides": [
+  {
+   "id": "01-quickstart",
+   "title": "Your first 3D game",
+   "summary": "Install JAGE Hub, create a project from the 3D game template, press Play and build an app for your machine.",
+   "category": "getting-started",
+   "level": "beginner",
+   "minutes": 25,
+   "file": "{engine}/share/jage/docs/manual/html/guide-01-quickstart.html"
+  },
+  {
+   "id": "02-blender-models",
+   "title": "Bring a Blender model into your game",
+   "summary": "Import a glTF or FBX model, check its materials, place it in the scene and send changes back to Blender.",
+   "category": "user-guide",
+   "level": "beginner",
+   "minutes": 20,
+   "file": "{engine}/share/jage/docs/manual/html/guide-02-blender-models.html"
+  },
+  {
+   "id": "03-csharp-scripting",
+   "title": "Write gameplay in C#",
+   "summary": "Create a C# script, edit it in VS Code with hover help, register a system, read input and run your change in Play.",
+   "category": "user-guide",
+   "level": "intermediate",
+   "minutes": 35,
+   "file": "{engine}/share/jage/docs/manual/html/guide-03-csharp-scripting.html"
+  },
+  {
+   "id": "04-ui-and-hud",
+   "title": "Build a UI and a HUD",
+   "summary": "Write a UI document with markup and a style sheet, show it with a UiDocument, update a label from C# and translate its texts.",
+   "category": "user-guide",
+   "level": "intermediate",
+   "minutes": 30,
+   "file": "{engine}/share/jage/docs/manual/html/guide-04-ui-and-hud.html"
+  },
+  {
+   "id": "05-lighting-materials",
+   "title": "Lighting, materials and post-processing",
+   "summary": "Set up lights and exposure, give the world a sky with a time of day, edit materials, build a shader graph and grade the final image.",
+   "category": "user-guide",
+   "level": "intermediate",
+   "minutes": 40,
+   "file": "{engine}/share/jage/docs/manual/html/guide-05-lighting-materials.html"
+  },
+  {
+   "id": "06-physics-audio-build",
+   "title": "Physics, audio and shipping",
+   "summary": "Make the ground solid, drop a crate, move a character, play sounds through buses and build for macOS, Windows and Android.",
+   "category": "user-guide",
+   "level": "intermediate",
+   "minutes": 45,
+   "file": "{engine}/share/jage/docs/manual/html/guide-06-physics-audio-build.html"
+  }
+ ],
+ "chapters": [
+  {
+   "number": 1,
+   "title": "Building and the CLI",
+   "file": "{engine}/share/jage/docs/manual/html/01-building-and-cli.html"
+  },
+  {
+   "number": 2,
+   "title": "Core: version, profiles and diagnostics",
+   "file": "{engine}/share/jage/docs/manual/html/02-core.html"
+  },
+  {
+   "number": 3,
+   "title": "Schema: declaring components",
+   "file": "{engine}/share/jage/docs/manual/html/03-schema.html"
+  },
+  {
+   "number": 4,
+   "title": "Platform layer",
+   "file": "{engine}/share/jage/docs/manual/html/04-platform.html"
+  },
+  {
+   "number": 5,
+   "title": "Job system",
+   "file": "{engine}/share/jage/docs/manual/html/05-jobs.html"
+  },
+  {
+   "number": 6,
+   "title": "ECS: entities, chunks, queries, commands",
+   "file": "{engine}/share/jage/docs/manual/html/06-ecs.html"
+  },
+  {
+   "number": 7,
+   "title": "Shader pipeline",
+   "file": "{engine}/share/jage/docs/manual/html/07-shaders.html"
+  },
+  {
+   "number": 8,
+   "title": "RHI",
+   "file": "{engine}/share/jage/docs/manual/html/08-rhi.html"
+  },
+  {
+   "number": 9,
+   "title": "Render graph",
+   "file": "{engine}/share/jage/docs/manual/html/09-rendergraph.html"
+  },
+  {
+   "number": 10,
+   "title": "Assets and the import pipeline",
+   "file": "{engine}/share/jage/docs/manual/html/10-assets.html"
+  },
+  {
+   "number": 11,
+   "title": "Scene document and commands",
+   "file": "{engine}/share/jage/docs/manual/html/11-scene.html"
+  },
+  {
+   "number": 12,
+   "title": "Text: Unicode, bidi, shaping, plurals and localisation",
+   "file": "{engine}/share/jage/docs/manual/html/12-text.html"
+  },
+  {
+   "number": 13,
+   "title": "UI runtime",
+   "file": "{engine}/share/jage/docs/manual/html/13-ui.html"
+  },
+  {
+   "number": 14,
+   "title": "Editor shell",
+   "file": "{engine}/share/jage/docs/manual/html/14-editor.html"
+  },
+  {
+   "number": 15,
+   "title": "Renderer",
+   "file": "{engine}/share/jage/docs/manual/html/15-renderer.html"
+  },
+  {
+   "number": 16,
+   "title": "Splash screen and the first frame",
+   "file": "{engine}/share/jage/docs/manual/html/16-splash.html"
+  },
+  {
+   "number": 17,
+   "title": "Time domain: fixed steps, time control, simulated UTC",
+   "file": "{engine}/share/jage/docs/manual/html/17-sim.html"
+  },
+  {
+   "number": 18,
+   "title": "Coordinates and geodesy: WGS84, double world positions, the floating origin",
+   "file": "{engine}/share/jage/docs/manual/html/18-geo.html"
+  },
+  {
+   "number": 19,
+   "title": "Headless batch runs",
+   "file": "{engine}/share/jage/docs/manual/html/19-batch.html"
+  },
+  {
+   "number": 20,
+   "title": "Python",
+   "file": "{engine}/share/jage/docs/manual/html/20-python.html"
+  },
+  {
+   "number": 21,
+   "title": "Shader graph",
+   "file": "{engine}/share/jage/docs/manual/html/21-shadergraph.html"
+  },
+  {
+   "number": 22,
+   "title": "Language surfaces: C++ modules, C#, CoreCLR, NativeAOT",
+   "file": "{engine}/share/jage/docs/manual/html/22-scripting.html"
+  },
+  {
+   "number": 25,
+   "title": "Transport: connect tokens, encrypted UDP, channels, hosts, simulator",
+   "file": "{engine}/share/jage/docs/manual/html/25-transport.html"
+  },
+  {
+   "number": 26,
+   "title": "Player",
+   "file": "{engine}/share/jage/docs/manual/html/26-player.html"
+  },
+  {
+   "number": 27,
+   "title": "Replication: ghosts, snapshots, prediction, inputs, events, sessions",
+   "file": "{engine}/share/jage/docs/manual/html/27-replication.html"
+  },
+  {
+   "number": 28,
+   "title": "Build, pack and patch",
+   "file": "{engine}/share/jage/docs/manual/html/28-build.html"
+  },
+  {
+   "number": 29,
+   "title": "Hosting: hosted servers, joined clients, admission, the session bootstrap",
+   "file": "{engine}/share/jage/docs/manual/html/29-hosting.html"
+  },
+  {
+   "number": 30,
+   "title": "Audio: mixer, buses, voices, spatialisation, occlusion, music",
+   "file": "{engine}/share/jage/docs/manual/html/30-audio.html"
+  },
+  {
+   "number": 31,
+   "title": "VFX: particle systems, the CPU and the GPU path, trails",
+   "file": "{engine}/share/jage/docs/manual/html/31-vfx.html"
+  },
+  {
+   "number": 32,
+   "title": "Animation: skins, clips, graphs, avatars, pose modifiers, parts, crowds",
+   "file": "{engine}/share/jage/docs/manual/html/32-animation.html"
+  },
+  {
+   "number": 33,
+   "title": "Persistence and live operations",
+   "file": "{engine}/share/jage/docs/manual/html/33-persistence.html"
+  },
+  {
+   "number": 34,
+   "title": "CSG: solids, booleans, carving, the CsgBody component, greybox brushes, export",
+   "file": "{engine}/share/jage/docs/manual/html/34-csg.html"
+  },
+  {
+   "number": 35,
+   "title": "Physics: Jolt behind the own API, bodies, shapes, forces, joints, events, queries, characters, the follow camera, history",
+   "file": "{engine}/share/jage/docs/manual/html/35-physics.html"
+  },
+  {
+   "number": 36,
+   "title": "Splines: the curve, rotation-minimising frames, sweeps, arrays, corridors, the follower",
+   "file": "{engine}/share/jage/docs/manual/html/36-spline.html"
+  },
+  {
+   "number": 37,
+   "title": "Water: the FFT ocean, its deterministic sampler, lakes and rivers, buoyancy, the water material, the acceptance scenes",
+   "file": "{engine}/share/jage/docs/manual/html/37-water.html"
+  },
+  {
+   "number": 38,
+   "title": "Weather and sky: one weather state, wind and gusts, time of day, the photometric atmosphere, the physical sky, clouds, fog and rain",
+   "file": "{engine}/share/jage/docs/manual/html/38-weather.html"
+  },
+  {
+   "number": 39,
+   "title": "Your first game",
+   "file": "{engine}/share/jage/docs/manual/html/39-first-game.html"
+  },
+  {
+   "number": 40,
+   "title": "AR: the session, the camera pose and projection, anchors, planes and the hit test, the null backend and its recordings",
+   "file": "{engine}/share/jage/docs/manual/html/40-ar.html"
+  },
+  {
+   "number": 41,
+   "title": "Streaming: world and chunk directories, the world index, cell_of, covered ranges, the reference validator, server chunk packages, static blocks in physics, residency, the portal graph, runtime layers, the far ring, Convert to World",
+   "file": "{engine}/share/jage/docs/manual/html/41-streaming.html"
+  },
+  {
+   "number": 42,
+   "title": "Terrain: the world terrain block, heights, paint and holes per chunk, the world's u16 grid, the border validator, the apron, the physics seam check, tile import and export, drawing",
+   "file": "{engine}/share/jage/docs/manual/html/42-terrain.html"
+  },
+  {
+   "number": 43,
+   "title": "Tweens: the simulation tier, the presentation stage, the 31 eases, lanes, loops, control, events, the keep window, the C# surface, the bench",
+   "file": "{engine}/share/jage/docs/manual/html/43-tween.html"
+  },
+  {
+   "number": 44,
+   "title": "Debug channel: the loopback listener, discovery files, the token and its proof, the hello, the targets, the bounds before authentication, the connection log",
+   "file": "{engine}/share/jage/docs/manual/html/44-debug.html"
+  },
+  {
+   "number": 45,
+   "title": "Project packages: the descriptor, dependencies, the lock, the resolver, the archive, the store, feeds, jage package",
+   "file": "{engine}/share/jage/docs/manual/html/45-project-packages.html"
+  },
+  {
+   "number": 46,
+   "title": "Sprites: sprite sub-assets of textures, the manifest keys of sprite mode, the sprite table, the import key, renames, sprite atlases and their packer, drawing sprites, Sliced and Tiled, sorting layers, the transparent order, the draw-call bound, sprite masks, sorting groups, builds, release, streaming and preload of sprites, scripts (Sprite, SortingLayer, Sprites.Preload), UI images from sprites, the editor (hot reload, picking, markers), sprite.slice, sprite.pack, sprite.reset_size, sprite.mask_fit, sorting_layers, jage sprite, jage render sprites and sprite-masks, the bench scene renderer/sprites",
+   "file": "{engine}/share/jage/docs/manual/html/46-sprites.html"
+  }
+ ]
+}

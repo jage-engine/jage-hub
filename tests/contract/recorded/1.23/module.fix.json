@@ -1,0 +1,57 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "module.fix",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "fc6894c152b0"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 23
+  },
+  "runs": [
+    {
+      "params": {
+        "platform": "android",
+        "finding": "platform.android.tools",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "module",
+        "fix",
+        "android",
+        "--finding",
+        "platform.android.tools",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"download tool\",\"done\":273,\"total\":273}}\n{\"progress\":{\"step\":\"unpack tool\",\"done\":0,\"total\":0}}\n{\"progress\":{\"step\":\"installed tool\",\"done\":1,\"total\":1}}\n{\"progress\":{\"step\":\"download kit\",\"done\":174,\"total\":174}}\n{\"progress\":{\"step\":\"unpack kit\",\"done\":0,\"total\":0}}\n{\"progress\":{\"step\":\"installed kit\",\"done\":1,\"total\":1}}\n{\"ok\":true,\"result\":{\"platform\":\"android\",\"finding\":\"platform.android.tools\",\"done\":\"the android module's tool 1.0 installed, kit 2.1 installed\",\"findings\":[{\"id\":\"platform.android.tools\",\"severity\":\"error\",\"summary\":\"the Android tools a build needs are missing\",\"detail\":\"the Android SDK build-tools 36.0.0 (no {work}/sdk/build-tools/36.0.0/aapt2): install them with sdkmanager \\\"build-tools;36.0.0\\\", or install JAGE's own copy with jage engine module install android\",\"fix\":\"jage engine module install android installs them; or install the Android SDK build-tools 36.0.0, the platform android-36 and a JDK 17 or newer, then set ANDROID_HOME and JAVA_HOME (manual 28, \\\"Android\\\")\",\"runnable\":false}]},\"seconds\":0}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "finding": "platform.android.tools",
+        "archives": "{work}/archives"
+      },
+      "args": [
+        "engine",
+        "module",
+        "fix",
+        "android",
+        "--finding",
+        "platform.android.tools",
+        "--archives",
+        "{work}/archives",
+        "--progress"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\"progress\":{\"step\":\"check kit\",\"done\":174,\"total\":174}}\n{\"progress\":{\"step\":\"unpack kit\",\"done\":0,\"total\":0}}\n{\"progress\":{\"step\":\"installed kit\",\"done\":1,\"total\":1}}\n{\"ok\":true,\"result\":{\"platform\":\"android\",\"finding\":\"platform.android.tools\",\"done\":\"the android module's kit 2.1 installed\",\"findings\":[{\"id\":\"platform.android.tools\",\"severity\":\"error\",\"summary\":\"the Android tools a build needs are missing\",\"detail\":\"the Android SDK build-tools 36.0.0 (no {work}/sdk/build-tools/36.0.0/aapt2): install them with sdkmanager \\\"build-tools;36.0.0\\\", or install JAGE's own copy with jage engine module install android\",\"fix\":\"jage engine module install android installs them; or install the Android SDK build-tools 36.0.0, the platform android-36 and a JDK 17 or newer, then set ANDROID_HOME and JAVA_HOME (manual 28, \\\"Android\\\")\",\"runnable\":false}]},\"seconds\":0}\n",
+      "stderr": ""
+    }
+  ]
+}

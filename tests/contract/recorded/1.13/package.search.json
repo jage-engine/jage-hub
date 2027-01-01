@@ -1,0 +1,81 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "package.search",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "bc942942a52c"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 13
+  },
+  "runs": [
+    {
+      "params": {
+        "project": "{work}/Fed",
+        "feeds": [
+          "{work}/package-feed",
+          "{work}/vendor-feed"
+        ]
+      },
+      "args": [
+        "package",
+        "search",
+        "--from",
+        "{work}/package-feed",
+        "--from",
+        "{work}/vendor-feed",
+        "--project",
+        "{work}/Fed",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"feeds\": [\n    {\n      \"location\": \"{work}/feed\",\n      \"reachable\": true\n    },\n    {\n      \"location\": \"{work}/package-feed\",\n      \"reachable\": true\n    },\n    {\n      \"location\": \"{work}/vendor-feed\",\n      \"reachable\": true\n    }\n  ],\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"display_name\": \"\",\n      \"description\": \"\",\n      \"class\": \"public\",\n      \"feed\": \"{work}/package-feed\",\n      \"state\": \"installed\",\n      \"candidate\": \"1.0.0\",\n      \"newest\": \"1.0.0\",\n      \"licence\": \"MIT\",\n      \"parts\": {\n        \"content\": [\n          \"assets\"\n        ],\n        \"assets\": 1,\n        \"asset_bytes\": 4,\n        \"native\": []\n      }\n    }\n  ],\n  \"needs_key\": [\n    \"nda:acme\"\n  ],\n  \"notes\": [\n    \"the feed {work}/vendor-feed is of the class nda:acme, whose key this user does not hold: --key-file names its key file\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "text": "tone",
+        "project": "{work}/Fed",
+        "feeds": [
+          "{work}/published"
+        ]
+      },
+      "args": [
+        "package",
+        "search",
+        "tone",
+        "--from",
+        "{work}/published",
+        "--project",
+        "{work}/Fed",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"feeds\": [\n    {\n      \"location\": \"{work}/feed\",\n      \"reachable\": true\n    },\n    {\n      \"location\": \"{work}/published\",\n      \"reachable\": true\n    }\n  ],\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"display_name\": \"\",\n      \"description\": \"\",\n      \"class\": \"public\",\n      \"feed\": \"{work}/published\",\n      \"state\": \"installed\",\n      \"candidate\": \"1.0.0\",\n      \"newest\": \"1.0.0\",\n      \"licence\": \"MIT\",\n      \"parts\": {\n        \"content\": [\n          \"assets\"\n        ],\n        \"assets\": 1,\n        \"asset_bytes\": 4,\n        \"native\": []\n      }\n    }\n  ],\n  \"needs_key\": [],\n  \"notes\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "text": "tone",
+        "project": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "search",
+        "tone",
+        "--project",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"feeds\": [\n    {\n      \"location\": \"{work}/feed\",\n      \"reachable\": true\n    },\n    {\n      \"location\": \"{work}/walk-feed\",\n      \"reachable\": true\n    },\n    {\n      \"location\": \"http://127.0.0.1:9/jage\",\n      \"reachable\": false\n    }\n  ],\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"display_name\": \"\",\n      \"description\": \"Notes and chords.\",\n      \"class\": \"public\",\n      \"feed\": \"{work}/walk-feed\",\n      \"state\": \"installed\",\n      \"candidate\": \"1.0.0\",\n      \"newest\": \"1.0.0\",\n      \"licence\": \"MIT\",\n      \"parts\": {\n        \"content\": [\n          \"assets\"\n        ],\n        \"assets\": 1,\n        \"asset_bytes\": 10,\n        \"native\": []\n      }\n    }\n  ],\n  \"needs_key\": [],\n  \"notes\": [\n    \"the feed http://127.0.0.1:9/jage is not reachable: the feed service http://127.0.0.1:9/jage does not answer\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ]
+}

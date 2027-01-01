@@ -1,0 +1,101 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "devices",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "37f0c0b25ab9"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 20
+  },
+  "runs": [
+    {
+      "params": {
+        "platform": "android",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "devices",
+        "--platform",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"devices\": [\n    {\n      \"id\": \"R5CX\",\n      \"name\": \"Pixel 8a\",\n      \"model\": \"Pixel_8a\",\n      \"state\": \"device\",\n      \"os\": \"\",\n      \"detail\": \"device akita; transport 1\",\n      \"usable\": false,\n      \"why\": \"it was not asked for its Android version and ABIs: --device or ANDROID_SERIAL names the device to ask\",\n      \"asked\": false\n    },\n    {\n      \"id\": \"TB311\",\n      \"name\": \"Lenovo TB311FU\",\n      \"model\": \"Lenovo_TB311FU\",\n      \"state\": \"device\",\n      \"os\": \"\",\n      \"detail\": \"device TB311FU; transport 2\",\n      \"usable\": false,\n      \"why\": \"it was not asked for its Android version and ABIs: --device or ANDROID_SERIAL names the device to ask\",\n      \"asked\": false\n    },\n    {\n      \"id\": \"OLD24\",\n      \"name\": \"Old Phone\",\n      \"model\": \"Old_Phone\",\n      \"state\": \"device\",\n      \"os\": \"\",\n      \"detail\": \"device old; transport 3\",\n      \"usable\": false,\n      \"why\": \"it was not asked for its Android version and ABIs: --device or ANDROID_SERIAL names the device to ask\",\n      \"asked\": false\n    },\n    {\n      \"id\": \"LOCKED\",\n      \"name\": \"LOCKED\",\n      \"model\": \"\",\n      \"state\": \"unauthorized\",\n      \"os\": \"\",\n      \"detail\": \"\",\n      \"usable\": false,\n      \"why\": \"unlock the device and allow USB debugging for this computer\",\n      \"asked\": false\n    },\n    {\n      \"id\": \"GONE\",\n      \"name\": \"GONE\",\n      \"model\": \"\",\n      \"state\": \"offline\",\n      \"os\": \"\",\n      \"detail\": \"\",\n      \"usable\": false,\n      \"why\": \"reconnect the cable\",\n      \"asked\": false\n    },\n    {\n      \"id\": \"PERM\",\n      \"name\": \"PERM\",\n      \"model\": \"\",\n      \"state\": \"no permissions\",\n      \"os\": \"\",\n      \"detail\": \"(user in plugdev group; are your udev rules wrong?); see [http://developer.android.com/tools/device.html]\",\n      \"usable\": false,\n      \"why\": \"adb may not open the device: (user in plugdev group; are your udev rules wrong?); see [http://developer.android.com/tools/device.html]\",\n      \"asked\": false\n    },\n    {\n      \"id\": \"(no serial number)\",\n      \"name\": \"(no serial number)\",\n      \"model\": \"\",\n      \"state\": \"unauthorized\",\n      \"os\": \"\",\n      \"detail\": \"\",\n      \"usable\": false,\n      \"why\": \"unlock the device and allow USB debugging for this computer\",\n      \"asked\": false\n    }\n  ],\n  \"tool\": \"{work}/sdk/platform-tools/adb\"\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "ios",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "devices",
+        "--platform",
+        "ios",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"ios\",\n  \"devices\": [],\n  \"tool\": \"/usr/bin/xcrun devicectl\",\n  \"connect\": \"no iOS device is connected: connect it with a cable, unlock it and tap Trust; then on the device open Settings, Privacy & Security, turn Developer Mode on and restart it (manual 28, \\\"A device for the first time\\\")\"\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android",
+        "device": "R5CX",
+        "page": "platforms"
+      },
+      "args": [
+        "engine",
+        "devices",
+        "--platform",
+        "android",
+        "--device",
+        "R5CX",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"devices\": [\n    {\n      \"id\": \"R5CX\",\n      \"name\": \"Pixel 8a\",\n      \"model\": \"Pixel_8a\",\n      \"state\": \"device\",\n      \"os\": \"Android API 35\",\n      \"detail\": \"ABIs arm64-v8a, armeabi-v7a, armeabi; device akita; transport 1\",\n      \"usable\": true,\n      \"why\": \"\",\n      \"asked\": true\n    },\n    {\n      \"id\": \"TB311\",\n      \"name\": \"Lenovo TB311FU\",\n      \"model\": \"Lenovo_TB311FU\",\n      \"state\": \"device\",\n      \"os\": \"\",\n      \"detail\": \"device TB311FU; transport 2\",\n      \"usable\": false,\n      \"why\": \"it was not asked for its Android version and ABIs: --device or ANDROID_SERIAL names the device to ask\",\n      \"asked\": false\n    },\n    {\n      \"id\": \"OLD24\",\n      \"name\": \"Old Phone\",\n      \"model\": \"Old_Phone\",\n      \"state\": \"device\",\n      \"os\": \"\",\n      \"detail\": \"device old; transport 3\",\n      \"usable\": false,\n      \"why\": \"it was not asked for its Android version and ABIs: --device or ANDROID_SERIAL names the device to ask\",\n      \"asked\": false\n    },\n    {\n      \"id\": \"LOCKED\",\n      \"name\": \"LOCKED\",\n      \"model\": \"\",\n      \"state\": \"unauthorized\",\n      \"os\": \"\",\n      \"detail\": \"\",\n      \"usable\": false,\n      \"why\": \"unlock the device and allow USB debugging for this computer\",\n      \"asked\": false\n    },\n    {\n      \"id\": \"GONE\",\n      \"name\": \"GONE\",\n      \"model\": \"\",\n      \"state\": \"offline\",\n      \"os\": \"\",\n      \"detail\": \"\",\n      \"usable\": false,\n      \"why\": \"reconnect the cable\",\n      \"asked\": false\n    },\n    {\n      \"id\": \"PERM\",\n      \"name\": \"PERM\",\n      \"model\": \"\",\n      \"state\": \"no permissions\",\n      \"os\": \"\",\n      \"detail\": \"(user in plugdev group; are your udev rules wrong?); see [http://developer.android.com/tools/device.html]\",\n      \"usable\": false,\n      \"why\": \"adb may not open the device: (user in plugdev group; are your udev rules wrong?); see [http://developer.android.com/tools/device.html]\",\n      \"asked\": false\n    },\n    {\n      \"id\": \"(no serial number)\",\n      \"name\": \"(no serial number)\",\n      \"model\": \"\",\n      \"state\": \"unauthorized\",\n      \"os\": \"\",\n      \"detail\": \"\",\n      \"usable\": false,\n      \"why\": \"unlock the device and allow USB debugging for this computer\",\n      \"asked\": false\n    }\n  ],\n  \"tool\": \"{work}/sdk/platform-tools/adb\"\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android"
+      },
+      "args": [
+        "engine",
+        "devices",
+        "--platform",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"platform\": \"android\",\n  \"devices\": [],\n  \"tool\": \"{work}/sdk/platform-tools/adb\",\n  \"connect\": \"no device is connected: on the device open Settings, About phone, and tap Build number seven times; then Settings, Developer options, turn USB debugging on; connect the cable and allow USB debugging for this computer\"\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "platform": "android"
+      },
+      "args": [
+        "engine",
+        "devices",
+        "--platform",
+        "android",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 1,
+      "stdout": "no adb to list Android devices: install JAGE's own with jage engine module install android --part platform-tools, or set ANDROID_HOME to an Android SDK with its platform-tools\n",
+      "stderr": ""
+    }
+  ]
+}

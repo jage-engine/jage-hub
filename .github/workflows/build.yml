@@ -1,0 +1,85 @@
+name: build
+
+# A push and a pull request build JAGE Hub on three systems with the engine release that engine-release names, and run every test that draws nothing.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+env:
+  # these two draw a window, which needs a graphics card
+  DRAWING: ^hub\.(window|instance)$
+
+jobs:
+  linux:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: the engine
+        run: python3 -I -X utf8 tools/ci/hub_release.py engine --out engine
+      - name: tools
+        run: bash tools/ci/public_tools.sh linux
+      - name: build
+        run: |
+          cmake --preset linux-clang -DJAGE_ENGINE_DIR="$PWD/engine"
+          cmake --build --preset linux-clang
+      - name: test
+        run: ctest --preset linux-clang --no-tests=error --output-on-failure -E "$DRAWING"
+
+  macos:
+    if: github.event.repository.visibility == 'public'
+    runs-on: macos-26
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: the engine
+        run: python3 -I -X utf8 tools/ci/hub_release.py engine --out engine
+      - name: build
+        run: |
+          cmake --preset macos-clang -DJAGE_ENGINE_DIR="$PWD/engine"
+          cmake --build --preset macos-clang
+      - name: test
+        run: ctest --preset macos-clang --no-tests=error --output-on-failure -E "$DRAWING"
+
+  windows:
+    if: github.event.repository.visibility == 'public'
+    # Visual Studio 2022, whose library the engine is proven with
+    runs-on: windows-2022
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: long paths
+        run: git config --system core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: the engine
+        run: python -I -X utf8 tools/ci/hub_release.py engine --out engine
+      - name: tools
+        run: bash tools/ci/public_tools.sh windows
+      - name: build and test
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cmake --preset windows-clangcl -DJAGE_ENGINE_DIR="%CD%\engine" || exit /b 1
+          cmake --build --preset windows-clangcl || exit /b 1
+          ctest --preset windows-clangcl --no-tests=error --output-on-failure -E "%DRAWING%"

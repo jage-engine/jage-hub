@@ -1,0 +1,87 @@
+# The pinned engine fetch for a configure without JAGE_ENGINE_DIR (docs/development.md "Engine").
+
+# hub_engine_repository(<var>): the engine's repository, a sibling of this checkout's origin on the same server.
+function(hub_engine_repository out_var)
+    find_package(Git REQUIRED QUIET)
+    execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${CMAKE_CURRENT_SOURCE_DIR}" remote get-url origin
+        OUTPUT_VARIABLE origin OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET RESULT_VARIABLE rc)
+    if(NOT rc EQUAL 0 OR NOT origin MATCHES "jage-hub(\\.git)?/?$")
+        message(FATAL_ERROR "No engine repository: this checkout has no origin whose name ends with jage-hub. "
+            "Pass -DJAGE_ENGINE_DIR=<engine checkout> or -DJAGE_ENGINE_REPOSITORY=<engine repository>.")
+    endif()
+    string(REGEX REPLACE "jage-hub(\\.git)?/?$" "jage-engine\\1" repo "${origin}")
+    set(${out_var} "${repo}" PARENT_SCOPE)
+endfunction()
+
+# hub_engine_release(<file> <repository var> <commit var>): the public engine's repository and commit from the one line `<repository> <release tag> <commit>`.
+function(hub_engine_release file repo_var commit_var)
+    file(STRINGS "${file}" lines REGEX "^[^#]")
+    if(NOT lines MATCHES "^(https://[A-Za-z0-9._/-]+) (v[0-9]+\\.[0-9]+\\.[0-9]+) ([0-9a-f]+)$")
+        message(FATAL_ERROR "engine-release must hold one line: the engine's https repository, its release tag and the tag's full commit")
+    endif()
+    set(${repo_var} "${CMAKE_MATCH_1}" PARENT_SCOPE)
+    set(${commit_var} "${CMAKE_MATCH_3}" PARENT_SCOPE)
+endfunction()
+
+# hub_engine_head(<dir> <var>): the commit checked out in <dir>, empty when it is no git checkout.
+function(hub_engine_head dir out_var)
+    find_package(Git REQUIRED QUIET)
+    execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${dir}" rev-parse HEAD
+        OUTPUT_VARIABLE head OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET RESULT_VARIABLE rc)
+    if(NOT rc EQUAL 0)
+        set(head "")
+    endif()
+    set(${out_var} "${head}" PARENT_SCOPE)
+endfunction()
+
+# hub_engine_shallow(<dir> <var>): TRUE when <dir> is a shallow checkout.
+function(hub_engine_shallow dir out_var)
+    find_package(Git REQUIRED QUIET)
+    execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${dir}" rev-parse --is-shallow-repository
+        OUTPUT_VARIABLE shallow OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+    if(shallow STREQUAL "true")
+        set(${out_var} TRUE PARENT_SCOPE)
+    else()
+        set(${out_var} FALSE PARENT_SCOPE)
+    endif()
+endfunction()
+
+# hub_fetch_engine(<repository> <commit> <dir>): <dir> holds exactly <commit>, fetched into a folder beside it and renamed into place.
+function(hub_fetch_engine repo commit dir)
+    if(EXISTS "${dir}/cmake/JageWarnings.cmake")
+        hub_engine_head("${dir}" head)
+        hub_engine_shallow("${dir}" shallow)
+        if(head STREQUAL commit AND NOT shallow)
+            return()
+        endif()
+        message(FATAL_ERROR "${dir} holds engine commit '${head}' (shallow: ${shallow}), not the full history of ${commit}: remove it and configure again")
+    endif()
+    find_package(Git REQUIRED QUIET)
+    string(MD5 tag "${CMAKE_BINARY_DIR}")
+    string(SUBSTRING "${tag}" 0 12 tag)
+    set(tmp "${dir}.${tag}.tmp")
+    file(REMOVE_RECURSE "${tmp}")
+    file(MAKE_DIRECTORY "${tmp}")
+    message(STATUS "Fetching engine ${commit} from ${repo}")
+    # the history and tags without old file contents: the engine derives its version from the nearest tag and refuses a shallow tree
+    set(steps "init -q" "remote add origin @REPO@" "fetch -q --filter=blob:none --tags origin ${commit}" "-c advice.detachedHead=false checkout -q FETCH_HEAD")
+    foreach(step IN LISTS steps)
+        separate_arguments(args UNIX_COMMAND "${step}")
+        list(TRANSFORM args REPLACE "^@REPO@$" "${repo}")
+        execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${tmp}" ${args} RESULT_VARIABLE rc OUTPUT_QUIET ERROR_VARIABLE err)
+        if(NOT rc EQUAL 0)
+            file(REMOVE_RECURSE "${tmp}")
+            message(FATAL_ERROR "git ${step} failed for the engine (${repo}):\n${err}")
+        endif()
+    endforeach()
+    hub_engine_head("${tmp}" head)
+    if(NOT head STREQUAL commit OR NOT EXISTS "${tmp}/cmake/JageWarnings.cmake")
+        file(REMOVE_RECURSE "${tmp}")
+        message(FATAL_ERROR "The fetched engine is commit '${head}', not ${commit}")
+    endif()
+    file(RENAME "${tmp}" "${dir}" RESULT rename_rc)
+    file(REMOVE_RECURSE "${tmp}")
+    if(NOT EXISTS "${dir}/cmake/JageWarnings.cmake")
+        message(FATAL_ERROR "Could not move the fetched engine into ${dir}: ${rename_rc}")
+    endif()
+endfunction()

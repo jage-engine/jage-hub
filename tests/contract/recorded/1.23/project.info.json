@@ -1,0 +1,77 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "project.info",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "fc6894c152b0"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 23
+  },
+  "runs": [
+    {
+      "params": {
+        "folder": "{work}/Fixture"
+      },
+      "args": [
+        "project",
+        "info",
+        "{work}/Fixture",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Fixture\",\n  \"name\": \"Fixture\",\n  \"engine\": {\n    \"version\": \"0.1.0-dev\",\n    \"commit\": \"fc6894c152b0\",\n    \"revision\": 5471\n  }\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "folder": "{work}/Created"
+      },
+      "args": [
+        "project",
+        "info",
+        "{work}/Created",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Created\",\n  \"name\": \"Created\",\n  \"engine\": {\n    \"version\": \"0.1.0-dev\",\n    \"commit\": \"fc6894c152b0\",\n    \"revision\": 5471\n  }\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "folder": "{work}/Walk",
+        "walk": true
+      },
+      "args": [
+        "project",
+        "info",
+        "{work}/Walk",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Walk\",\n  \"name\": \"Walk\",\n  \"engine\": {\n    \"version\": \"0.1.0-dev\",\n    \"commit\": \"fc6894c152b0\",\n    \"revision\": 5471\n  }\n}\n\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "folder": "{work}/Shared",
+        "walk": true
+      },
+      "args": [
+        "project",
+        "info",
+        "{work}/Shared",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"{work}/Shared\",\n  \"name\": \"Shared\",\n  \"engine\": {\n    \"version\": \"0.1.0-dev\",\n    \"commit\": \"fc6894c152b0\",\n    \"revision\": 5471\n  }\n}\n\n",
+      "stderr": ""
+    }
+  ]
+}

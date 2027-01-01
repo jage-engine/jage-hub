@@ -1,0 +1,43 @@
+{
+  "format": "jage-contract-recordings",
+  "version": 1,
+  "contract": {
+    "major": 1,
+    "minor": 9
+  },
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "72af14acca15"
+  },
+  "features": [
+    "contract",
+    "doctor",
+    "editor",
+    "editor.created-from",
+    "editor.started-at",
+    "export.available",
+    "export.install",
+    "export.install.progress",
+    "export.remove",
+    "export.verify",
+    "new",
+    "new.check",
+    "package.add",
+    "package.cache",
+    "package.info",
+    "package.info.name",
+    "package.link",
+    "package.list",
+    "package.migrate",
+    "package.outdated",
+    "package.pack",
+    "package.remove",
+    "package.resolve",
+    "package.restore",
+    "package.search",
+    "package.update",
+    "package.verify",
+    "project.info",
+    "templates"
+  ]
+}

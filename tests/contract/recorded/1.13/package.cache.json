@@ -1,0 +1,228 @@
+{
+  "format": "jage-contract-recording",
+  "version": 1,
+  "feature": "package.cache",
+  "engine": {
+    "version": "0.1.0-dev",
+    "commit": "bc942942a52c"
+  },
+  "contract": {
+    "major": 1,
+    "minor": 13
+  },
+  "runs": [
+    {
+      "params": {},
+      "args": [
+        "package",
+        "cache",
+        "list",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{work}/cache/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"tree\": \"fcbc53a24193078990e2815180e8476954e203b55db2fa6d390157334d017702\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1311\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "tone",
+        "version": "1.0.0"
+      },
+      "args": [
+        "package",
+        "cache",
+        "remove",
+        "tone@1.0.0",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{work}/cache/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"tree\": \"fcbc53a24193078990e2815180e8476954e203b55db2fa6d390157334d017702\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1311\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "tone",
+        "version": "1.0.0"
+      },
+      "args": [
+        "package",
+        "cache",
+        "remove",
+        "tone@1.0.0",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 1,
+      "stdout": "the package store {work}/store holds no entry of tone 1.0.0 that it installed\n",
+      "stderr": ""
+    },
+    {
+      "params": {},
+      "args": [
+        "package",
+        "cache",
+        "list",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{work}/cache/JAGE/packages/git\",\n  \"packages\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "walk": true
+      },
+      "args": [
+        "package",
+        "cache",
+        "list",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{work}/cache/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"tree\": \"2c4ade2bb1768ca0578679f58bd20bf440afc6e7f6fe31f51623f38054dfc5b0\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "walk": true
+      },
+      "args": [
+        "package",
+        "cache",
+        "list",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{work}/cache/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"tree\": \"2c4ade2bb1768ca0578679f58bd20bf440afc6e7f6fe31f51623f38054dfc5b0\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "walk": true
+      },
+      "args": [
+        "package",
+        "cache",
+        "list",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{work}/cache/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"tree\": \"2c4ade2bb1768ca0578679f58bd20bf440afc6e7f6fe31f51623f38054dfc5b0\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "walk": true
+      },
+      "args": [
+        "package",
+        "cache",
+        "list",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{work}/cache/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"tree\": \"2c4ade2bb1768ca0578679f58bd20bf440afc6e7f6fe31f51623f38054dfc5b0\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    },\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.1.0\",\n      \"tree\": \"59ec63bcae4125b26b7d61512720b9ce7880044dc189ea07f9b5ba3e9679ac10\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "walk": true
+      },
+      "args": [
+        "package",
+        "cache",
+        "list",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{work}/cache/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"tree\": \"2c4ade2bb1768ca0578679f58bd20bf440afc6e7f6fe31f51623f38054dfc5b0\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    },\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.1.0\",\n      \"tree\": \"59ec63bcae4125b26b7d61512720b9ce7880044dc189ea07f9b5ba3e9679ac10\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "walk": true
+      },
+      "args": [
+        "package",
+        "cache",
+        "list",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{work}/cache/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"tree\": \"2c4ade2bb1768ca0578679f58bd20bf440afc6e7f6fe31f51623f38054dfc5b0\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    },\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.1.0\",\n      \"tree\": \"59ec63bcae4125b26b7d61512720b9ce7880044dc189ea07f9b5ba3e9679ac10\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "walk": true
+      },
+      "args": [
+        "package",
+        "cache",
+        "list",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{work}/cache/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"tree\": \"2c4ade2bb1768ca0578679f58bd20bf440afc6e7f6fe31f51623f38054dfc5b0\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    },\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.1.0\",\n      \"tree\": \"59ec63bcae4125b26b7d61512720b9ce7880044dc189ea07f9b5ba3e9679ac10\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "name": "tone",
+        "version": "1.1.0",
+        "walk": true
+      },
+      "args": [
+        "package",
+        "cache",
+        "remove",
+        "tone@1.1.0",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{work}/cache/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.1.0\",\n      \"tree\": \"59ec63bcae4125b26b7d61512720b9ce7880044dc189ea07f9b5ba3e9679ac10\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "walk": true
+      },
+      "args": [
+        "package",
+        "cache",
+        "list",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{work}/cache/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"tree\": \"2c4ade2bb1768ca0578679f58bd20bf440afc6e7f6fe31f51623f38054dfc5b0\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "params": {
+        "walk": true
+      },
+      "args": [
+        "package",
+        "cache",
+        "list",
+        "--json"
+      ],
+      "ran": [],
+      "exit": 0,
+      "stdout": "{\n  \"store\": \"{work}/store\",\n  \"mirrors\": \"{work}/cache/JAGE/packages/git\",\n  \"packages\": [\n    {\n      \"name\": \"tone\",\n      \"version\": \"1.0.0\",\n      \"tree\": \"2c4ade2bb1768ca0578679f58bd20bf440afc6e7f6fe31f51623f38054dfc5b0\",\n      \"commit\": \"\",\n      \"source\": \"feed\",\n      \"bytes\": 1355\n    }\n  ]\n}\n",
+      "stderr": ""
+    }
+  ]
+}
