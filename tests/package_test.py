@@ -231,6 +231,7 @@ def main():
     p.add_argument("--source", required=True)
     p.add_argument("--cmake", required=True)
     p.add_argument("--engine", required=True)
+    p.add_argument("--without-graphics", action="store_true", help="this machine has no graphics device the engine takes: no page is drawn")
     a = p.parse_args()
     build, source = pathlib.Path(a.build).resolve(), pathlib.Path(a.source).resolve()
     system = "macos" if platform.system() == "Darwin" else "windows" if platform.system() == "Windows" else "linux"
@@ -255,7 +256,9 @@ def main():
         if not check(status is not None and status.get("system", "").startswith(system), f"the installed program answers hub status --json ({status and status.get('version')})"):
             return 1
         check_layout(system, root, status)
-        if status["window"]:
+        if status["window"] and a.without_graphics:
+            print("left out: the page the installed program draws, for this machine has no graphics device the engine takes")
+        elif status["window"]:
             shot = work / "about.png"
             r = run([program, "open", "--headless", "--page", "about", "--screenshot", shot], env)
             check(r.returncode == 0 and shot.is_file() and shot.stat().st_size > 1000, f"the installed program draws a page from its own data folder (exit {r.returncode}) {r.stdout.strip()[-300:]}")
@@ -512,8 +515,11 @@ def main():
                 r = run([start, "hub", "status"], dict(env, JAGE_CPU_FLOOR_TEST_LACK="1"))
                 check(r.returncode != 0 and "needs an x86-64-v3 CPU" in r.stdout + r.stderr, f"Linux: an older processor gets its sentence ({r.returncode} {(r.stdout + r.stderr).strip()[-200:]})")
             picture = work / "portable.png"
-            r = run([start, "open", "--headless", "--page", "about", "--screenshot", picture], dict(env, **alone))
-            check(r.returncode == 0 and picture.is_file(), f"Linux: the unpacked program draws its window from its own data ({r.stdout.strip()[-200:]} {r.stderr.strip()[-200:]})")
+            if a.without_graphics:
+                print("left out: the page the unpacked program draws, for this machine has no graphics device the engine takes")
+            else:
+                r = run([start, "open", "--headless", "--page", "about", "--screenshot", picture], dict(env, **alone))
+                check(r.returncode == 0 and picture.is_file(), f"Linux: the unpacked program draws its window from its own data ({r.stdout.strip()[-200:]} {r.stderr.strip()[-200:]})")
         if system == "windows":
             made = run(["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", certificate, "make"], env)
             try:

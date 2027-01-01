@@ -1,4 +1,4 @@
-// hub.self_update: the Hub's own update; the cases are listed in docs/development.md, "Tests", hub.self_update.
+// hub.self_update and hub.self_update_window: the Hub's own update; the cases are listed in docs/development.md, "Tests", hub.self_update.
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -982,7 +982,7 @@ JAGE_TEST(self_update, a_switch_nobody_confirmed_and_nobody_watches_goes_back_wh
     JAGE_CHECK(hand_over() && starts("2.0.0"));
 }
 
-JAGE_TEST(self_update, a_new_window_confirms_after_its_first_paint_and_refuses_a_token_nobody_waits_for) {
+JAGE_TEST(self_update_window, a_new_window_confirms_after_its_first_paint_and_refuses_a_token_nobody_waits_for) {
     Rig r("hub-self-update-window");
     const std::string version(h::running_hub().version);
     j::Value s = r.hub_state();
