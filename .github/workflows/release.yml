@@ -145,9 +145,11 @@ jobs:
 
   macos:
     needs: [tag]
-    runs-on: macos-26
+    # the Xcode the engine is built with: the library of an older one refuses the engine's checks
+    runs-on: xcode-27
     timeout-minutes: 180
     env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
       VERSION: ${{ needs.tag.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

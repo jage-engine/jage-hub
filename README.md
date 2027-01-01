@@ -43,7 +43,7 @@ The Hub loads engines and its own updates from the releases of this repository a
 
 ## Build from source
 
-You need Git, CMake 4, Ninja, Python 3 and a C++ compiler: Xcode on a Mac, Visual Studio with clang-cl on Windows, Clang on Linux. The first configure downloads the engine release that `engine-release` names and the libraries it uses, so it needs a network connection. You need nothing else from us.
+You need Git, CMake 4, Ninja, Python 3 and a C++ compiler: Xcode 27 on a Mac, Visual Studio with clang-cl on Windows, Clang on Linux. The first configure downloads the engine release that `engine-release` names and the libraries it uses, so it needs a network connection. You need nothing else from us.
 
 Get the source with `git clone` and its whole history, because the Hub reads its version from the tags. For a zip from the web page or a shallow clone, add `-DJAGE_HUB_VERSION=<version>`.
 
