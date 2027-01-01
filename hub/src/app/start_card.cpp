@@ -14,6 +14,7 @@
 #include "plain_words.hpp"
 #include "platforms.hpp"
 #include "public_source.hpp"
+#include "release_source.hpp"
 #include "jage/core/diagnostics.hpp"
 #include "jage/core/version.hpp"
 #include "jage/platform/dialog.hpp"
@@ -82,11 +83,9 @@ const Offer* HubApp::newest_public() const {
 void HubApp::measure_partial() {
     start_.have = 0;
     const Offer* o = newest_public();
-    std::vector<platform::FileInfo> files;
-    if (o == nullptr || o->file.empty() || !platform::list_directory(platform::join(options_.home, "downloads"), files)) return;
-    const std::string tail = "-" + o->file + ".partial";
-    for (const platform::FileInfo& f : files)
-        if (!f.directory && f.name.ends_with(tail) && f.size < o->size) start_.have = std::max(start_.have, f.size);
+    platform::FileInfo f;
+    if (o == nullptr || o->file.empty() || !platform::stat(platform::join(release_folder(options_.home), o->file + ".partial"), f)) return;
+    if (!f.directory && f.size < o->size) start_.have = f.size;
 }
 
 void HubApp::wire_start() {
