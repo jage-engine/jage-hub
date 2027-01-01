@@ -1,9 +1,8 @@
 name: build
 
-# A push and a pull request build JAGE Hub on three systems with the engine release that engine-release names, and run every test that draws nothing.
+# A pull request builds JAGE Hub on three systems with the engine release that engine-release names, and runs every test that draws nothing.
+# The job `ready` is what main asks for: GitHub takes a commit onto main only when it is green for that very commit.
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -11,8 +10,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: build-${{ github.ref }}-${{ github.event_name }}
-  # a push runs to its end, a newer commit of a pull request takes the place of the older one
+  # a newer commit of a pull request takes the place of the older one
+  group: build-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -20,8 +19,26 @@ env:
   DRAWING: ^hub\.(window|instance)$
 
 jobs:
-  linux:
+  changed:
     if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.changed.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      # a change to texts alone is tested on Linux alone, whose tests read them
+      - id: changed
+        run: |
+          code=true
+          if [[ $GITHUB_EVENT_NAME == pull_request ]] && git diff --quiet HEAD^1 HEAD -- . ':(exclude)*.md'; then code=false; fi
+          echo "code=$code" | tee -a "$GITHUB_OUTPUT"
+
+  linux:
+    needs: changed
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
@@ -41,7 +58,8 @@ jobs:
         run: ctest --preset linux-clang --no-tests=error --output-on-failure -E "$DRAWING"
 
   macos:
-    if: github.event.repository.visibility == 'public'
+    needs: changed
+    if: needs.changed.outputs.code == 'true'
     # the Xcode the engine is built with: the library of an older one refuses the engine's checks
     runs-on: xcode-27
     env:
@@ -62,7 +80,8 @@ jobs:
         run: ctest --preset macos-clang --no-tests=error --output-on-failure -E "$DRAWING"
 
   windows:
-    if: github.event.repository.visibility == 'public'
+    needs: changed
+    if: needs.changed.outputs.code == 'true'
     # the software graphics device of Windows Server 2022 stops at Shader Model 6.2, and the window needs 6.6
     runs-on: windows-2025
     timeout-minutes: 180
@@ -88,3 +107,16 @@ jobs:
           cmake --preset windows-clangcl -DJAGE_ENGINE_DIR="%CD%\engine" || exit /b 1
           cmake --build --preset windows-clangcl || exit /b 1
           ctest --preset windows-clangcl --no-tests=error --output-on-failure -E "%DRAWING%"
+
+  ready:
+    needs: [changed, linux, macos, windows]
+    if: ${{ always() && github.event.repository.visibility == 'public' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: every part is green
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          [[ ! $RESULTS =~ failure|cancelled ]]

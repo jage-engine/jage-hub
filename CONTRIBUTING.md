@@ -57,6 +57,8 @@ A large change, such as a new page, a new library or another file format, begins
 ctest --preset macos-clang -R 'style_lint|design_lint|console_terms|references|asset_licences|native_ui'
 ```
 
+GitHub builds your pull request on Linux, macOS and Windows and runs the tests that draw nothing. A maintainer reads the change and puts that very commit on `main` once the job `ready` is green. GitHub refuses a commit there that is not.
+
 What we look at:
 
 - A bug fix comes with a test that fails without your change.
