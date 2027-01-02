@@ -1,7 +1,6 @@
 // The first install and the uninstall in the window: the install page of a Hub outside
 // the home, the hand-over to the installed Hub, About's Uninstall with its two confirmations.
 #include <algorithm>
-#include <cstdio>
 #include <memory>
 #include <string>
 #include <vector>
@@ -12,6 +11,7 @@
 #include "engine_client.hpp"
 #include "identity.hpp"
 #include "pages/pages.hpp"
+#include "platforms.hpp"
 #include "jage/core/diagnostics.hpp"
 #include "jage/core/version.hpp"
 #include "jage/platform/file.hpp"
@@ -22,11 +22,8 @@ namespace jage::hub {
 
 namespace {
 
-std::string megabytes(std::uint64_t n) {
-    char text[32];
-    std::snprintf(text, sizeof text, "%.1f MB", static_cast<double>(n) / 1e6);
-    return text;
-}
+// the version a person reads, without the build's commit
+std::string plain_version(std::string_view v) { return std::string(v.substr(0, v.find('+'))); }
 
 std::string spaced(std::string_view sentence) { return sentence.empty() ? std::string() : " " + std::string(sentence); }
 
@@ -51,10 +48,10 @@ void HubApp::build_install_page() {
     // a trial setup trusts the development key: it carries no vendor signature, so it takes no update
     const bool trial = trial_hub(options_.identity), by_setup = !trial && options_.identity.setup_updates;
     if (ui::Element* e = doc.find("install-sub"); e != nullptr && (trial || by_setup))
-        e->set_text("JAGE Hub keeps its versions in your JAGE home." + (trial ? " " + std::string(kTrialUpdates) : std::string()));
+        e->set_text("JAGE Hub installs the engine and keeps your projects together." + (trial ? " " + std::string(kTrialUpdates) : std::string()));
     set_line("install-updates", by_setup ? std::string(kSetupUpdates) : std::string(), false);
     if (ui::Element* e = doc.find("install-updates-row")) e->toggle_class("hidden", !by_setup);
-    if (ui::Element* e = doc.find("install-home")) e->set_text("JAGE Hub " + options_.identity.version + " goes into " + hubs + ", the home of your engines.");
+    if (ui::Element* e = doc.find("install-home")) e->set_text("JAGE Hub " + plain_version(options_.identity.version) + " goes into " + hubs);
     std::uint64_t needed = 0, free = 0;
     std::string error;
     if (!install_bytes(options_.install, needed, error)) {
@@ -64,7 +61,7 @@ void HubApp::build_install_page() {
         std::string probe = options_.home;
         while (!probe.empty() && !platform::exists(probe) && platform::parent_path(probe) != probe) probe = std::string(platform::parent_path(probe));
         const bool known = options_.free_bytes(probe, free);
-        e->set_text("It needs " + megabytes(needed) + (known ? ", and the volume has " + megabytes(free) + " free." : "."));
+        e->set_text("It needs " + size_text(static_cast<std::int64_t>(needed)) + (known ? ", and " + size_text(static_cast<std::int64_t>(free)) + " are free." : "."));
     }
     focus_when_shown("install-start");
 }
@@ -73,7 +70,7 @@ void HubApp::start_install() {
     if (installing_ || installed_ || !install_page()) return;
     installing_ = true;
     const std::int64_t pressed = platform::wall_ns();
-    set_line("install-line", "Installing JAGE Hub " + options_.identity.version + " ...", false);
+    set_line("install-line", "Installing JAGE Hub " + plain_version(options_.identity.version) + " ...", false);
     struct Result {
         bool ok = false;
         std::string error;
@@ -118,7 +115,7 @@ void HubApp::start_install() {
             }
             installed_ = true;
             core::emit(core::Severity::Info, "hub", "install: JAGE Hub " + result->installed.version + " installed into " + result->installed.folder + " and started");
-            set_line("install-line", "JAGE Hub " + result->installed.version + " is installed and starts from " + result->installed.folder + "." + spaced(terminal_sentence(core::build_platform())), false);
+            set_line("install-line", "JAGE Hub " + plain_version(result->installed.version) + " is installed and starts from " + result->installed.folder + "." + spaced(terminal_sentence(core::build_platform())), false);
             host_.request_quit();
         });
 }

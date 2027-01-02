@@ -2636,6 +2636,8 @@ JAGE_TEST(window, a_hub_outside_the_home_installs_itself_and_the_installed_hub_o
     // the empty home: one page in place of the rail, with the home's path and the bytes it needs
     JAGE_CHECK(app.install_page() && shown(app, "page-install") && !shown(app, "rail") && !shown(app, "menubar"));
     JAGE_CHECK(text_of(app, "install-home").find(p::join(home, "hub")) != std::string::npos && text_of(app, "install-bytes").starts_with("It needs "));
+    // a person reads the version without the build's commit, and sizes in the unit that fits them
+    JAGE_CHECK(text_of(app, "install-home").starts_with("JAGE Hub ") && text_of(app, "install-home").find('+') == std::string::npos && text_of(app, "install-bytes").ends_with(" are free."));
     click(app, "install-start");
     JAGE_CHECK(settle(app));
     if (!text_of(app, "install-line").starts_with("JAGE Hub 1.0.0 is installed")) std::printf("    %s\n", text_of(app, "install-line").c_str());

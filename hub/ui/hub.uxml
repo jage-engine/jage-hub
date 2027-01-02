@@ -263,24 +263,21 @@
           </VisualElement>
         </VisualElement>
         <VisualElement name="page-install" class="hub-page">
-          <VisualElement class="hub-page-head">
-            <VisualElement class="hub-title-block">
-              <Label class="hub-page-title" text="Install JAGE Hub on this machine"/>
-              <Label name="install-sub" class="hub-page-sub" text="JAGE Hub keeps its versions in your JAGE home and updates itself."/>
-            </VisualElement>
-          </VisualElement>
-          <VisualElement class="hub-page-body">
-            <VisualElement class="hub-card hub-panel">
-              <Label name="install-home" class="hub-detail"/>
-              <Label name="install-bytes" class="hub-detail"/>
-              <Label name="install-updates" class="hub-detail hidden"/>
-              <VisualElement name="install-updates-row" class="hub-row hidden">
-                <Button name="install-download" class="hub-link" text="Open the download page"/>
-              </VisualElement>
-              <Label name="install-line" class="hub-line hidden"/>
-              <VisualElement class="hub-dialog-buttons">
-                <Button name="install-quit" class="hub-button" text="Quit"/>
-                <Button name="install-start" class="hub-button hub-button-primary" text="Install"/>
+          <VisualElement class="hub-start">
+            <VisualElement class="hub-card hub-start-card">
+              <Image class="hub-start-mark" src="jage-mark-large"/>
+              <Label class="hub-start-title" text="Install JAGE Hub"/>
+              <Label name="install-sub" class="hub-start-text" text="JAGE Hub installs the engine, keeps your projects together and updates itself."/>
+              <Button name="install-start" class="hub-button hub-button-primary hub-start-go" text="Install"/>
+              <Label name="install-line" class="hub-start-line hidden"/>
+              <Label name="install-bytes" class="hub-start-facts"/>
+              <Label name="install-home" class="hub-start-facts"/>
+              <Label name="install-updates" class="hub-start-facts hidden"/>
+              <VisualElement class="hub-start-links">
+                <VisualElement name="install-updates-row" class="hidden">
+                  <Button name="install-download" class="hub-link hub-start-link" text="Open the download page"/>
+                </VisualElement>
+                <Button name="install-quit" class="hub-link hub-start-link" text="Quit"/>
               </VisualElement>
             </VisualElement>
           </VisualElement>

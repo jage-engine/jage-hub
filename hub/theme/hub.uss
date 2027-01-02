@@ -274,6 +274,8 @@ ScrollView { overflow: hidden; }
 .hub-start-progress { align-self: stretch; margin-bottom: var(--sp-8); }
 .hub-start-cancel { margin: 0px; }
 .hub-start-facts { color: var(--text-muted); font-size: var(--type-body); white-space: normal; text-align: center; margin-top: var(--sp-7); }
+.hub-start-line { align-self: stretch; color: var(--text-secondary); font-size: var(--type-nav); white-space: normal; text-align: center; margin-top: var(--sp-8); }
+.hub-start-line.hub-line-error { color: var(--status-error-txt); }
 .hub-start-links { flex-direction: row; align-items: center; justify-content: center; margin-top: var(--sp-12); }
 .hub-start-link { margin: 0px var(--sp-7); }
 
