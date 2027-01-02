@@ -296,8 +296,6 @@ ScrollView { overflow: hidden; }
 .hub-engine-head { flex-direction: row; align-items: center; flex-wrap: wrap; flex-grow: 1; flex-shrink: 1; min-width: 0px; }
 .hub-engine-title { color: var(--text-primary); font-size: var(--type-title-s); font-weight: bold; margin-right: var(--sp-5); white-space: nowrap; flex-shrink: 1; min-width: 0px; overflow: hidden; text-overflow: ellipsis; }
 .hub-engine-path { color: var(--text-muted); font-size: var(--type-small); margin-top: var(--sp-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hub-inset { flex-direction: row; flex-wrap: wrap; align-items: center; flex-shrink: 0; margin-top: var(--sp-6); padding: var(--sp-3) var(--sp-5); background-color: var(--bg-field); border-width: var(--hair); border-color: var(--border-subtle); border-radius: var(--r-s); }
-.hub-inset-label { color: var(--text-muted); font-size: var(--type-note); margin-right: var(--sp-4); }
 .hub-feed-card { padding: var(--sp-9) var(--sp-10); margin-bottom: var(--sp-7); }
 .hub-feed-card .hub-toggle { margin-top: var(--sp-6); }
 

@@ -15,7 +15,7 @@ namespace jage::hub {
 // One member read: the page the window showed last, empty when none is recorded.
 [[nodiscard]] std::string last_page(const core::json::Value& settings);
 
-// The switch "Check feeds when the window opens": on unless the settings hold false.
+// The switch "Look for updates when JAGE Hub opens": on unless the settings hold false.
 [[nodiscard]] bool check_feeds(const core::json::Value& settings);
 
 // Sets one member under the file's lock, moving a broken file to settings.json.bad first; a newer file is never written.

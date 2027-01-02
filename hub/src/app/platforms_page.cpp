@@ -101,11 +101,11 @@ std::string platform_sentence(const PlatformRow& row, const RowState& st, const 
         case RowAction::Install: return "Install the " + row.name + " runtime and build tools" + size + " to export and run builds.";
         case RowAction::InstallTools: return "Install the " + row.name + " build tools" + size + " to export and run builds.";
         case RowAction::Update: return "A newer version of the " + row.name + " build tools is ready" + size + ".";
-        case RowAction::InstallRuntime: return "The " + row.name + " runtime is ready to install from your engine feed.";
-        case RowAction::AddFeed: return "Add an engine feed that offers the " + row.name + " runtime to build for it.";
+        case RowAction::InstallRuntime: return "The " + row.name + " runtime is ready to install.";
+        case RowAction::AddFeed: return "Add a source that offers the " + row.name + " runtime to build for it.";
         case RowAction::None: break;
     }
-    if (badge.label == "Not available") return "Your engine feeds do not offer the " + row.name + " runtime for this engine.";
+    if (badge.label == "Not available") return "No source offers the " + row.name + " runtime for this engine.";
     if (badge.label == "Setup needed") return "The " + row.name + " setup has a problem: the technical details name it.";
     return "Runtime and build tools installed. Ready for Build and Run.";
 }
@@ -117,7 +117,7 @@ std::string action_text(const PlatformRow& row, const RowState& st) {
         case RowAction::InstallTools: return "Install " + row.name + " tools" + size;
         case RowAction::Update: return "Update tools" + size;
         case RowAction::InstallRuntime: return "Install " + row.name;
-        case RowAction::AddFeed: return "Add engine feed";
+        case RowAction::AddFeed: return "Add engine source";
         case RowAction::None: break;
     }
     return st.button;
@@ -453,7 +453,7 @@ void HubApp::build_platforms() {
         ui::Element& title = add_child(copy, "VisualElement", {}, "hub-row", {});
         add_child(title, "Label", "platforms-machine-title", "hub-plat-name", "This computer");
         add_badge(title, "platforms-machine-badge", issues == 0 ? "ok" : "warn", issues == 0 ? std::string("Ready") : std::to_string(issues) + (issues == 1 ? " issue" : " issues"));
-        add_child(copy, "Label", {}, "hub-plat-desc", "Checks of this computer that every platform relies on: disk space, the C# toolchain, the engine feeds.");
+        add_child(copy, "Label", {}, "hub-plat-desc", "Checks of this computer that every platform relies on: disk space, the C# toolchain, the engine sources.");
         const bool open = std::find(tech_open_.begin(), tech_open_.end(), "machine") != tech_open_.end();
         ui::Element& line = add_child(box, "VisualElement", {}, "hub-disclosure-row", {});
         add_disclosure(line, "platforms-machine-details", open, "Technical details").on_click = [this](ui::Element&) {

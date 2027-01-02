@@ -63,11 +63,14 @@ std::vector<build::InstalledEngine> installed_of(const std::vector<EngineRow>& r
 }
 
 // who a feed is in a plain sentence
-std::string server_words(const FeedRow& f) { return f.open_source ? std::string("The JAGE download server") : "The feed " + f.name; }
+std::string server_words(const FeedRow& f) { return f.open_source ? std::string("The JAGE download server") : "The source " + f.name; }
+
+// the public source is titled by what it gives out, a team's by its own name
+std::string source_title(const FeedRow& f) { return f.open_source ? std::string("JAGE releases") : f.name; }
 
 std::string feed_state(const FeedRow& f) {
     const std::string plain = plain_words(trouble_of(f.error), server_words(f));
-    return "not read: " + (plain.empty() ? window_sentence(f.error) : plain);
+    return "not checked: " + (plain.empty() ? window_sentence(f.error) : plain);
 }
 
 std::string plural(std::size_t n, std::string_view one, std::string_view many) { return std::to_string(n) + " " + std::string(n == 1 ? one : many); }
@@ -102,6 +105,8 @@ std::string update_text(const j::Value& result) {
         for (const j::Value& w : warnings->as_array())
             if (w.type() == j::Type::String) {
                 std::string line = window_sentence(w.as_string());
+                // the console's warning names its feed
+                if (line.starts_with("feed ")) line.replace(0, 4, "source");
                 if (!line.empty() && line.front() >= 'a' && line.front() <= 'z') line.front() = static_cast<char>(line.front() - 'a' + 'A');
                 text += " " + line + (line.ends_with('.') ? "" : ".");
             }
@@ -208,11 +213,6 @@ void HubApp::build_engine_rows() {
         add_child(row, "Button", "engine-reveal-" + n, "hub-button", "Reveal Folder").on_click = [this, folder = r.engine.folder](ui::Element&) { show_folder(folder, "engines-status"); };
         add_child(row, "Button", "engine-remove-" + n, "hub-button", "Remove").on_click = [this, commit](ui::Element&) { engine_action("remove", commit); };
         if (st == Standing::Speaks) add_child(row, "Button", "engine-platforms-" + n, "hub-button", "Platforms").on_click = [this](ui::Element&) { show_page("platforms"); };
-        if (r.engine.components.empty()) continue;
-        ui::Element& modules = add_child(card, "VisualElement", "engine-modules-" + n, "hub-inset", {});
-        add_child(modules, "Label", {}, "hub-inset-label", "Installed modules:");
-        for (std::size_t k = 0; k < r.engine.components.size(); ++k)
-            add_badge(modules, "engine-module-" + n + "-" + std::to_string(k), "ok", clean_word(r.engine.components[k]), false);
     }
     for (std::size_t i = 0; i < engine_problems_.size(); ++i) {
         const std::string n = std::to_string(i), problem = engine_problems_[i];
@@ -239,7 +239,7 @@ void HubApp::build_available_rows() {
             ui::Element& row = add_child(*list, "VisualElement", "available-row-" + i, "hub-engine-row", {});
             ui::Element& text = add_child(row, "VisualElement", {}, "hub-engine-text", {});
             add_child(text, "Label", "available-name-" + i, "hub-engine-name", engine_name(o));
-            std::string detail = comma_list({modules_key(o.commit).empty() ? std::string() : o.commit, "from " + f.name, o.access == "public" ? std::string() : "class " + o.access + ", number " + std::to_string(o.sequence), mib_text(o.size)});
+            std::string detail = comma_list({modules_key(o.commit).empty() ? std::string() : o.commit, "from " + source_title(f), o.access == "public" ? std::string() : "class " + o.access + ", number " + std::to_string(o.sequence), mib_text(o.size)});
             if (o.installed) detail += ", installed";
             else if (o.newer) detail += ", newer";
             add_child(text, "Label", "available-detail-" + i, "hub-engine-detail", detail);
@@ -247,9 +247,9 @@ void HubApp::build_available_rows() {
                 add_child(row, "Button", "available-install-" + i, "hub-button", "Install").on_click = [this, commit = o.commit, feed = f.name](ui::Element&) { install_offer(commit, feed); };
         }
     std::string line;
-    if (available_.feeds.empty()) line = "No feed is configured: Add feed names a folder, a URL or an access file.";
-    else if (!feeds_read_) line = "The feeds are not read yet: Check feeds reads them.";
-    else if (n == 0) line = "The feeds offer no engine for this system.";
+    if (available_.feeds.empty()) line = "No source is set up. Add Source takes a folder, a web address or an access file.";
+    else if (!feeds_read_) line = "Check for updates shows the versions you can install.";
+    else if (n == 0) line = "There is no version for this system yet.";
     if (ui::Element* e = doc.find("engines-available-line")) {
         e->set_text(line);
         e->toggle_class("hidden", line.empty());
@@ -275,18 +275,17 @@ void HubApp::build_feed_rows() {
         ui::Element& row = add_child(*list, "VisualElement", "feed-row-" + n, f.read && !f.reachable ? "hub-engine-row unreachable" : "hub-engine-row", {});
         ui::Element& text = add_child(row, "VisualElement", {}, "hub-engine-text", {});
         std::string where = f.location;
-        if (f.open_source) where += ", the public source of the open engine";
-        else if (!f.token_file.empty()) where += ", token file " + f.token_file;
+        if (!f.open_source && !f.token_file.empty()) where += ", token file " + f.token_file;
         if (!f.pin.empty()) where += ", pinned";
-        add_child(text, "Label", "feed-name-" + n, "hub-engine-name", f.name);
+        add_child(text, "Label", "feed-name-" + n, "hub-engine-name", source_title(f));
         add_child(text, "Label", "feed-detail-" + n, "hub-engine-detail", where);
-        std::string state = "not read";
+        std::string state = "not checked yet";
         if (f.read) state = f.reachable ? plural(f.offers.size(), "engine", "engines") + " for this system" : feed_state(f);
         add_child(text, "Label", "feed-state-" + n, "hub-engine-detail wrap", state);
         add_child(row, "Button", "feed-remove-" + n, "hub-button", "Remove").on_click = [this, name = f.name](ui::Element&) { remove_feed_row(name); };
     }
     if (ui::Element* e = doc.find("engines-feeds-line")) {
-        e->set_text(available_.feeds.empty() ? "Nothing is read from a network while no feed is configured." : "");
+        e->set_text(available_.feeds.empty() ? "Without a source JAGE Hub downloads nothing." : "");
         e->toggle_class("hidden", !available_.feeds.empty());
     }
     if (ui::Element* e = doc.find("feeds-public"))
@@ -303,19 +302,19 @@ void HubApp::check_feeds() {
         return;
     }
     if (feeds.empty()) {
-        set_line("engines-status", "No feed is configured: nothing is read.", false);
+        set_line("engines-status", "No source is set up: nothing is read.", false);
         return;
     }
     const auto done = [this](const platform::OperationState& st) {
         feeds_op_ = 0;
         if (st.stage == platform::OperationState::Stage::Cancelled) {
-            set_line("engines-status", "The feed check was cancelled.", false);
+            set_line("engines-status", "The check for updates was cancelled.", false);
             start_.wanted = false;
             return;
         }
         Available a;
         if (st.stage != platform::OperationState::Stage::Succeeded || !available_from_json(st.result, a)) {
-            set_line("engines-status", st.error.empty() ? "The feeds could not be read: hub.log says why." : clean_line(st.error, 2000), true);
+            set_line("engines-status", st.error.empty() ? "The sources could not be read: hub.log says why." : clean_line(st.error, 2000), true);
             start_list_read(false);
             return;
         }
@@ -328,7 +327,7 @@ void HubApp::check_feeds() {
         build_available_rows();
         start_list_read(true);
     };
-    if (!start_operation("Check feeds", {"engine", "list", "--feeds"}, "feeds", done, "engines-status")) return;
+    if (!start_operation("Check for updates", {"engine", "list", "--feeds"}, "feeds", done, "engines-status")) return;
     if (!watched_.empty()) feeds_op_ = watched_.back().id;
 }
 
@@ -559,15 +558,18 @@ void HubApp::feed_added(bool ok, const std::string& sentence) {
 }
 
 void HubApp::remove_feed_row(const std::string& name) {
-    show_box("Remove the feed " + name + "? Its engines stay installed.", {}, "Remove", true, [this, name] {
+    std::string title = name;
+    for (const FeedRow& f : available_.feeds)
+        if (f.name == name) title = source_title(f);
+    show_box("Remove the source " + title + "? Its engines stay installed.", {}, "Remove", true, [this, name, title] {
         auto result = std::make_shared<std::pair<bool, std::string>>();
         background_.run([result, state = options_.state, home = options_.home, name] { result->first = remove_configured_feed(state, home, name, result->second); },
-                        [this, result, name] {
+                        [this, result, name, title] {
                             if (!result->first) {
                                 set_line("engines-status", result->second, true);
                                 return;
                             }
-                            set_line("engines-status", "Removed the feed " + name + ".", false);
+                            set_line("engines-status", "Removed the source " + title + ".", false);
                             // what the other feeds offer stays; the removed one's rows go
                             std::erase_if(available_.feeds, [&](const FeedRow& f) { return f.name == name; });
                             if (feeds_read_) settle_available(available_, installed_of(engine_rows_));

@@ -9,7 +9,7 @@ enum class Trouble : unsigned char { None, NoAnswer, Cut, OldList, BadList, BadP
 // What a library sentence means; None when its own words say it best.
 [[nodiscard]] Trouble trouble_of(std::string_view sentence) noexcept;
 
-// `server` begins the sentence: "The JAGE download server" or "The feed studio".
+// `server` begins the sentence: "The JAGE download server" or "The source studio".
 [[nodiscard]] std::string plain_words(Trouble trouble, std::string_view server);
 // The refusal of an archive a person chose.
 [[nodiscard]] std::string plain_words_of_file(Trouble trouble);

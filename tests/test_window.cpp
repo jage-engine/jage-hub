@@ -370,7 +370,7 @@ JAGE_TEST(window, without_an_engine_the_window_starts_on_engines_and_says_how_to
     JAGE_CHECK(app.start_page({}, "learn") == "engines" && app.start_page("about", "learn") == "about");
     app.show_page(app.start_page({}, {}));
     JAGE_CHECK(app.frame(0.016f) && app.page() == "engines" && shown(app, "engines-line"));
-    JAGE_CHECK(text_of(app, "engines-line") == "No engine is installed. Add a feed or an access file, then install one.");
+    JAGE_CHECK(text_of(app, "engines-line") == "No engine is installed. Add a source or an access file, then install one.");
     app.show_page("projects");
     JAGE_CHECK(app.frame(0.016f) && text_of(app, "projects-line") == "No engine is installed: the Engines page installs one." && row_of(app, tmp.path()) == -1);
     app.show_page("learn");
@@ -468,13 +468,14 @@ JAGE_TEST(window, the_first_start_installs_the_newest_engine_with_one_press_goes
     JAGE_CHECK(shown(app, "new-create") && app.document().find("new-engine") != nullptr && app.document().find("new-engine")->enabled());
     // from now on the page is the one of every day, with the public source among the feeds
     app.show_page("engines");
-    JAGE_CHECK(calm(app) && !shown(app, "engines-start") && shown(app, "engines-body") && app.engine_rows().size() == 1 && text_of(app, "feed-name-0") == "jage");
+    JAGE_CHECK(calm(app) && !shown(app, "engines-start") && shown(app, "engines-body") && app.engine_rows().size() == 1 && text_of(app, "feed-name-0") == "JAGE releases");
+    JAGE_CHECK(text_of(app, "feed-detail-0") == server.address());
     JAGE_CHECK(!shown(app, "feeds-public"));
     click(app, "feed-remove-0");
     click(app, "box-ok");
     JAGE_CHECK(calm(app) && app.document().find("feed-row-0") == nullptr && shown(app, "feeds-public"));
     click(app, "feeds-public");
-    JAGE_CHECK(calm(app) && text_of(app, "feed-name-0") == "jage" && text_of(app, "feed-state-0") == "2 engines for this system" && !shown(app, "feeds-public"));
+    JAGE_CHECK(calm(app) && text_of(app, "feed-name-0") == "JAGE releases" && text_of(app, "feed-state-0") == "2 engines for this system" && !shown(app, "feeds-public"));
 }
 
 // A team's feed beside the public source: the page with every version, no card.
@@ -554,7 +555,7 @@ JAGE_TEST(window, opening_a_project_installs_the_engine_its_file_names_without_a
     p::queue_dialog_answer(answer);
     key(app, p::Key::O, true);
     JAGE_CHECK(settle(app) && shown(app, "dialog-scrim") && app.dialog_commit() == "aaaaaaaaaaaa" && !shown(app, "dialog-install") && !shown(app, "dialog-open-current"));
-    JAGE_CHECK(text_of(app, "projects-line") == "Fixture needs engine 0.1.0-dev aaaaaaaaaaaa: no configured feed offers the engine 0.1.0-dev (aaaaaaaaaaaa) for this system.");
+    JAGE_CHECK(text_of(app, "projects-line") == "Fixture needs engine 0.1.0-dev aaaaaaaaaaaa: no source offers the engine 0.1.0-dev (aaaaaaaaaaaa) for this system.");
     key(app, p::Key::Escape);
     // with the feed one press installs it and opens the project in it
     JAGE_CHECK(jage::build::add_feed_source(home, jage::build::FeedSource{"local", feed, {}, {}}, error));
@@ -790,13 +791,13 @@ JAGE_TEST(window, the_dialogs_install_is_an_operation_with_progress_cancel_and_a
     // a feed check beside it is a row of its own; the quit dialog counts both, and the row's Cancel ends that one alone
     app.show_page("engines");
     click(app, "engines-check");
-    JAGE_CHECK(frames_until(app, [&] { return text_of(app, "status-text-1") == "Check feeds: read feed local"; }));
+    JAGE_CHECK(frames_until(app, [&] { return text_of(app, "status-text-1") == "Check for updates: read source local"; }));
     app.request_quit();
     JAGE_CHECK(app.quit_asked() && text_of(app, "quit-text") == "2 operations are running: cancel them and quit, or keep them running in the window.");
     click(app, "quit-keep");
     click(app, "status-cancel-1");
     JAGE_CHECK(frames_until(app, [&] { return app.document().find("status-operation-1") == nullptr; }) && app.operation_running());
-    JAGE_CHECK(text_of(app, "engines-status") == "The feed check was cancelled." && text_of(app, "status-text-0").starts_with("Install engine cccccccccccc: "));
+    JAGE_CHECK(text_of(app, "engines-status") == "The check for updates was cancelled." && text_of(app, "status-text-0").starts_with("Install engine cccccccccccc: "));
     app.show_page("projects");
     click(app, "status-cancel-0");
     JAGE_CHECK(frames_until(app, [&] { return !app.operation_running(); }) && !shown(app, "status-operation"));
@@ -927,7 +928,8 @@ JAGE_TEST(window, the_engines_page_installs_uses_updates_verifies_and_removes_en
     if (!app.init(error)) { std::printf("    %s\n", error.c_str()); JAGE_CHECK(false); return; }
     app.set_size(900, 700);
     app.show_page("engines");
-    JAGE_CHECK(calm(app) && app.engine_rows().size() == 2 && text_of(app, "engines-available-line") == "The feeds are not read yet: Check feeds reads them.");
+    JAGE_CHECK(calm(app) && app.engine_rows().size() == 2 && text_of(app, "engines-available-line") == "Check for updates shows the versions you can install.");
+    JAGE_CHECK(text_of(app, "feed-state-0") == "not checked yet");
     const int row_a = row_with(app, "engine-commit-", "aaaaaaaaaaaa"), row_d = row_with(app, "engine-commit-", "dddddddddddd");
     JAGE_CHECK(row_a >= 0 && text_of(app, "engine-name-" + std::to_string(row_a)) == "JAGE Engine 0.1.0-dev" && shown(app, "engine-current-" + std::to_string(row_a)) && !shown(app, "engines-update"));
     // an engine before the contract can be used, verified and removed, and has no platforms
@@ -999,13 +1001,13 @@ JAGE_TEST(window, the_engines_page_installs_uses_updates_verifies_and_removes_en
     p::clear_dialog_answers();
     p::queue_dialog_answer(p::DialogAnswer{true, {access}});
     click(app, "feed-access");
-    JAGE_CHECK(calm(app) && !shown(app, "feed-scrim") && text_of(app, "engines-status") == "Added the feed studio (http://127.0.0.1:9/jage). JAGE Hub keeps its own copy of the access file.");
+    JAGE_CHECK(calm(app) && !shown(app, "feed-scrim") && text_of(app, "engines-status") == "Added the source studio (http://127.0.0.1:9/jage). JAGE Hub keeps its own copy of the access file.");
     const int studio = row_with(app, "feed-name-", "studio");
-    JAGE_CHECK(studio >= 0 && text_of(app, "feed-state-" + std::to_string(studio)).starts_with("not read: ") && text_of(app, "available-name-0") == "0.1.0-dev bbbbbbbbbbbb");
+    JAGE_CHECK(studio >= 0 && text_of(app, "feed-state-" + std::to_string(studio)).starts_with("not checked: ") && text_of(app, "available-name-0") == "0.1.0-dev bbbbbbbbbbbb");
     // a feed by hand: a name is needed; a folder whose name is not ASCII is read
     click(app, "feeds-add");
     click(app, "feed-add");
-    JAGE_CHECK(shown(app, "feed-scrim") && text_of(app, "feed-line") == "A feed by hand needs a name and a location: a folder or an https URL.");
+    JAGE_CHECK(shown(app, "feed-scrim") && text_of(app, "feed-line") == "A source by hand needs a name and a location: a folder or an https URL.");
     type_into(app, "feed-name", "second");
     type_into(app, "feed-location", second);
     click(app, "feed-add");
@@ -1014,11 +1016,11 @@ JAGE_TEST(window, the_engines_page_installs_uses_updates_verifies_and_removes_en
     JAGE_CHECK(second_detail.find("deef") != std::string::npos && second_detail.find("\xE2\x80\xAE") == std::string::npos);
     click(app, "feed-remove-" + std::to_string(row_with(app, "feed-name-", "second")));
     click(app, "box-ok");
-    JAGE_CHECK(calm(app) && row_with(app, "feed-name-", "second") == -1 && row_with(app, "feed-name-", "studio") >= 0 && text_of(app, "engines-status") == "Removed the feed second.");
+    JAGE_CHECK(calm(app) && row_with(app, "feed-name-", "second") == -1 && row_with(app, "feed-name-", "studio") >= 0 && text_of(app, "engines-status") == "Removed the source second.");
     // Update to switches to the later sequence; the line is the operation's result: the engine, what it removed, the feed it could not read
     JAGE_CHECK(shown(app, "engines-update"));
     click(app, "engines-update");
-    JAGE_CHECK(calm(app) && text_of(app, "engines-status").starts_with("Engine 0.1.0-dev bbbbbbbbbbbb is current. Removed 1 older engine. Feed studio: "));
+    JAGE_CHECK(calm(app) && text_of(app, "engines-status").starts_with("Engine 0.1.0-dev bbbbbbbbbbbb is current. Removed 1 older engine. Source studio: "));
     JAGE_CHECK(jage::hub::find_engine(jage::hub::installed_engines(home), "bbbbbbbbbbbb")->current && !shown(app, "engines-update"));
     JAGE_CHECK(jage::hub::find_engine(jage::hub::installed_engines(home), "aaaaaaaaaaaa") == nullptr);
     JAGE_CHECK(jage::hub::update_text(jage::core::json::Value(jage::core::json::Object{
@@ -2222,7 +2224,7 @@ JAGE_TEST(window, reference) {
     JAGE_CHECK(calm(rows) && rows.feeds_read() && shown(rows, "engines-update"));
     click(rows, "engines-update");
     click(rows, "engines-check");
-    const bool both = frames_until(rows, [&] { return text_of(rows, "status-text-0").find("download") != std::string::npos && text_of(rows, "status-text-1").find("read feed") != std::string::npos; });
+    const bool both = frames_until(rows, [&] { return text_of(rows, "status-text-0").find("download") != std::string::npos && text_of(rows, "status-text-1").find("read source") != std::string::npos; });
     if (!both) std::printf("    status: '%s', '%s'; engines: '%s'\n", text_of(rows, "status-text-0").c_str(), text_of(rows, "status-text-1").c_str(), text_of(rows, "engines-status").c_str());
     JAGE_CHECK(both);
     for (int i = 0; i < 60 && rows.idle_wait() <= 0; ++i) JAGE_CHECK(rows.frame(0.016f));

@@ -350,7 +350,7 @@ RowState row_state(const PlatformRow& row, bool feeds, std::string_view module_g
     std::string runtime;
     if (installed) runtime = "runtime installed";
     else if (row.has_runtime && !row.runtime.state.empty()) runtime = "runtime " + row.runtime.state + (row.runtime.detail.empty() ? std::string() : ": " + row.runtime.detail);
-    else if (!feeds) runtime = "no runtime: add a feed on the Engines page";
+    else if (!feeds) runtime = "no runtime: add a source on the Engines page";
     else runtime = "no feed offers its runtime";
     std::string tools;
     if (!module_gate.empty()) tools = "tools: " + std::string(module_gate);

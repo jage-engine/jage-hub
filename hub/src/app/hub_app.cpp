@@ -246,7 +246,7 @@ void HubApp::wire() {
                 background_.run([result, home = options_.home, file, name] {
                     FeedRow row;
                     result->first = add_feed_from_access(home, file, name, row, result->second);
-                    if (result->first) result->second = "Added the feed " + row.name + " (" + row.location + "). JAGE Hub keeps its own copy of the access file.";
+                    if (result->first) result->second = "Added the source " + row.name + " (" + row.location + "). JAGE Hub keeps its own copy of the access file.";
                 }, [this, result] { feed_added(result->first, result->second); });
             });
         };
@@ -254,7 +254,7 @@ void HubApp::wire() {
     if (ui::Element* e = doc.find("feed-folder")) {
         e->on_click = [this](ui::Element&) {
             platform::FileDialogDesc desc;
-            desc.title = "Choose a feed folder";
+            desc.title = "Choose a source folder";
             ask_path(desc, true, [this](const std::string& folder) {
                 if (ui::Element* f = document().find("feed-location")) f->set_text(folder);
                 main_window().dirty = true;
@@ -264,7 +264,7 @@ void HubApp::wire() {
     if (ui::Element* e = doc.find("feed-token")) {
         e->on_click = [this](ui::Element&) {
             platform::FileDialogDesc desc;
-            desc.title = "Choose the feed's token file";
+            desc.title = "Choose the source's token file";
             ask_path(desc, false, [this](const std::string& file) {
                 feed_token_file_ = file;
                 if (ui::Element* t = document().find("feed-token-text")) t->set_text(clean_line(feed_token_file_, 400));
@@ -280,15 +280,15 @@ void HubApp::wire() {
             };
             const std::string name = field("feed-name"), location = field("feed-location"), pin = field("feed-pin");
             if (name.empty() || location.empty()) {
-                set_line("feed-line", "A feed by hand needs a name and a location: a folder or an https URL.", true);
+                set_line("feed-line", "A source by hand needs a name and a location: a folder or an https URL.", true);
                 return;
             }
-            set_line("feed-line", "Adding the feed " + clean_line(name, 80) + " ...", false);
+            set_line("feed-line", "Adding the source " + clean_line(name, 80) + " ...", false);
             auto result = std::make_shared<std::pair<bool, std::string>>();
             background_.run([result, home = options_.home, name, location, token = feed_token_file_, pin] {
                 FeedRow row;
                 result->first = add_feed(home, name, location, token, pin, row, result->second);
-                if (result->first) result->second = "Added the feed " + row.name + " (" + row.location + ").";
+                if (result->first) result->second = "Added the source " + row.name + " (" + row.location + ").";
             }, [this, result] { feed_added(result->first, result->second); });
         };
     }

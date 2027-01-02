@@ -1,8 +1,8 @@
 path	git_blob	licence	source
 tests/ref/about.rgba	cce5ae32eb9e579c3f927cc911c67b7f6026ff4c	Apache-2.0	JAGE Hub, its own page about as hub.window draws it
-tests/ref/engines.rgba	ca1a983259318f27ccad0d0b2897e9a734e1c44a	Apache-2.0	JAGE Hub, its own page engines as hub.window draws it
+tests/ref/engines.rgba	e471099056dc9cfe33b29f7edc08241c354753d9	Apache-2.0	JAGE Hub, its own page engines as hub.window draws it
 tests/ref/learn.rgba	8bf5d9c6e4d40eafb20c7310c1077f275309aa90	Apache-2.0	JAGE Hub, its own page learn as hub.window draws it
 tests/ref/new-project.rgba	735cb5f18f8c7e8fe8c9b463d2b29c856d95c05d	Apache-2.0	JAGE Hub, its own page new project as hub.window draws it
 tests/ref/packages.rgba	79951caa50de3067d7076dd9a3a0580768686a1b	Apache-2.0	JAGE Hub, its own page packages as hub.window draws it
-tests/ref/platforms.rgba	b12c5d8750f7075dcb0d9d3eeca5ab6ce262f468	Apache-2.0	JAGE Hub, its own page platforms as hub.window draws it
+tests/ref/platforms.rgba	5ef8457ad06b023bab577ba8aea9c1f2835def01	Apache-2.0	JAGE Hub, its own page platforms as hub.window draws it
 tests/ref/projects.rgba	2d8307fa08d8a69dd4174984d6b0ad4be4c41c5c	Apache-2.0	JAGE Hub, its own page projects as hub.window draws it

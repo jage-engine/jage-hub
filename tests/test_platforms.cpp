@@ -103,7 +103,7 @@ JAGE_TEST(platforms, a_rows_button_follows_the_runtime_and_the_tools_and_a_close
     // a desktop runtime the feed offers, and no feed at all
     JAGE_CHECK(h::row_state(rows[2], true, {}).action == h::RowAction::InstallRuntime);
     const std::vector<h::PlatformRow> bare = h::platform_rows(modules, h::Runtimes{}, {});
-    JAGE_CHECK(h::row_state(bare[1], false, {}).action == h::RowAction::AddFeed && h::row_state(bare[1], false, {}).text.starts_with("no runtime: add a feed on the Engines page"));
+    JAGE_CHECK(h::row_state(bare[1], false, {}).action == h::RowAction::AddFeed && h::row_state(bare[1], false, {}).text.starts_with("no runtime: add a source on the Engines page"));
     // an engine without module.list: the gate's sentence and no tools button; its runtime still installs
     rows = h::platform_rows(modules, h::read_runtimes(parsed(kRuntimes)), {});
     s = h::row_state(rows[0], true, "needs engine 0.1.0-dev or newer (contract 1.11)");

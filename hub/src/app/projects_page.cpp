@@ -31,6 +31,13 @@ std::string lower(std::string_view s) {
     return out;
 }
 
+// The console's refusal names a feed, the window says source.
+std::string source_words(std::string text) {
+    for (const auto& [from, to] : {std::pair<std::string_view, std::string_view>{"configured feed", "source"}, {"a feed gave", "a source gave"}})
+        for (std::size_t at = text.find(from); at != std::string::npos; at = text.find(from, at + to.size())) text.replace(at, from.size(), to);
+    return text;
+}
+
 }  // namespace
 
 std::string HubApp::start_page(std::string_view requested, std::string_view last) const {
@@ -47,7 +54,10 @@ std::string operation_text(const platform::OperationState& s) {
         if (s.total > 0) text += ", " + std::to_string(s.done) + " of " + std::to_string(s.total);
         return text;
     }
-    if (!s.step.empty()) text += ": " + clean_line(s.step, 200);
+    // the console's steps name a feed, the window says source
+    std::string step = clean_line(s.step, 200);
+    if (step == "read feeds" || step.starts_with("read feed ")) step.replace(5, 4, "source");
+    if (!step.empty()) text += ": " + step;
     if (s.total > 0) text += ", " + progress_text(static_cast<std::int64_t>(s.done), static_cast<std::int64_t>(s.total));
     else if (s.done > 0) text += ", " + size_text(static_cast<std::int64_t>(s.done));
     return text;
@@ -73,7 +83,7 @@ void HubApp::refresh_projects() {
         std::string error;
         if (!engines_.empty()) return {};
         if (configured_feeds(options_.home, feeds, error) && !feeds.empty()) return "No engine is installed: press Install beside one of the versions below.";
-        return "No engine is installed. Add a feed or an access file, then install one.";
+        return "No engine is installed. Add a source or an access file, then install one.";
     };
     set_line("engines-line", words(), false);
     build_project_rows();
@@ -248,7 +258,7 @@ void HubApp::opened(const OpenResult& r) {
 
 void HubApp::install_named_engine(const OpenResult& r) {
     const std::string needs = r.name + " needs engine " + engine_name(r.version, r.commit);
-    set_line("projects-line", needs + ": looking for it in your feeds ...", false);
+    set_line("projects-line", needs + ": looking for it ...", false);
     opening_.push_back(r.project);
     auto offer = std::make_shared<EngineOffer>();
     background_.run([offer, home = options_.home, commit = r.commit, version = r.version] { *offer = engine_offer(home, commit, version); },
@@ -258,7 +268,7 @@ void HubApp::install_named_engine(const OpenResult& r) {
                             start_install(r.project, offer->commit, offer->feed);
                             return;
                         }
-                        set_line("projects-line", needs + ": " + offer->refusal + ".", true);
+                        set_line("projects-line", needs + ": " + source_words(offer->refusal) + ".", true);
                         show_engine_dialog(r);
                     });
 }
