@@ -1,6 +1,7 @@
 // The Engines page of the window: installed engines, what the feeds offer, the feeds, and their operations.
 #include <algorithm>
 #include <cstdio>
+#include <initializer_list>
 #include <memory>
 #include <string>
 #include <utility>
@@ -33,7 +34,7 @@ std::string mib_text(std::uint64_t bytes) {
 
 std::string contract_line(const Handshake& h) {
     switch (standing(h)) {
-        case Standing::Speaks: return "contract " + std::to_string(h.major) + "." + std::to_string(h.minor);
+        case Standing::Speaks: return {};
         case Standing::BeforeHub: return "built before JAGE Hub (" + clean_line(h.version_text, 120) + ")";
         case Standing::DoesNotStart: {
             const std::string why = h.why.empty() ? std::string() : ": " + clean_line(h.why, 200);
@@ -166,6 +167,13 @@ std::string thousands(std::size_t n) {
     return out;
 }
 
+std::string comma_list(std::initializer_list<std::string> parts) {
+    std::string out;
+    for (const std::string& p : parts)
+        if (!p.empty()) out += (out.empty() ? "" : ", ") + p;
+    return out;
+}
+
 }  // namespace
 
 void HubApp::build_engine_rows() {
@@ -190,7 +198,9 @@ void HubApp::build_engine_rows() {
         const bool modular = !modules_key(commit).empty();
         const std::string location = modular ? (r.modules.empty() ? "With modules" : "Modules: " + r.modules) : clean_line(r.engine.folder, 2000);
         add_child(text, "Label", "engine-path-" + n, "hub-engine-path", location + " \xC2\xB7 " + thousands(m.files.size()) + (m.files.size() == 1 ? " file" : " files"));
-        add_child(text, "Label", "engine-detail-" + n, "hub-engine-detail", (modular ? commit + ", " : "") + "Class " + clean_word(m.access) + ", " + contract_line(r.handshake));
+        // a public engine this Hub speaks with has nothing more to say; what differs from that stands here
+        const std::string detail = comma_list({modular ? commit : std::string(), m.access == "public" ? std::string() : "class " + clean_word(m.access), contract_line(r.handshake)});
+        if (!detail.empty()) add_child(text, "Label", "engine-detail-" + n, "hub-engine-detail", detail);
         // what an engine that does not start keeps: Verify and Remove
         if (!r.engine.current && st != Standing::DoesNotStart)
             add_child(row, "Button", "engine-use-" + n, "hub-button", "Use").on_click = [this, commit](ui::Element&) { engine_action("use", commit); };
@@ -229,7 +239,7 @@ void HubApp::build_available_rows() {
             ui::Element& row = add_child(*list, "VisualElement", "available-row-" + i, "hub-engine-row", {});
             ui::Element& text = add_child(row, "VisualElement", {}, "hub-engine-text", {});
             add_child(text, "Label", "available-name-" + i, "hub-engine-name", engine_name(o));
-            std::string detail = (modules_key(o.commit).empty() ? "" : o.commit + ", ") + "feed " + f.name + ", class " + o.access + ", number " + std::to_string(o.sequence) + ", " + mib_text(o.size);
+            std::string detail = comma_list({modules_key(o.commit).empty() ? std::string() : o.commit, "from " + f.name, o.access == "public" ? std::string() : "class " + o.access + ", number " + std::to_string(o.sequence), mib_text(o.size)});
             if (o.installed) detail += ", installed";
             else if (o.newer) detail += ", newer";
             add_child(text, "Label", "available-detail-" + i, "hub-engine-detail", detail);

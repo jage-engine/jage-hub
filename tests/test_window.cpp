@@ -874,7 +874,7 @@ JAGE_TEST(window, an_engine_with_modules_reads_differently_from_the_plain_one_wh
     // the row names an offer's modules where the engine library reads them from the index, else it says that it has some; only its details hold the key
     click(app, "engines-check");
     const std::string offers = [](const auto& entry) { return requires { entry.modules; } ? "MMO-Terrain and Weather" : "modules"; }(jage::build::FeedEntry{});
-    JAGE_CHECK(settle(app) && text_of(app, "available-name-0") == "0.1.0-dev with " + offers + " (" + plain + ")" && text_of(app, "available-detail-0").starts_with(missing + ", feed local, "));
+    JAGE_CHECK(settle(app) && text_of(app, "available-name-0") == "0.1.0-dev with " + offers + " (" + plain + ")" && text_of(app, "available-detail-0").starts_with(missing + ", from local, "));
     app.show_page("projects");
     JAGE_CHECK(app.frame(0.016f));
     click(app, "project-open-with-0");
@@ -932,7 +932,9 @@ JAGE_TEST(window, the_engines_page_installs_uses_updates_verifies_and_removes_en
     JAGE_CHECK(row_a >= 0 && text_of(app, "engine-name-" + std::to_string(row_a)) == "JAGE Engine 0.1.0-dev" && shown(app, "engine-current-" + std::to_string(row_a)) && !shown(app, "engines-update"));
     // an engine before the contract can be used, verified and removed, and has no platforms
     const std::string nd = std::to_string(row_d);
-    JAGE_CHECK(row_d >= 0 && text_of(app, "engine-detail-" + nd).find(", built before JAGE Hub (") != std::string::npos);
+    JAGE_CHECK(row_d >= 0 && text_of(app, "engine-detail-" + nd).starts_with("built before JAGE Hub ("));
+    // a public engine this Hub speaks with says no more than its name, its folder and its modules
+    JAGE_CHECK(app.document().find("engine-detail-" + std::to_string(row_a)) == nullptr);
     JAGE_CHECK(app.document().find("engine-use-" + nd) != nullptr && app.document().find("engine-verify-" + nd) != nullptr && app.document().find("engine-remove-" + nd) != nullptr);
     JAGE_CHECK(app.document().find("engine-platforms-" + nd) == nullptr && app.document().find("engine-platforms-" + std::to_string(row_a)) != nullptr);
     // Reveal Folder shows the engine's folder; the head counts the installed versions
@@ -941,6 +943,7 @@ JAGE_TEST(window, the_engines_page_installs_uses_updates_verifies_and_removes_en
     // Check feeds: the offers newest first, the later sequence of the same version offered as the update
     click(app, "engines-check");
     JAGE_CHECK(calm(app) && app.feeds_read() && text_of(app, "available-name-0") == "0.1.0-dev bbbbbbbbbbbb" && text_of(app, "available-name-1") == "0.1.0-dev cccccccccccc");
+    JAGE_CHECK(text_of(app, "available-detail-0").starts_with("from local, ") && text_of(app, "available-detail-0").find("class") == std::string::npos);
     JAGE_CHECK(text_of(app, "available-detail-0").ends_with(", newer") && shown(app, "engines-update") && text_of(app, "engines-update") == "Update to 0.1.0-dev bbbbbbbbbbbb");
     // Install asks which of the current engine's platforms come along, then installs them with the engine
     click(app, "available-install-1");
